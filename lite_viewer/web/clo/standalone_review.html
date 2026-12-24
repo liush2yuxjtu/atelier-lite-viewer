@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="clo-bake-profile" content="review">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+  <title>$spu · $title · 离线审阅版</title>
+  <link rel="icon" href="data:,">
+  <style id="viewer-style"></style>
+  <style>
+    html { color-scheme: light; }
+    .review-shell { max-width: 1160px; margin: auto; padding: 20px clamp(12px, 3vw, 30px) 48px; }
+    .review-shell h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(24px, 5vw, 37px); }
+    .review-shell h2 { margin: 0; font-size: 20px; }
+    .review-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 14px; }
+    .review-shell p { margin: 4px 0; overflow-wrap: anywhere; }
+    .review-kicker { font-weight: 650; color: #314870; }
+    .review-note, .review-meta { font-size: 13px; color: #525a69; }
+    .review-section { margin-top: 22px; }
+    .review-stage { height: clamp(295px, 58vw, 560px); border: 1px solid #d6dce5; border-radius: 14px; }
+    #viewport { touch-action: none; }
+    .review-controls, .review-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 8px 0; }
+    .review-controls { border: 0; padding: 0; min-inline-size: 0; }
+    .review-controls button, .review-links a, .review-links button, #review-close-image {
+      border: 1px solid #cfd6e2; border-radius: 7px; padding: 5px 9px; background: #fff; color: #233452; cursor: pointer; min-height: 32px;
+    }
+    .review-controls button.is-active, .review-controls button.active { background: #233b63; color: white; }
+    .review-controls button:disabled { color: #677182; background: #e6ebf3; cursor: default; }
+    .review-controls label { display: inline-flex; align-items: center; padding: 0 5px; gap: 5px; }
+    .review-controls input { width: 90px; }
+    .review-shell .legend-box { bottom: 10px; left: 10px; width: min(312px, calc(100% - 20px)); pointer-events: none; }
+    .review-stage .probe-badge { bottom: 10px; top: auto; right: 10px; left: auto; max-width: 52%; white-space: normal; flex-wrap: wrap; transform: none; }
+    .review-shell #pattern-sheet:not(.is-cad-host) { min-height: 40px; }
+    .review-shell .cad-viewport { height: clamp(320px, 55vw, 580px); }
+    .review-section summary { cursor: pointer; font-weight: 600; }
+    .review-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin-top: 8px; }
+    .review-photos button { background: #fff; border: 1px solid #d6dce5; border-radius: 8px; padding: 5px; min-width: 0; cursor: zoom-in; }
+    .review-photos img { width: 100%; height: 116px; object-fit: contain; }
+    .review-photos span { display: block; text-align: center; }
+    #review-image { max-width: calc(100% - 24px); max-height: calc(100% - 24px); margin: auto; border: 1px solid #cfd6e2; border-radius: 10px; }
+    #review-image::backdrop { background: #121d2dcc; }
+    #review-image img { max-height: 75vh; margin: 8px auto 0; }
+    @media (max-width: 640px) {
+      .review-stage .probe-badge { bottom: auto; top: 5px; max-width: calc(100% - 20px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="review-shell">
+    <header class="review-heading">
+      <div>
+        <p class="review-kicker">CLO3D 离线审阅版</p>
+        <h1>$spu</h1>
+        <p class="review-meta" id="review-project"></p>
+      </div>
+      <nav class="review-links" aria-label="页面导航"><a href="#dimensions" id="review-nav-dim" hidden>尺寸对照</a><a href="#pattern">2D 版片</a><a href="#images">图片</a></nav>
+    </header>
+    <section aria-labelledby="model-title">
+      <h2 id="model-title">3D 成衣</h2>
+      <p class="review-note" id="review-mesh-note"></p>
+      <p class="review-note" id="review-diagnostics">诊断图由查看器按轻量网格估算。请用 CLO3D 原项目验收。</p>
+      <div class="stage-3d-col review-stage" id="viewport-wrap">
+        <canvas id="viewport" aria-label="可旋转的 3D 成衣"></canvas>
+        <div class="stage-toast hidden" id="status-toast" role="status"></div>
+        <div class="probe-badge hidden" id="probe-badge"></div>
+        <div class="legend-box hidden" id="legend-card">
+          <div class="legend-title" id="legend-title"></div>
+          <div class="legend-bar" id="legend-bar"></div>
+          <div class="legend-ticks" id="legend-ticks"></div>
+          <div class="legend-stats" id="legend-stats"></div>
+        </div>
+      </div>
+      <p id="review-status" role="status">正在载入离线 3D 成衣…</p>
+      <fieldset class="review-controls" id="review-modes" aria-label="3D 显示模式" disabled>
+        <button type="button" data-shade-mode="textured">布色</button>
+        <button type="button" data-shade-mode="clay">素模</button>
+        <button type="button" data-shade-mode="pieces">裁片</button>
+        <button type="button" data-shade-mode="normals">法线</button>
+        <button type="button" data-shade-mode="fit">试身</button>
+        <button type="button" data-shade-mode="pressure">压力</button>
+        <button type="button" data-shade-mode="stress">应力</button>
+        <button type="button" data-shade-mode="strain">应变</button>
+        <button type="button" data-shade-mode="airgap">松量</button>
+        <button type="button" data-shade-mode="wrinkle">褶皱</button>
+      </fieldset>
+      <fieldset class="review-controls" id="review-view-controls" aria-label="3D 操作" disabled>
+        <button type="button" data-cam="front">正面</button>
+        <button type="button" data-cam="back">背面</button>
+        <button type="button" data-cam="right">右侧</button>
+        <button type="button" id="btn-avatar">人台</button>
+        <button type="button" id="btn-wire">线框</button>
+        <button type="button" id="btn-outline">轮廓</button>
+        <button type="button" id="btn-unfold">展开裁片</button>
+        <label>炸开 <input id="sl-explode" type="range" min="0" max="100" value="0"></label>
+        <button type="button" id="btn-export-glb">下载轻量 GLB</button>
+      </fieldset>
+    </section>
+    <section class="review-section" id="dimensions" hidden>
+      <div id="dimensions-panel"></div>
+    </section>
+    <section class="review-section" id="pattern">
+      <div class="review-heading">
+        <h2>2D 版片</h2>
+        <div class="review-links">
+          <a id="review-dxf" hidden>下载原始 DXF</a>
+          <button type="button" id="review-open-et" hidden>在 ET CAD 中打开</button>
+          <span id="review-et-status" role="status"></span>
+        </div>
+      </div>
+      <div class="pattern-sheet" id="pattern-sheet">正在载入 DXF 矢量版片…</div>
+    </section>
+    <section class="review-section" id="images">
+      <h2>图片</h2>
+      <p class="review-note">点按图片可放大。图片已缩小。</p>
+      <div class="review-photos" id="review-photos"></div>
+    </section>
+  </main>
+  <dialog id="review-image" aria-labelledby="review-image-caption">
+    <button type="button" id="review-close-image">关闭</button>
+    <img alt="">
+    <p id="review-image-caption"></p>
+  </dialog>
+  <script type="application/json" id="review-bundle">$data</script>
+  <script>$bootstrap</script>
+</body>
+</html>

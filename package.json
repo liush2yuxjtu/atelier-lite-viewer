@@ -1,0 +1,26 @@
+{
+  "name": "@atelier/lite-viewer",
+  "version": "2026.12.24-1048",
+  "description": "Standalone Base + Plugins 3D Garment & Pattern Lite Viewer SDK (Browser ES Module + TypeScript + Atelier Gate partial preset).",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liush2yuxjtu/atelier-lite-viewer.git"
+  },
+  "exports": {
+    ".": "./lite_viewer/web/core/lite_viewer_core.js",
+    "./dxf-editor": "./lite_viewer/web/core/pattern2d_editor.js",
+    "./dxf-bridge": "./lite_viewer/web/core/dxf_editor_bridge.js",
+    "./atelier-gate": "./ts/index.ts",
+    "./manifest": "./lite_viewer/plugin_manifest.json"
+  },
+  "files": [
+    "lite_viewer/plugin_manifest.json",
+    "lite_viewer/web/core/",
+    "ts/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}

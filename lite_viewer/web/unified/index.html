@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atelier 3D 成衣展台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315171a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fafaf8'%3E3D%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/public/unified.css" />
+  <link rel="stylesheet" href="/shared/posture_video_studio.css" />
+  <link rel="stylesheet" href="/shared/dimensions_panel.css" />
+  <link rel="stylesheet" href="/shared/reference_photos.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body data-viewer="unified">
+  <div id="studio-shell">
+    <!-- Single-Line Borderless Floating Top Bar (All Top Actions 1-Click) -->
+    <header class="studio-topbar">
+      <div class="topbar-left">
+        <span class="brand-wordmark">Atelier 3D</span>
+
+        <div class="seg-rail hidden" id="engine-filter-group" role="group" aria-label="来源筛选">
+          <button class="seg-btn active" type="button" data-engine="all">全部 <span class="num" id="cnt-all">0</span></button>
+          <button class="seg-btn" type="button" data-engine="style3d">Style3D <span class="num" id="cnt-style3d">0</span></button>
+          <button class="seg-btn" type="button" data-engine="clo3d">CLO3D <span class="num" id="cnt-clo3d">0</span></button>
+        </div>
+
+        <!-- Direct 1-Click Garment Switcher (when <= 4 garments) -->
+        <div class="seg-rail" id="garment-tabs" role="tablist" aria-label="切换成衣"></div>
+        <!-- Fallback select synced for viewer.js (shown only when > 4 garments) -->
+        <select id="file-select" class="top-select hidden" aria-label="切换成衣列表"></select>
+        <input id="file-input" type="file" accept=".sproj,.glb,.gltf,.obj" class="hidden" />
+      </div>
+
+      <div class="topbar-right">
+        <div id="artifact-downloads" class="top-downloads" aria-label="下载文件"></div>
+        <button id="btn-open-fabric-lab" class="top-action" type="button" title="打开面料手感实验室">面料手感</button>
+        <button id="btn-open-file" class="top-action" type="button" title="打开本地成衣文件">打开</button>
+        <button id="btn-export-glb" class="top-primary" type="button" title="导出 3D 模型 (.glb)">导出 GLB</button>
+      </div>
+    </header>
+
+    <!-- Full-Bleed 3D Gallery Stage -->
+    <main id="app">
+      <div id="viewport-wrap">
+        <canvas id="viewport"></canvas>
+
+        <!-- Quiet Floating Garment Title (Upper-Left) -->
+        <div class="stage-heading" aria-live="polite">
+          <h1 id="garment-title" class="stage-title"></h1>
+          <p id="garment-meta" class="stage-subtitle"></p>
+        </div>
+
+        <!-- Slim Horizontal Heatmap Legend (Top-Center, Shown Only in Analysis Modes) -->
+        <div id="legend-card" class="legend-card hidden">
+          <span class="legend-title" id="legend-title">分析图</span>
+          <div class="legend-ramp-wrap">
+            <div class="legend-bar" id="legend-bar"></div>
+            <div class="legend-ticks" id="legend-ticks"></div>
+          </div>
+          <span class="legend-stats" id="legend-stats"></span>
+        </div>
+
+        <!-- Floating Selected Piece Quick Bar (Shown Only When Clicking a Piece) -->
+        <div id="selected-panel" class="selected-floating hidden" role="region" aria-label="当前选中裁片">
+          <div id="selected-info" class="selected-info"></div>
+          <div class="selected-actions">
+            <button id="btn-solo-piece" class="seg-mini" type="button">独显</button>
+            <button id="btn-focus-piece" class="seg-mini" type="button">聚焦</button>
+            <button id="btn-clear-sel" class="seg-mini" type="button" aria-label="清除选中">✕</button>
+          </div>
+        </div>
+
+        <!-- Left Floating Rail: Direct 1-Click 10-Posture Try-On & Video Recording -->
+        <div id="posture-studio-mount" class="posture-rail"></div>
+
+        <!-- Right Floating Rail: Direct 1-Click Sliders, Lighting, Gallery & Pieces -->
+        <aside id="sidebar" class="right-rail" aria-label="交互控制与图集">
+          <div id="reference-photos-section" class="rail-section hidden"></div>
+          <section class="rail-section">
+            <label class="slider-row">
+              <div class="slider-head">
+                <span>2D 纸样 ⇄ 3D</span>
+                <span id="val-morph" class="num">100%</span>
+              </div>
+              <input id="sl-morph" type="range" min="0" max="100" value="100" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-head">
+                <span>裁片展开</span>
+                <span id="val-explode" class="num">0%</span>
+              </div>
+              <input id="sl-explode" type="range" min="0" max="100" value="0" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-head">
+                <span>微风力度</span>
+                <span id="val-wind" class="num">35%</span>
+              </div>
+              <input id="sl-wind" type="range" min="0" max="100" value="35" />
+            </label>
+
+            <div class="rail-inline">
+              <span class="rail-label">灯光</span>
+              <div class="seg-rail seg-compact" id="light-seg" role="group" aria-label="影棚灯光">
+                <button class="seg-btn active" type="button" data-light="studio">柔光</button>
+                <button class="seg-btn" type="button" data-light="contrast">对比</button>
+                <button class="seg-btn" type="button" data-light="warm">暖调</button>
+              </div>
+              <select id="sel-light" class="hidden" aria-hidden="true">
+                <option value="studio">柔光</option>
+                <option value="contrast">对比</option>
+                <option value="warm">暖调</option>
+              </select>
+            </div>
+
+            <div class="rail-inline hidden" id="colorway-wrap">
+              <span class="rail-label">配色</span>
+              <div class="seg-rail seg-compact" id="colorway-seg" role="group" aria-label="配色方案"></div>
+              <select id="sel-colorway" class="hidden" aria-hidden="true"></select>
+            </div>
+          </section>
+
+          <section class="rail-section hidden" id="dimensions-section" aria-label="人台与成衣尺寸对照">
+            <div class="section-head">
+              <h2>尺寸对照</h2>
+              <span class="muted-meta">cm</span>
+            </div>
+            <div id="dimensions-body"></div>
+          </section>
+
+          <section class="rail-section hidden" id="media-gallery-section">
+            <div class="section-head">
+              <h2>图集</h2>
+              <span id="media-count" class="muted-meta num"></span>
+            </div>
+            <div id="media-gallery-grid" class="thumb-grid"></div>
+          </section>
+
+          <section class="rail-section hidden" id="fabric-clean-section">
+            <div class="section-head">
+              <h2>面料工艺</h2>
+            </div>
+            <div id="fabric-clean-body" class="clean-list"></div>
+          </section>
+
+          <section class="rail-section rail-pieces">
+            <div class="section-head">
+              <h2>裁片 (<span id="piece-count" class="num">0</span>)</h2>
+              <button id="btn-show-all" class="text-action" type="button">全部显示</button>
+            </div>
+            <div id="piece-list" class="piece-list"></div>
+          </section>
+        </aside>
+
+        <!-- Bottom-Center 1-Click Studio Dock (ALL 10 Modes + 5 Toggles + 5 Cameras Directly Clickable) -->
+        <nav class="hud-dock" aria-label="3D 交互工具条">
+          <div class="dock-row">
+            <div class="seg-rail" role="group" aria-label="外观模式">
+              <button class="seg-btn active" type="button" data-shade="textured">实景</button>
+              <button class="seg-btn" type="button" data-shade="clay">素模</button>
+              <button class="seg-btn" type="button" data-shade="pieces">裁片</button>
+            </div>
+
+            <span class="dock-sep" aria-hidden="true"></span>
+
+            <div class="seg-rail" role="group" aria-label="版型与力学分析图">
+              <button class="seg-btn" type="button" data-shade="fit">试身</button>
+              <button class="seg-btn" type="button" data-shade="strain">张力</button>
+              <button class="seg-btn" type="button" data-shade="stress">应力</button>
+              <button class="seg-btn" type="button" data-shade="pressure">压力</button>
+              <button class="seg-btn" type="button" data-shade="airgap">松量</button>
+              <button class="seg-btn" type="button" data-shade="wrinkle">褶皱</button>
+              <button class="seg-btn" type="button" data-shade="normals">法线</button>
+            </div>
+          </div>
+
+          <div class="dock-row">
+            <div class="dock-toggles" role="group" aria-label="图层与动态">
+              <button class="dock-btn" type="button" id="btn-avatar" title="显示或隐藏人台 (A)">人台</button>
+              <button class="dock-btn" type="button" id="btn-outline" title="显示或隐藏缝线 (O)">缝线</button>
+              <button class="dock-btn" type="button" id="btn-wire" title="显示或隐藏网格线框 (W)">线框</button>
+              <button class="dock-btn" type="button" id="btn-wind" title="开启微风并点击拨动衣面 (P)">微风</button>
+              <button class="dock-btn" type="button" id="btn-spin" title="自动旋转 (Space)">旋转</button>
+            </div>
+
+            <span class="dock-sep" aria-hidden="true"></span>
+
+            <div class="seg-rail" role="group" aria-label="机位视角">
+              <button class="seg-btn" type="button" data-cam="front" title="正面 (1)">正</button>
+              <button class="seg-btn" type="button" data-cam="back" title="背面 (2)">背</button>
+              <button class="seg-btn" type="button" data-cam="left" title="左侧 (3)">左</button>
+              <button class="seg-btn" type="button" data-cam="right" title="右侧 (4)">右</button>
+              <button class="seg-btn" type="button" data-cam="reset" title="重置视角 (R)">重置</button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Drag & Drop Overlay -->
+        <div id="drop-overlay" class="hidden">
+          <div class="drop-card">
+            <div class="drop-title">松开即可预览 3D 成衣</div>
+            <div class="drop-sub">支持 .sproj、.glb、.gltf、.obj</div>
+          </div>
+        </div>
+
+        <!-- Status Toast -->
+        <div id="status-toast" class="toast hidden" role="status">正在加载…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Embedded Fabric Physics Lab Modal -->
+  <div id="fabric-lab-drawer" class="lab-drawer hidden" role="dialog" aria-label="面料手感实验室">
+    <div class="lab-panel">
+      <div class="lab-header">
+        <h2 class="lab-title">面料手感实验室</h2>
+        <div class="lab-actions">
+          <a class="top-action" href="/fabric-lab/" target="_blank" rel="noopener">新标签打开</a>
+          <button id="btn-close-fabric-lab" class="top-action" type="button">关闭</button>
+        </div>
+      </div>
+      <iframe id="fabric-lab-frame" title="面料手感实验室"></iframe>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Image Lightbox -->
+  <div id="media-lightbox" class="lightbox hidden" role="dialog" aria-label="高清大图预览">
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lightbox-cap"></span>
+      <button id="btn-close-lightbox" class="top-action" type="button">关闭</button>
+    </div>
+  </div>
+
+  <script src="/vendor/draco/draco_wasm_wrapper.js"></script>
+  <script type="module" src="/s3d-public/viewer.js"></script>
+  <script type="module" src="/public/unified.js"></script>
+</body>
+</html>

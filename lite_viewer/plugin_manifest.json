@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "viewer_version": "v2026.12.24.1048",
+  "default_preset": "full",
+  "presets": {
+    "base": [],
+    "minimal": [],
+    "atelier-gate": [
+      "wasm-cloth-stage",
+      "mia-garment-stage",
+      "trackpad-mobile-gestures",
+      "dimensions",
+      "ax-red-zone-report"
+    ],
+    "full": [
+      "fit-maps",
+      "ax-red-zone-report",
+      "dxf-editor",
+      "posture-video",
+      "dimensions",
+      "sewing-pairs",
+      "compare",
+      "review-workbench",
+      "offline-bake",
+      "fabric-lab",
+      "et-cad",
+      "style3d-engine",
+      "trackpad-mobile-gestures"
+    ]
+  },
+  "plugins": [
+    {
+      "id": "fit-maps",
+      "title": "10-Channel Fit & Physics Maps",
+      "category": "3d-diagnostics",
+      "targets": ["python", "browser"],
+      "description": "Textured, Clay, Pieces, Fit, Pressure, Stress, Strain, Air-Gap, Wrinkle, and Normals with CLO fGlossiness shading and point probe."
+    },
+    {
+      "id": "ax-red-zone-report",
+      "title": "AX Red-Zone-Off Diagnostic Report",
+      "category": "ax",
+      "targets": ["python", "browser", "atelier-gate"],
+      "description": "Official 6-stage CLO3D red-zone-off structured error and bug report emitted automatically on make, bake, and display."
+    },
+    {
+      "id": "dxf-editor",
+      "title": "Fused 2D DXF/ET Viewer & Append-Only Editor",
+      "category": "2d-cad",
+      "targets": ["python", "browser"],
+      "description": "Unites AAMA/ASTM DXF CAD blueprint export with Pattern2DEngine Seam Walk, Ghost Align, Edge Offset, Seam Allowance, Ruler, Annotations, and Undo/Redo."
+    },
+    {
+      "id": "posture-video",
+      "title": "Fast 10-Posture Try-On & Video Studio",
+      "category": "motion-video",
+      "targets": ["python", "browser"],
+      "description": "17-joint DQS 10-posture preview and accelerated pipelined CFR H.264 video recorder with fast, balanced, and cinema presets."
+    },
+    {
+      "id": "dimensions",
+      "title": "Avatar & Garment POM Dimensions",
+      "category": "measurements",
+      "targets": ["python", "browser", "atelier-gate"],
+      "description": "Avatar vs approximate garment dimensions with M40 size-chart ease delta."
+    },
+    {
+      "id": "sewing-pairs",
+      "title": "Native Sewing Pairs & Printable Toile Sheet",
+      "category": "2d-cad",
+      "targets": ["python", "browser"],
+      "description": "Native .zprj sewing group readback, 3D seam overlay, and printable toile pairing sheet."
+    },
+    {
+      "id": "compare",
+      "title": "Side-by-Side Pattern & 10-Posture Comparison",
+      "category": "review",
+      "targets": ["python", "browser"],
+      "description": "Synchronized dual-viewport 3D/2D comparison with shared physics scales and posture lock."
+    },
+    {
+      "id": "review-workbench",
+      "title": "Multi-Revision Review Workbench",
+      "category": "review",
+      "targets": ["python", "browser"],
+      "description": "Designer/Patternmaker revision sign-off workbench (/review) with SQLite + SHA-256 receipts."
+    },
+    {
+      "id": "offline-bake",
+      "title": "Offline Standalone HTML & Handoff ZIP Baker",
+      "category": "delivery",
+      "targets": ["python"],
+      "description": "Single-file --full / --lite / --profile review HTML baker and --zip handoff bundler with embedded AX red-zone report."
+    },
+    {
+      "id": "fabric-lab",
+      "title": "Embedded Fabric Physics Lab",
+      "category": "3d-diagnostics",
+      "targets": ["python", "browser"],
+      "description": "Interactive WASM fabric drape and hand-feel calibration lab (/fabric-lab/)."
+    },
+    {
+      "id": "et-cad",
+      "title": "One-Click Boat ET CAD Bridge",
+      "category": "2d-cad",
+      "targets": ["python", "browser"],
+      "description": "Open live or baked DXF patterns directly in Boat Wine ET CAD via etdxf:// bridge."
+    },
+    {
+      "id": "style3d-engine",
+      "title": "Style3D .sproj Engine Adapter",
+      "category": "engine",
+      "targets": ["python", "browser"],
+      "description": "Fuses native Style3D .sproj parsing and Draco mesh loading into the single Lite Viewer."
+    },
+    {
+      "id": "wasm-cloth-stage",
+      "title": "Browser WASM Cloth Swatch Stage",
+      "category": "atelier-gate",
+      "targets": ["atelier-gate", "browser"],
+      "description": "Zero-backend browser WASM cloth physics swatch renderer for Atelier Gate."
+    },
+    {
+      "id": "mia-garment-stage",
+      "title": "CLO3D Mia Lightweight LV3D Garment Stage",
+      "category": "atelier-gate",
+      "targets": ["atelier-gate", "browser"],
+      "description": "Zero-backend LV3D Mia garment and POM ribbon renderer for Atelier Gate."
+    },
+    {
+      "id": "trackpad-mobile-gestures",
+      "title": "Trackpad Pan/Pinch & Mobile Multi-Touch",
+      "category": "interaction",
+      "targets": ["browser", "atelier-gate"],
+      "description": "Separates Mac trackpad pan vs pinch zoom and enables mobile multi-touch pinch zoom."
+    }
+  ]
+}

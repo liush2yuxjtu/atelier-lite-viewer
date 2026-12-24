@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>成衣工坊 · 3D 成衣与纸样展台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3E衣%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/public/app.css" />
+  <link rel="stylesheet" href="/shared/posture_video_studio.css" />
+  <link rel="stylesheet" href="/shared/dimensions_panel.css" />
+  <link rel="stylesheet" href="/shared/reference_photos.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Single-line compact sticky navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a class="nav-brand" href="/" id="brand-link">成衣工坊</a>
+      <span class="nav-progress" id="nav-progress">载入中…</span>
+    </div>
+
+    <div class="nav-center">
+      <button class="btn-outline" id="btn-open-gallery" type="button" title="按大图浏览全部款式">图库</button>
+
+      <div class="stepper" role="group" aria-label="切换款式">
+        <button class="stepper-btn" id="btn-prev" type="button" title="上一款 (←)" aria-label="上一款">‹</button>
+        <select class="stepper-select" id="garment-picker" aria-label="选择款式"></select>
+        <button class="stepper-btn" id="btn-next" type="button" title="下一款 (→)" aria-label="下一款">›</button>
+      </div>
+
+      <select class="nav-select" id="scope-filter" aria-label="筛选款式队列">
+        <option value="pass_first">已成衣</option>
+        <option value="running">制作中</option>
+        <option value="original">第一批</option>
+        <option value="resume">续做批</option>
+        <option value="quarantine">隔离档案</option>
+        <option value="failed">异常款式</option>
+        <option value="all">全部款式</option>
+      </select>
+
+      <input class="nav-search" id="spu-jump" type="search" placeholder="搜款号 / 序号" aria-label="输入款号或序号回车跳转" />
+    </div>
+
+    <div class="nav-right">
+      <div class="segmented hidden" id="role-mode-switch" role="tablist" aria-label="角色视图切换">
+        <button class="seg-item is-active" type="button" data-role-mode="patternmaker">版师开版台</button>
+        <button class="seg-item" type="button" data-role-mode="designer">设计师定稿</button>
+      </div>
+      <button class="running-link hidden" id="btn-running-jump" type="button"></button>
+      <button class="btn-ghost" id="btn-refresh" type="button" title="刷新最新进度">刷新</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Direct H1 Garment Header Strip (zero eyebrows, zero badges) -->
+    <div class="garment-bar">
+      <div class="garment-heading">
+        <div class="garment-title-row">
+          <span class="color-swatch" id="garment-swatch"></span>
+          <h1 class="garment-h1" id="garment-h1">载入中…</h1>
+        </div>
+        <p class="garment-sub" id="garment-sub"></p>
+        <div class="garment-review hidden" id="garment-review" aria-live="polite"></div>
+      </div>
+
+      <div class="garment-actions">
+        <div class="segmented" id="ref-mode-switch" role="tablist" aria-label="左侧视图切换">
+          <button class="seg-item is-active" type="button" data-ref-mode="overview">总览</button>
+          <button class="seg-item hidden" type="button" data-ref-mode="spec_set" id="seg-spec-set">规格图集</button>
+          <button class="seg-item hidden" type="button" data-ref-mode="design" id="seg-design">设计图</button>
+          <button class="seg-item" type="button" data-ref-mode="front">正面</button>
+          <button class="seg-item" type="button" data-ref-mode="back">背面</button>
+          <button class="seg-item" type="button" data-ref-mode="compare" id="seg-compare">对照</button>
+        </div>
+        <button class="btn-outline hidden" id="btn-ab-compare" type="button">并排 3D 对照</button>
+        <button class="btn-outline" id="btn-open-inspector" type="button">裁片清单</button>
+      </div>
+    </div>
+
+    <!-- Designer Zero-Jargon Visual Clarification Stage (Hidden in Patternmaker Mode) -->
+    <section class="designer-spec-stage hidden" id="designer-spec-stage" aria-label="设计师视觉定稿工作台"></section>
+
+    <!-- Opening Stage: BIG Reference Photos & 2D Pattern + HUGE 3D Interactive Try-On -->
+    <section class="hero-stage" id="hero-stage" aria-label="核心视觉展示">
+      <div class="visual-col" id="visual-col"></div>
+
+      <div class="stage-3d-col" id="viewport-wrap">
+        <canvas id="viewport" aria-label="360° 3D 成衣"></canvas>
+
+        <!-- Clean bright overlay when garment has no 3D model yet -->
+        <div class="no3d-overlay" id="no3d-overlay">
+          <h2 class="no3d-title" id="no3d-title">尚未生成 3D 成衣</h2>
+          <p class="no3d-desc" id="no3d-desc"></p>
+        </div>
+
+        <div class="stage-toast hidden" id="status-toast"></div>
+
+        <!-- One-click CLO3D Fit / Pressure / Stress / Strain Map Bar -->
+        <div class="map-bar-3d" id="map-bar-3d" role="group" aria-label="试身与力学分析图切换">
+          <button class="map-pill is-active" type="button" data-shade-mode="textured" title="面料真实渲染 (M)">面料</button>
+          <button class="map-pill" type="button" data-shade-mode="fit" title="CLO3D 试身图：舒适 / 偏紧 80% / 过紧 100% (F)">试身图</button>
+          <button class="map-pill" type="button" data-shade-mode="pressure" title="试身接触压力图：成衣对人台皮肤压力 kPa (C)">压力图</button>
+          <button class="map-pill" type="button" data-shade-mode="stress" title="面料应力图：经纬向内力 kPa (T)">应力图</button>
+          <button class="map-pill" type="button" data-shade-mode="strain" title="面料应变图：相对 2D 纸样拉伸比 100%–120% (S)">应变图</button>
+          <button class="map-pill" type="button" data-shade-mode="airgap" title="人台贴合松量图 mm (G)">松量</button>
+          <button class="map-pill" type="button" data-shade-mode="wrinkle" title="褶皱折角分布图 (K)">褶皱</button>
+        </div>
+
+        <!-- Live Hover / Click Point Telemetry Probe -->
+        <div class="probe-badge hidden" id="probe-badge" aria-live="polite"></div>
+
+        <!-- Physics Heatmap Legend (visible only in diagnostic shade modes) -->
+        <div class="legend-box hidden" id="legend-card">
+          <div class="legend-title" id="legend-title">面料应力图 Stress (kPa)</div>
+          <div class="legend-bar" id="legend-bar"></div>
+          <div class="legend-ticks" id="legend-ticks"></div>
+          <div class="legend-stats" id="legend-stats"></div>
+        </div>
+
+        <!-- Single-row compact floating 3D control dock -->
+        <div class="dock-3d" id="dock-3d">
+          <div class="dock-seg" role="group" aria-label="视角">
+            <button class="dock-btn" type="button" data-cam="front" title="正面 (1)">正</button>
+            <button class="dock-btn" type="button" data-cam="back" title="背面 (2)">背</button>
+            <button class="dock-btn" type="button" data-cam="left" title="左侧 (3)">左</button>
+            <button class="dock-btn" type="button" data-cam="right" title="右侧 (4)">右</button>
+            <button class="dock-btn" type="button" data-cam="reset" title="重置视角 (R)">复位</button>
+          </div>
+
+          <span class="dock-sep"></span>
+
+          <select class="dock-select" id="sel-shade" aria-label="3D 显示模式">
+            <option value="textured">面料</option>
+            <option value="clay">素模</option>
+            <option value="pieces">裁片</option>
+            <option value="fit">试身图 (Fit)</option>
+            <option value="pressure">压力图 (kPa)</option>
+            <option value="stress">应力图 (kPa)</option>
+            <option value="strain">应变图 (%)</option>
+            <option value="airgap">松量 (mm)</option>
+            <option value="wrinkle">褶皱 (°)</option>
+            <option value="normals">法线</option>
+          </select>
+
+          <span class="dock-sep"></span>
+
+          <div class="dock-seg" role="group" aria-label="交互开关">
+            <button class="dock-btn" type="button" id="btn-avatar" title="显示或隐藏人台 (A)">人台</button>
+            <button class="dock-btn" type="button" id="btn-unfold" title="在 3D 成衣与 2D 纸样间切换">纸样</button>
+            <button class="dock-btn" type="button" id="btn-wind" title="微风动态与点击拨动 (P)">微风</button>
+            <button class="dock-btn" type="button" id="btn-spin" title="自动旋转 (空格)">旋转</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Posture Kinematics & Video Recording Studio Bar (Always Above the Fold) -->
+    <div id="posture-studio-mount" style="padding: 10px 24px 6px; background: var(--surface); border-bottom: 1px solid var(--line);"></div>
+
+    <!-- Main Single-Row 3D Control Strip (Simple, Few Words, Always Accessible) -->
+    <div class="studio-strip" id="studio-strip" aria-label="3D 交互调节">
+      <div class="strip-group">
+        <label class="strip-slider" title="2D 纸样 ⇄ 3D 成衣">
+          <span>2D⇄3D</span>
+          <input id="sl-morph" type="range" min="0" max="100" value="100" aria-label="2D 纸样与 3D 成衣展开比例" />
+          <strong id="val-morph">100%</strong>
+        </label>
+
+        <label class="strip-slider" title="裁片炸开">
+          <span>炸开</span>
+          <input id="sl-explode" type="range" min="0" max="100" value="0" aria-label="裁片炸开距离" />
+          <strong id="val-explode">0%</strong>
+        </label>
+
+        <label class="strip-slider" title="微风强度">
+          <span>微风</span>
+          <input id="sl-wind" type="range" min="0" max="100" value="35" aria-label="微风强度" />
+          <strong id="val-wind">35%</strong>
+        </label>
+      </div>
+
+      <span class="strip-sep"></span>
+
+      <div class="strip-group">
+        <label class="strip-field" title="影棚灯光">
+          <span>灯光</span>
+          <select id="sel-light" aria-label="影棚灯光">
+            <option value="studio">影棚柔光</option>
+            <option value="contrast">高反差</option>
+            <option value="warm">暖光展厅</option>
+          </select>
+        </label>
+
+        <label class="strip-field" id="colorway-wrap" title="配色方案">
+          <span>配色</span>
+          <select id="sel-colorway" aria-label="配色方案"></select>
+        </label>
+
+        <div class="segmented" role="group" aria-label="网格辅助显示">
+          <button class="seg-item strip-toggle" type="button" id="btn-outline" title="缝线轮廓 (O)">缝线</button>
+          <button class="seg-item strip-toggle" type="button" id="btn-wire" title="网格线框 (W)">线框</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="gallery-section ab-compare hidden" id="section-ab-compare" aria-labelledby="ab-heading">
+      <div class="section-head">
+        <h2 id="ab-heading">并排 3D 对照</h2>
+        <div class="segmented" role="group" aria-label="对照视角">
+          <button class="seg-item" type="button" data-ab-camera="front">正面</button>
+          <button class="seg-item" type="button" data-ab-camera="back">背面</button>
+          <button class="seg-item" type="button" data-ab-camera="right">右侧</button>
+          <button class="seg-item" type="button" id="ab-spin" aria-pressed="false">同步旋转</button>
+        </div>
+      </div>
+      <div class="ab-compare__grid" id="ab-compare-grid"></div>
+    </section>
+
+    <!-- Designer Reference: Avatar vs Approximate Garment Dimensions -->
+    <section class="gallery-section hidden" id="section-dimensions" aria-label="人台尺寸与成衣大致尺寸对照">
+      <div id="dimensions-panel"></div>
+    </section>
+
+    <!-- Below the Fold 1: Six-View High-Res Studio Renders -->
+    <section class="gallery-section" id="section-six">
+      <div class="section-head">
+        <h2>六视角成衣渲染</h2>
+        <div class="section-links">
+          <button class="text-link hidden" type="button" id="btn-open-compare">查看正背对比大图</button>
+        </div>
+      </div>
+      <div class="six-grid" id="six-grid"></div>
+    </section>
+
+    <!-- Below the Fold 2: Monumental Full-Width 2D Pattern Sheet -->
+    <section class="gallery-section" id="section-pattern">
+      <div class="section-head">
+        <h2>二维纸样</h2>
+        <div class="section-links" id="pattern-actions"></div>
+      </div>
+      <div class="pattern-sheet" id="pattern-sheet"></div>
+      <div class="spec-line" id="pattern-specs"></div>
+    </section>
+
+    <!-- Below the Fold 3: Concise Chinese Fit Notes + Collapsed Technical Specs -->
+    <section class="gallery-section" id="section-notes">
+      <div class="section-head">
+        <h2>版型说明</h2>
+      </div>
+      <div class="notes-grid" id="notes-grid"></div>
+      <details class="tech-details" id="tech-details">
+        <summary>展开技术参数与工程记录</summary>
+        <div class="tech-grid" id="tech-grid"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Visual Lookbook Gallery Drawer (Pick garments by BIG photos) -->
+  <aside class="drawer drawer-gallery" id="gallery-drawer" aria-label="全部款式图库">
+    <div class="drawer-head">
+      <h2>全部款式图库</h2>
+      <button class="btn-ghost" type="button" id="btn-close-gallery">关闭</button>
+    </div>
+    <div class="gallery-toolbar">
+      <div class="segmented" id="gallery-tabs">
+        <button class="seg-item is-active" type="button" data-gcat="pass">已成衣</button>
+        <button class="seg-item" type="button" data-gcat="long">长袖T恤</button>
+        <button class="seg-item" type="button" data-gcat="short">短袖T恤</button>
+        <button class="seg-item" type="button" data-gcat="running">制作中</button>
+        <button class="seg-item" type="button" data-gcat="quarantine">隔离</button>
+        <button class="seg-item" type="button" data-gcat="all">全部</button>
+      </div>
+      <input class="nav-search" id="gallery-search" type="search" placeholder="筛选款号 / 序号" />
+    </div>
+    <div class="drawer-body">
+      <div class="lookbook-grid" id="lookbook-grid"></div>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Piece & Physics Inspector Drawer -->
+  <aside class="drawer drawer-right" id="inspector-drawer" aria-label="裁片清单与物理数据">
+    <div class="drawer-head">
+      <h2>裁片清单</h2>
+      <button class="btn-ghost" type="button" id="btn-close-inspector">关闭</button>
+    </div>
+    <div class="drawer-body">
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <span>物理仿真数据</span>
+        </div>
+        <div class="kv-list" id="physics-summary">
+          <div class="kv"><span>状态</span><strong>载入中…</strong></div>
+        </div>
+      </div>
+
+      <div class="ctrl-group hidden" id="selected-panel">
+        <div class="ctrl-label-row">
+          <span>当前选中裁片</span>
+          <div style="display:flex; gap:10px">
+            <button class="text-link" type="button" id="btn-solo-piece">独显</button>
+            <button class="text-link" type="button" id="btn-focus-piece">聚焦</button>
+            <button class="text-link" type="button" id="btn-clear-sel">取消</button>
+          </div>
+        </div>
+        <div class="kv-list" id="selected-info"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <span>裁片清单 (<span id="piece-count">0</span>)</span>
+          <button class="text-link" type="button" id="btn-show-all">全部显示</button>
+        </div>
+        <div class="piece-list" id="piece-list"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="btn-primary" id="btn-export-glb" type="button" style="width:100%">导出 GLB 模型</button>
+        <p class="shortcut-hint">快捷键：←/→ 切款 · 1-4 视角 · A 人台 · M 面料 · F 试身 · C 压力 · T 应力 · S 应变 · G 松量 · K 褶皱 · P 微风 · 空格旋转</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full-Resolution Lightbox Gallery -->
+  <dialog class="lightbox" id="lightbox" aria-label="高清大图预览">
+    <div class="lb-bar">
+      <span id="lb-caption"></span>
+      <button class="lb-close" type="button" id="lb-close" autofocus>关闭 (Esc)</button>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <button class="lb-nav lb-prev" type="button" id="lb-prev" aria-label="上一张">‹</button>
+      <img id="lb-img" alt="成衣高清大图" />
+      <button class="lb-nav lb-next" type="button" id="lb-next" aria-label="下一张">›</button>
+    </div>
+  </dialog>
+
+  <script src="/vendor/draco/draco_wasm_wrapper.js"></script>
+  <script type="module" src="/public/garment_page.js"></script>
+</body>
+</html>

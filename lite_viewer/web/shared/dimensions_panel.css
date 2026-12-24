@@ -1,0 +1,268 @@
+/* Shared Avatar vs Approximate Garment Dimensions Comparison Widget
+ * Theme-adaptive (light / dark) for Garment Lite Viewer, CLO3D Lite Viewer,
+ * Style3D Lite Viewer, and Offline Standalone/Review HTML.
+ */
+
+.dim-card {
+  --dim-bg: rgba(255, 255, 255, 0.88);
+  --dim-bg-subtle: rgba(15, 23, 42, 0.035);
+  --dim-border: rgba(15, 23, 42, 0.11);
+  --dim-fg: #14181f;
+  --dim-muted: #5c6574;
+  --dim-accent: #1d4ed8;
+  --dim-pos: #0f766e;
+  --dim-neg: #b45309;
+  --dim-warn-bg: rgba(217, 119, 6, 0.11);
+  --dim-warn-fg: #9a3412;
+  --dim-ok-bg: rgba(15, 118, 110, 0.10);
+  --dim-ok-fg: #115e59;
+
+  color: var(--dim-fg);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dim-card.is-dark {
+  --dim-bg: rgba(20, 25, 36, 0.86);
+  --dim-bg-subtle: rgba(255, 255, 255, 0.05);
+  --dim-border: rgba(255, 255, 255, 0.12);
+  --dim-fg: #e7ecf5;
+  --dim-muted: #9aa7bd;
+  --dim-accent: #7ab3ff;
+  --dim-pos: #34d399;
+  --dim-neg: #fbbf24;
+  --dim-warn-bg: rgba(251, 191, 36, 0.16);
+  --dim-warn-fg: #fde68a;
+  --dim-ok-bg: rgba(52, 211, 153, 0.15);
+  --dim-ok-fg: #6ee7b7;
+}
+
+.dim-card.is-boxed {
+  background: var(--dim-bg);
+  border: 1px solid var(--dim-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.dim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.dim-title {
+  font-weight: 650;
+  font-size: 12.5px;
+  color: var(--dim-fg);
+}
+
+.dim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--dim-bg-subtle);
+  color: var(--dim-muted);
+}
+
+.dim-badge.is-m40 {
+  background: var(--dim-ok-bg);
+  color: var(--dim-ok-fg);
+}
+
+.dim-badge.is-non-m40 {
+  background: var(--dim-warn-bg);
+  color: var(--dim-warn-fg);
+}
+
+.dim-summary-line {
+  font-size: 11px;
+  color: var(--dim-muted);
+  margin: 0 0 8px;
+}
+
+.dim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-card.is-compact {
+  font-size: 11px;
+}
+
+.dim-card.is-compact .dim-table th,
+.dim-card.is-compact .dim-table td {
+  padding: 4px 2px;
+}
+
+.dim-card.is-compact .dim-label {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dim-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dim-muted);
+  text-align: right;
+  padding: 4px 4px 5px;
+  border-bottom: 1px solid var(--dim-border);
+  white-space: nowrap;
+}
+
+.dim-table th:first-child,
+.dim-table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.dim-table th:last-child,
+.dim-table td:last-child {
+  padding-right: 0;
+}
+
+.dim-table td {
+  padding: 4.5px 4px;
+  border-bottom: 1px solid var(--dim-border);
+  text-align: right;
+  vertical-align: middle;
+}
+
+.dim-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dim-label {
+  font-weight: 550;
+  color: var(--dim-fg);
+  white-space: nowrap;
+}
+
+.dim-val {
+  font-weight: 600;
+  color: var(--dim-fg);
+  white-space: nowrap;
+}
+
+.dim-val.is-muted {
+  color: var(--dim-muted);
+  font-weight: 400;
+}
+
+.dim-subtag {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 500;
+  background: var(--dim-bg-subtle);
+  color: var(--dim-muted);
+  vertical-align: 1px;
+}
+
+.dim-delta {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dim-delta.is-pos {
+  color: var(--dim-pos);
+}
+
+.dim-delta.is-neg {
+  color: var(--dim-neg);
+}
+
+.dim-cue {
+  display: block;
+  font-size: 10px;
+  font-weight: 450;
+  color: var(--dim-muted);
+}
+
+.dim-foot {
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: var(--dim-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dim-m40-details {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--dim-muted);
+}
+
+.dim-m40-details summary {
+  cursor: pointer;
+  user-select: none;
+  color: var(--dim-accent);
+  font-weight: 550;
+}
+
+.dim-m40-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--dim-bg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide horizontal layout for CLO3D Lite Viewer strip */
+.dim-card.is-wide .dim-body-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(360px, 1.8fr);
+  gap: 12px 20px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .dim-card.is-wide .dim-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dim-avatar-box {
+  background: var(--dim-bg-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.dim-avatar-name {
+  font-weight: 650;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.dim-avatar-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-avatar-kv span {
+  color: var(--dim-muted);
+  font-size: 11px;
+}
+
+.dim-avatar-kv strong {
+  color: var(--dim-fg);
+  font-weight: 600;
+  margin-left: 4px;
+}

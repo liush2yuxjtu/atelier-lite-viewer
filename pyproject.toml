@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atelier-lite-viewer"
+version = "2026.12.24.1048"
+description = "Standalone Base + Plugins 3D Garment & Pattern Lite Viewer (CLO3D, Style3D, DXF Editor, AX Red-Zone-Off, Fast 10-Posture Video)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["clo3d", "style3d", "garment", "3d-viewer", "dxf", "pattern", "fashion-tech", "ax"]
+
+[project.urls]
+Homepage = "https://github.com/liush2yuxjtu/atelier-lite-viewer"
+Repository = "https://github.com/liush2yuxjtu/atelier-lite-viewer"
+
+[project.scripts]
+lite-viewer = "lite_viewer.server:main"
+atelier-lite-viewer = "lite_viewer.server:main"
+
+[tool.setuptools.packages.find]
+include = ["lite_viewer*"]
+
+[tool.setuptools.package-data]
+lite_viewer = [
+  "plugin_manifest.json",
+  "web/**/*",
+]

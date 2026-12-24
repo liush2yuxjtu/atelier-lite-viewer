@@ -1,0 +1,487 @@
+/* Shared 10-Posture Kinematics & Video Recording Studio UI
+ * Supports both light editorial theme (CLO3D Lite Viewer) and dark studio theme (Style3D & Unified Viewers).
+ */
+
+.pvs-bar {
+  --pvs-bg: rgba(255, 255, 255, 0.94);
+  --pvs-bg-soft: #f5f5f7;
+  --pvs-border: rgba(17, 19, 24, 0.11);
+  --pvs-ink: #111318;
+  --pvs-muted: #5d6473;
+  --pvs-pill-bg: #ffffff;
+  --pvs-pill-hover: #eef1f6;
+  --pvs-accent: #111318;
+  --pvs-accent-ink: #ffffff;
+  --pvs-rec: #dc2626;
+  --pvs-rec-soft: rgba(220, 38, 38, 0.1);
+  --pvs-ok: #059669;
+  --pvs-warn: #d97706;
+  --pvs-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--pvs-bg);
+  border: 1px solid var(--pvs-border);
+  border-radius: 14px;
+  box-shadow: var(--pvs-shadow);
+  color: var(--pvs-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+  font-size: 12.5px;
+  backdrop-filter: blur(12px);
+}
+
+.pvs-bar[data-theme="dark"] {
+  --pvs-bg: rgba(19, 23, 33, 0.92);
+  --pvs-bg-soft: rgba(255, 255, 255, 0.05);
+  --pvs-border: rgba(255, 255, 255, 0.11);
+  --pvs-ink: #eef2f8;
+  --pvs-muted: #9aa4b8;
+  --pvs-pill-bg: rgba(255, 255, 255, 0.06);
+  --pvs-pill-hover: rgba(255, 255, 255, 0.13);
+  --pvs-accent: #38bdf8;
+  --pvs-accent-ink: #07131e;
+  --pvs-rec: #ef4444;
+  --pvs-rec-soft: rgba(239, 68, 68, 0.18);
+  --pvs-ok: #34d399;
+  --pvs-warn: #fbbf24;
+  --pvs-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+.pvs-bar.pvs-floating {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 64px;
+  z-index: 18;
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+.pvs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pvs-bar.pvs-floating.is-collapsed .pvs-body {
+  display: none;
+}
+
+.pvs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pvs-row-top {
+  justify-content: space-between;
+}
+
+.pvs-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pvs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pvs-bg-soft);
+  border: 1px solid var(--pvs-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pvs-ink);
+  white-space: nowrap;
+}
+
+.pvs-focus-tip {
+  color: var(--pvs-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 560px;
+}
+
+.pvs-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pvs-pill {
+  appearance: none;
+  border: 1px solid var(--pvs-border);
+  background: var(--pvs-pill-bg);
+  color: var(--pvs-ink);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.pvs-pill:hover {
+  background: var(--pvs-pill-hover);
+}
+
+.pvs-pill.is-active {
+  background: var(--pvs-accent);
+  color: var(--pvs-accent-ink);
+  border-color: var(--pvs-accent);
+  font-weight: 600;
+}
+
+.pvs-pill-num {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+  margin-right: 3px;
+  font-size: 11px;
+}
+
+.pvs-pill.is-active .pvs-pill-num {
+  opacity: 0.85;
+}
+
+.pvs-transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.pvs-btn {
+  appearance: none;
+  border: 1px solid var(--pvs-border);
+  background: var(--pvs-pill-bg);
+  color: var(--pvs-ink);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+
+.pvs-btn:hover:not(:disabled):not(.is-active):not(.pvs-btn-primary):not(.pvs-btn-rec) {
+  background: var(--pvs-pill-hover);
+}
+
+.pvs-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pvs-btn.is-active {
+  background: var(--pvs-accent);
+  color: var(--pvs-accent-ink);
+  border-color: var(--pvs-accent);
+  font-weight: 600;
+}
+
+.pvs-btn.is-active:hover:not(:disabled) {
+  opacity: 0.9;
+  background: var(--pvs-accent);
+}
+
+.pvs-btn-primary {
+  background: var(--pvs-accent);
+  color: var(--pvs-accent-ink);
+  border-color: var(--pvs-accent);
+  font-weight: 600;
+}
+
+.pvs-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  background: var(--pvs-accent);
+}
+
+.pvs-btn-rec {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: var(--pvs-rec);
+  background: var(--pvs-rec-soft);
+  font-weight: 600;
+}
+
+.pvs-btn-rec.is-recording {
+  background: var(--pvs-rec);
+  color: #ffffff;
+  border-color: var(--pvs-rec);
+  animation: pvsPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pvsPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+
+.pvs-scrub {
+  flex: 1 1 120px;
+  min-width: 90px;
+  accent-color: var(--pvs-accent);
+  cursor: pointer;
+}
+
+.pvs-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--pvs-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pvs-select {
+  border: 1px solid var(--pvs-border);
+  background: var(--pvs-pill-bg);
+  color: var(--pvs-ink);
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pvs-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pvs-live-metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--pvs-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pvs-live-metrics strong {
+  color: var(--pvs-ink);
+  font-weight: 600;
+}
+
+.pvs-collapse-btn {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+/* Recording progress HUD inside 3D viewport */
+.pvs-rec-hud {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(15, 20, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f3f6fb;
+  font-size: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.pvs-rec-hud.hidden {
+  display: none !important;
+}
+
+.pvs-rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex: none;
+  animation: pvsPulse 1s ease-in-out infinite;
+}
+
+.pvs-rec-progress {
+  width: 110px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.pvs-rec-progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  width: 0%;
+  transition: width 0.08s linear;
+}
+
+/* Modal for reviewing recorded MP4 + 10-posture chapters */
+.pvs-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 12, 20, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pvs-modal-backdrop.hidden {
+  display: none !important;
+}
+
+.pvs-modal {
+  width: min(1060px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #121722;
+  color: #edf2f9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+}
+
+.pvs-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pvs-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pvs-modal-sub {
+  font-size: 12px;
+  color: #9aa7bd;
+  margin-top: 2px;
+}
+
+.pvs-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pvs-video-el {
+  width: 100%;
+  max-height: 54vh;
+  border-radius: 10px;
+  background: #090d14;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pvs-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pvs-modal-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pvs-modal-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f6fb;
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pvs-modal-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pvs-modal-btn.is-primary {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #06141f;
+  font-weight: 600;
+}
+
+.pvs-chapter-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.pvs-chapter-table th,
+.pvs-chapter-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+.pvs-chapter-table th {
+  color: #93a3ba;
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.pvs-chapter-table tr:hover td {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.pvs-seek-btn {
+  appearance: none;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.pvs-seek-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.pvs-disclaimer {
+  font-size: 11.5px;
+  color: #8f9db3;
+  line-height: 1.45;
+}

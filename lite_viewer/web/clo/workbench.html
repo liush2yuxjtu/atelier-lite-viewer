@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>审版协作台 · 成衣工坊</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/public/app.css">
+  <link rel="stylesheet" href="/public/workbench.css">
+  <script src="/public/workbench.js" defer></script>
+</head>
+<body class="review">
+  <header class="review-nav">
+    <div class="review-nav-inner">
+      <a href="/" class="review-home">成衣工坊</a>
+      <a href="/review" class="review-index">审版协作台</a>
+      <nav id="role-nav" aria-label="切换角色"></nav>
+    </div>
+  </header>
+  <main id="review-main" class="review-shell">
+    <p>正在读取版次…</p>
+  </main>
+  <dialog id="review-image" aria-labelledby="image-title">
+    <div class="image-bar">
+      <h2 id="image-title"></h2>
+      <button id="image-close" type="button" class="review-button">关闭</button>
+    </div>
+    <img id="image-full" alt="">
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,4 @@
+include LICENSE README.md CHANGELOG.md
+include lite_viewer/plugin_manifest.json
+recursive-include lite_viewer/web *
+recursive-include ts *
