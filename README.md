@@ -11,9 +11,35 @@
 [![Python Wheel](https://img.shields.io/badge/Python_Wheel-768_KB_·_0_Deps-10B981?style=for-the-badge&logo=python&logoColor=white)](https://github.com/liush2yuxjtu/atelier-lite-viewer/releases/download/v2026.12.24.1048/atelier_lite_viewer-2026.12.24.1048-py3-none-any.whl)
 [![MIT License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-[**Try the Live Interactive 3D Demo (No Install, Zero Server) →**](https://liush2yuxjtu.github.io/atelier-lite-viewer/)
+[**Try the Live Interactive 3D Demo (No Install, Zero Server) →**](https://liush2yuxjtu.github.io/atelier-lite-viewer/) · [**Watch Full 1440×900 ZoomCut Walkthrough MP4 →**](https://liush2yuxjtu.github.io/atelier-lite-viewer/media/atelier-lite-viewer-demo.mp4)
+
+<br />
+
+<a href="https://liush2yuxjtu.github.io/atelier-lite-viewer/">
+  <img src="docs/media/atelier-lite-viewer-preview.gif" alt="Atelier Lite Viewer — Interactive 3D Silk Gown, Fit Maps, 10-Posture Try-On & 2D DXF Editor Walkthrough" width="100%" />
+</a>
 
 </div>
+
+---
+
+## Visual Walkthrough & Live Snapshots
+
+| 1. 3D Silk PBR Stage & 2D Reference | 2. CLO 3D Fit / Stress / Strain / Pressure Maps |
+| :---: | :---: |
+| ![3D Silk Gown Hero Stage](docs/media/01-hero-3d-silk.png) | ![CLO3D Fit Map Diagnostics](docs/media/02-fit-map-diagnostics.png) |
+| **3. Real-Time 10-Posture Kinematic Try-On** | **4. Fused 2D DXF Seam-Walk & 1cm Allowance Editor** |
+| ![10-Posture Kinematic Try-On](docs/media/03-10posture-motion.png) | ![Fused 2D DXF Pattern2DEngine Editor](docs/media/04-dxf-seam-walk-editor.png) |
+
+<details>
+<summary>6-Frame ZoomCut Walkthrough Storyboard & Full MP4 Link</summary>
+
+![Atelier Lite Viewer 6-Frame ZoomCut Storyboard](docs/media/atelier-lite-viewer-demo-filmstrip.png)
+
+- **Full CFR 30fps H.264 MP4 (`1440×900`, zero-flicker verified)**: [Download / Stream `atelier-lite-viewer-demo.mp4`](https://liush2yuxjtu.github.io/atelier-lite-viewer/media/atelier-lite-viewer-demo.mp4)
+- **Live Interactive Demo (GitHub Pages)**: [https://liush2yuxjtu.github.io/atelier-lite-viewer/](https://liush2yuxjtu.github.io/atelier-lite-viewer/)
+
+</details>
 
 ---
 

@@ -9,7 +9,11 @@
 import { Pattern2DEngine } from './pattern2d_editor.js';
 
 function toPointsCm(pc) {
+  const outerRing = Array.isArray(pc.outer_rings) && pc.outer_rings.length > 0 && Array.isArray(pc.outer_rings[0]) && pc.outer_rings[0].length >= 3
+    ? pc.outer_rings[0]
+    : null;
   const raw =
+    outerRing ||
     (Array.isArray(pc.outline_cm) && pc.outline_cm.length >= 3 && pc.outline_cm) ||
     (Array.isArray(pc.boundary) && pc.boundary.length >= 3 && pc.boundary) ||
     (Array.isArray(pc.outer_loop) && pc.outer_loop.length >= 3 && pc.outer_loop) ||
@@ -21,20 +25,25 @@ function toPointsCm(pc) {
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-    // Auto-convert mm to cm when coordinate span exceeds 250 units
-    const scale = span > 250 ? 0.1 : 1.0;
-    return pts.map(([x, y]) => [x * scale, y * scale]);
+    // Auto-convert mm to cm when coordinate span exceeds 250 units (or matches width_cm * 10)
+    const scale = (pc.width_cm && span > pc.width_cm * 4) || span > 250 ? 0.1 : 1.0;
+    const out = pts.map(([x, y]) => [x * scale, y * scale]);
+    // Remove duplicate closing point if identical to first
+    if (out.length > 3 && Math.hypot(out[0][0] - out[out.length - 1][0], out[0][1] - out[out.length - 1][1]) < 1e-3) {
+      out.pop();
+    }
+    return { pts: out, scale };
   }
   const w = Math.max(5, Number(pc.width_cm || 30));
   const h = Math.max(5, Number(pc.height_cm || 45));
-  return [[0, 0], [w, 0], [w, h], [0, h]];
+  return { pts: [[0, 0], [w, 0], [w, h], [0, h]], scale: 1.0 };
 }
 
 export function adaptDxfJsonToPattern2D(dxfData, garmentId = 'garment') {
   const rawPieces = Array.isArray(dxfData?.pieces) ? dxfData.pieces : [];
   const pieces = rawPieces.map((pc, idx) => {
     const id = String(pc.id || pc.display_name || `P${idx + 1}`);
-    const pts = toPointsCm(pc);
+    const { pts, scale } = toPointsCm(pc);
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const minX = Math.min(...xs);
@@ -64,7 +73,10 @@ export function adaptDxfJsonToPattern2D(dxfData, garmentId = 'garment') {
     }
 
     const cx = (minX + maxX) * 0.5;
-    const grainline_cm = [[cx, minY + height * 0.25], [cx, maxY - height * 0.25]];
+    const realGrain = Array.isArray(pc.grainlines) && pc.grainlines.length > 0 && pc.grainlines[0].length >= 2
+      ? pc.grainlines[0].map(([gx, gy]) => [Number(gx) * scale, Number(gy) * scale])
+      : null;
+    const grainline_cm = realGrain || [[cx, minY + height * 0.25], [cx, maxY - height * 0.25]];
 
     return {
       id,
