@@ -7,7 +7,7 @@
  * unified Lite Viewer without breaking existing Blueprint SVG/PNG/DXF export or ET CAD open.
  */
 
-import { Pattern2DEngine } from '/lite-viewer/pattern2d_editor.js';
+import { Pattern2DEngine } from './pattern2d_editor.js';
 
 export function adaptDxfJsonToPattern2D(dxfData, garmentId = 'garment') {
   const rawPieces = Array.isArray(dxfData?.pieces) ? dxfData.pieces : [];

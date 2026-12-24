@@ -920,7 +920,21 @@ def _write_assets(
         from plugins.ax_red_zone import build_red_zone_off_report  # type: ignore
 
         for spu in baked_spus:
-            gdir = ctx._resolve_garment_dir(spu) if hasattr(ctx, "_resolve_garment_dir") else None
+            gdir = None
+            entries = getattr(ctx, "standalone_entries", None)
+            if isinstance(entries, dict):
+                ent = entries.get(spu)
+                if isinstance(ent, dict):
+                    gdir = ent.get("dir") or ent.get("garment_dir") or ent.get("path")
+            elif isinstance(entries, list):
+                for _e in entries:
+                    if isinstance(_e, dict) and (_e.get("spu") == spu or _e.get("id") == spu):
+                        gdir = _e.get("dir") or _e.get("garment_dir") or _e.get("path")
+                        break
+            if gdir is None and hasattr(ctx, "resolve_garment_dir"):
+                gdir = ctx.resolve_garment_dir("pass", spu) or ctx.resolve_garment_dir("all", spu)
+            if gdir is None and getattr(ctx, "run_root", None) and Path(ctx.run_root).is_dir():
+                gdir = ctx.run_root
             ax_red_zone_reports[spu] = build_red_zone_off_report(
                 phase="bake",
                 garment_id=spu,

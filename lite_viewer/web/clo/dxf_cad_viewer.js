@@ -204,7 +204,8 @@ export class DxfCadViewer {
       this._syncHighlightClasses();
     } else if (this.viewMode === 'editor') {
       const vp = this.root.querySelector('#cad-viewport');
-      import('/lite-viewer/dxf_editor_bridge.js')
+      const bridgeUrl = new URL('./lite-viewer/dxf_editor_bridge.js', window.location.href).href;
+      import(bridgeUrl)
         .then(({ mountFusedDxfEditor }) => mountFusedDxfEditor(vp, this.data, this.garmentId))
         .catch((err) => {
           if (vp) vp.innerHTML = `<div class="pattern-empty">走线编辑器加载失败 (${escHtml(err?.message || String(err))})。</div>`;
