@@ -204,7 +204,7 @@ export class DxfCadViewer {
       this._syncHighlightClasses();
     } else if (this.viewMode === 'editor') {
       const vp = this.root.querySelector('#cad-viewport');
-      const bridgeUrl = new URL('./lite-viewer/dxf_editor_bridge.js', window.location.href).href;
+      const bridgeUrl = window.__LITE_VIEWER_DXF_EDITOR_URL__ || new URL('./lite-viewer/dxf_editor_bridge.js', window.location.href).href;
       import(bridgeUrl)
         .then(({ mountFusedDxfEditor }) => mountFusedDxfEditor(vp, this.data, this.garmentId))
         .catch((err) => {

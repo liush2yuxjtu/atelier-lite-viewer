@@ -898,6 +898,7 @@ def _write_assets(
         bind_route("/shared/ten_postures_pack.json", tp_id)
 
     # Bake JS ES modules (gzipped base64 so total HTML stays compact)
+    lv_pub_dir = REPO_ROOT / "tools" / "lite-viewer" / "public"
     js_modules = {
         "draco_wrapper": _gz_b64((VENDOR_DIR / "draco" / "draco_wasm_wrapper.js").read_bytes()),
         "three": _gz_b64((VENDOR_DIR / "three.module.min.js").read_bytes()),
@@ -909,6 +910,14 @@ def _write_assets(
         "studio3d": _gz_b64((PUBLIC_DIR / "studio3d.js").read_bytes()),
         "dxf_cad": _gz_b64((PUBLIC_DIR / "dxf_cad_viewer.js").read_bytes()),
         "garment_page": _gz_b64((PUBLIC_DIR / "garment_page.js").read_bytes()),
+        **(
+            {
+                "pattern2d_editor": _gz_b64((lv_pub_dir / "pattern2d_editor.js").read_bytes()),
+                "dxf_editor_bridge": _gz_b64((lv_pub_dir / "dxf_editor_bridge.js").read_bytes()),
+            }
+            if (lv_pub_dir / "pattern2d_editor.js").is_file() and (lv_pub_dir / "dxf_editor_bridge.js").is_file()
+            else {}
+        ),
     }
 
     # Generate official CLO3D `$red-zone-off` AX diagnostic report for every baked garment
@@ -1125,6 +1134,14 @@ def _write_assets(
       .replace(/from\s+['"]\/vendor\/GLTFExporter\.js['"]/g, `from '${gltfUrl}'`)
       .replace(/from\s+['"]\/shared\/posture_video_studio\.js['"]/g, `from '${postureUrl}'`);
     const studioUrl = URL.createObjectURL(new Blob([studioSrc], { type: 'text/javascript' }));
+
+    if (mods.pattern2d_editor && mods.dxf_editor_bridge) {
+      const p2dSrc = decText.decode(await gunzipB64(mods.pattern2d_editor));
+      const p2dUrl = URL.createObjectURL(new Blob([p2dSrc], { type: 'text/javascript' }));
+      const bridgeSrc = decText.decode(await gunzipB64(mods.dxf_editor_bridge))
+        .replace(/from\s+['"](?:\.|\/lite-viewer)\/pattern2d_editor\.js['"]/g, `from '${p2dUrl}'`);
+      window.__LITE_VIEWER_DXF_EDITOR_URL__ = URL.createObjectURL(new Blob([bridgeSrc], { type: 'text/javascript' }));
+    }
 
     const dxfCadSrc = decText.decode(await gunzipB64(mods.dxf_cad));
     const dxfCadUrl = URL.createObjectURL(new Blob([dxfCadSrc], { type: 'text/javascript' }));
