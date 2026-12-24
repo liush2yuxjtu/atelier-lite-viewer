@@ -908,6 +908,7 @@ def _write_assets(
         "dimensions_panel": _gz_b64((shared_dir / "dimensions_panel.js").read_bytes()),
         "reference_photos": _gz_b64((shared_dir / "reference_photos.js").read_bytes()),
         "studio3d": _gz_b64((PUBLIC_DIR / "studio3d.js").read_bytes()),
+        "compare_rig": _gz_b64((PUBLIC_DIR / "compare_rig.js").read_bytes()),
         "dxf_cad": _gz_b64((PUBLIC_DIR / "dxf_cad_viewer.js").read_bytes()),
         "garment_page": _gz_b64((PUBLIC_DIR / "garment_page.js").read_bytes()),
         **(
@@ -1154,8 +1155,14 @@ def _write_assets(
     const refPhotosSrc = decText.decode(await gunzipB64(mods.reference_photos));
     const refPhotosUrl = URL.createObjectURL(new Blob([refPhotosSrc], { type: 'text/javascript' }));
 
+    const compareRigSrc = mods.compare_rig
+      ? decText.decode(await gunzipB64(mods.compare_rig))
+      : 'export class SyncedCompareRig { register(){} frameAll(){} resizePreserveCamera(){} setLocked(){} setSpin(){} refreshAnchors(){} } export function computeCompareDelta(){ return null; } export function exportComparisonPng(){ return false; }';
+    const compareRigUrl = URL.createObjectURL(new Blob([compareRigSrc], { type: 'text/javascript' }));
+
     const pageSrc = decText.decode(await gunzipB64(mods.garment_page))
       .replace(/from\s+['"]\/public\/studio3d\.js['"]/g, `from '${studioUrl}'`)
+      .replace(/from\s+['"]\/public\/compare_rig\.js['"]/g, `from '${compareRigUrl}'`)
       .replace(/from\s+['"]\/public\/dxf_cad_viewer\.js['"]/g, `from '${dxfCadUrl}'`)
       .replace(/from\s+['"]\/shared\/posture_video_studio\.js['"]/g, `from '${postureUrl}'`)
       .replace(/from\s+['"]\/shared\/dimensions_panel\.js['"]/g, `from '${dimPanelUrl}'`)

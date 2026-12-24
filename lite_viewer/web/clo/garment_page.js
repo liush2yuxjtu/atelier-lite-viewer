@@ -1,4 +1,5 @@
 import { Studio3DEngine } from '/public/studio3d.js';
+import { SyncedCompareRig, computeCompareDelta, exportComparisonPng } from '/public/compare_rig.js';
 import { DxfCadViewer, bindEtOpen } from '/public/dxf_cad_viewer.js';
 import { PostureVideoStudio, queryPosedCapsulesDistance } from '/shared/posture_video_studio.js';
 import { renderDimensionsPanel } from '/shared/dimensions_panel.js';
@@ -36,7 +37,24 @@ const abSection = document.getElementById('section-ab-compare');
 const abGrid = document.getElementById('ab-compare-grid');
 const abLink = document.getElementById('btn-ab-compare');
 const abSpin = document.getElementById('ab-spin');
-const ab = { group: null, items: [], views: [], visible: false, loading: false, box: null };
+const abLock = document.getElementById('ab-lock');
+const abAvatar = document.getElementById('ab-avatar');
+const abExport = document.getElementById('ab-export');
+const abDelta = document.getElementById('ab-delta');
+const abMapBar = document.getElementById('ab-map-bar');
+const navCompareLink = document.getElementById('nav-compare-link');
+const abRig = new SyncedCompareRig({ aligned: true, locked: true });
+const ab = {
+  group: null,
+  items: [],
+  views: [],
+  visible: false,
+  loading: false,
+  box: null,
+  shade: 'textured',
+  camera: 'front',
+  showAvatar: true,
+};
 
 const engine = new Studio3DEngine({
   queryPosedCapsulesDistance,
@@ -890,7 +908,12 @@ function renderAbComparison(item) {
     article.className = 'ab-compare__card';
     article.innerHTML = `
       <div class="ab-compare__meta"></div>
-      <div class="ab-compare__viewport"><canvas></canvas><div class="stage-toast hidden" role="status"></div></div>
+      <div class="ab-compare__viewport">
+        <canvas></canvas>
+        <div class="ab-compare__crosshair" hidden aria-hidden="true"></div>
+        <div class="probe-badge ab-compare__probe hidden" aria-live="polite"></div>
+        <div class="stage-toast hidden" role="status"></div>
+      </div>
       <div class="ab-compare__actions">
         <button type="button" class="text-link" data-ab-detail>本版详情</button>
         <button type="button" class="text-link" data-ab-pattern>二维纸样</button>
@@ -898,6 +921,7 @@ function renderAbComparison(item) {
     abGrid.append(article);
     ab.views.push({ article });
   }
+  abGrid.style.gridTemplateColumns = `repeat(${Math.min(3, Math.max(2, items.length))}, minmax(0, 1fr))`;
 
   ab.views.forEach((view, i) => {
     const row = items[i];
@@ -929,6 +953,53 @@ function renderAbComparison(item) {
   loadAbMeshes();
 }
 
+function updateAbDelta() {
+  if (!abDelta) return;
+  const ready = ab.views.filter((v) => v.article.dataset.meshReady && v.engine);
+  if (ready.length < 2) {
+    abDelta.hidden = true;
+    return;
+  }
+  const summary = computeCompareDelta(ready[0].engine, ready[ready.length - 1].engine);
+  if (!summary) {
+    abDelta.hidden = true;
+    return;
+  }
+  const dRed = summary.delta.fitCantWearPct;
+  const sign = dRed > 0 ? '+' : '';
+  const cls = Math.abs(dRed) < 0.05 ? 'is-neutral' : (dRed < 0 ? 'is-better' : 'is-worse');
+  abDelta.innerHTML = `红区 <strong>${summary.a.fitCantWearPct.toFixed(1)}%→${summary.b.fitCantWearPct.toFixed(1)}%</strong> <span class="ab-delta-pill ${cls}">${sign}${dRed.toFixed(1)}%</span> · 应力 <strong>${summary.a.stressP95Kpa.toFixed(1)}→${summary.b.stressP95Kpa.toFixed(1)}</strong> kPa`;
+  abDelta.hidden = false;
+}
+
+async function applyAbAvatar() {
+  const ready = ab.views.filter((v) => v.article.dataset.meshReady && v.engine);
+  await Promise.all(ready.map(async (view) => {
+    view.engine.wantAvatar = ab.showAvatar;
+    if (ab.showAvatar && view.engine.avatarLoadedForId !== view.engine.currentFileId) {
+      await view.engine.loadAvatarData(true);
+    }
+    view.engine.avatarGroup.visible = ab.showAvatar && view.engine.avatarLoadedForId === view.engine.currentFileId;
+    view.engine.requestRender();
+  }));
+  abRig.refreshAnchors();
+}
+
+async function applyAbShade(mode) {
+  ab.shade = mode;
+  abMapBar?.querySelectorAll('[data-ab-map]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.abMap === mode);
+  });
+  const ready = ab.views.filter((v) => v.article.dataset.meshReady && v.engine);
+  await Promise.all(ready.map(async (view) => {
+    const ok = await view.engine.setShadeMode(mode).catch(() => false);
+    if (!ok) await view.engine.setShadeMode('textured').catch(() => false);
+    view.engine.avatarGroup.visible = ab.showAvatar && view.engine.avatarLoadedForId === view.engine.currentFileId;
+    view.engine.requestRender();
+  }));
+  updateAbDelta();
+}
+
 async function loadAbMeshes() {
   if (!ab.visible || ab.loading || ab.box || abSection.classList.contains('hidden')) return;
   const items = ab.items;
@@ -939,20 +1010,37 @@ async function loadAbMeshes() {
       const view = ab.views[index];
       if (view.article.dataset.meshReady === item.id) continue;
       const wrap = view.article.querySelector('.ab-compare__viewport');
-      view.engine ??= new Studio3DEngine({
-        wrap, canvas: wrap.querySelector('canvas'), toast: wrap.querySelector('.stage-toast'), comparison: true,
-      });
+      if (!view.engine) {
+        view.engine = new Studio3DEngine({
+          wrap,
+          canvas: wrap.querySelector('canvas'),
+          toast: wrap.querySelector('.stage-toast'),
+          probeBadge: wrap.querySelector('.ab-compare__probe'),
+          queryPosedCapsulesDistance,
+          standardMapScale: true,
+          comparison: true,
+          isolated: true,
+        });
+        abRig.register(`ab-${index}`, view.engine, {
+          isReady: () => Boolean(view.article.dataset.meshReady),
+          crosshairEl: wrap.querySelector('.ab-compare__crosshair'),
+        });
+      }
+      view.engine.wantAvatar = ab.showAvatar;
       await view.engine.loadById(item.id);
       if (items !== ab.items) return;
       if (view.engine.currentFileId === item.id && view.engine.pieceRecords.length) {
         view.article.dataset.meshReady = item.id;
+        if (ab.showAvatar) await view.engine.loadAvatarData(true);
       }
     }
     const ready = ab.views.filter((view) => view.article.dataset.meshReady);
     if (ready.length) {
       ab.box = ready[0].engine.getActiveBoundingBox();
       ready.slice(1).forEach((view) => ab.box.union(view.engine.getActiveBoundingBox()));
-      setAbCamera('front');
+      setAbCamera(ab.camera || 'front');
+      if (ab.shade !== 'textured') await applyAbShade(ab.shade);
+      updateAbDelta();
     }
   } finally {
     ab.loading = false;
@@ -961,19 +1049,19 @@ async function loadAbMeshes() {
 }
 
 function setAbCamera(preset) {
+  ab.camera = preset || 'front';
   setAbSpin(false);
-  if (!ab.box) return;
-  ab.views.filter((view) => view.article.dataset.meshReady).forEach(({ engine }) => {
-    engine.garmentGroup.rotation.y = 0;
-    engine.avatarGroup.rotation.y = 0;
-    engine.focusCameraOnBox(ab.box, preset);
+  document.querySelectorAll('[data-ab-camera]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.abCamera === ab.camera);
   });
+  if (!ab.box) return;
+  abRig.frameAll(ab.camera, { resize: true });
 }
 
 function setAbSpin(active) {
   abSpin.setAttribute('aria-pressed', String(active));
-  const start = performance.now();
-  ab.views.filter((view) => view.article.dataset.meshReady).forEach(({ engine }) => engine.setSpin(active, start));
+  abSpin.classList.toggle('is-active', active);
+  abRig.setSpin(active);
 }
 
 function renderCurrentGarment(load3d = true) {
@@ -1375,6 +1463,10 @@ async function refreshState(forceBoat = false, initial = false) {
   const res = await fetch(forceBoat ? '/api/state?refresh_boat=1' : '/api/state');
   if (!res.ok) return;
   state.payload = await res.json();
+  if (navCompareLink && !isBakedOffline()) {
+    const allCount = (state.payload.items?.length || 0) + (state.payload.quarantined_items?.length || 0);
+    navCompareLink.classList.toggle('hidden', allCount < 2);
+  }
 
   if (initial) {
     buildFilteredList();
@@ -1423,9 +1515,42 @@ abLink.addEventListener('click', () => abSection.scrollIntoView({ block: 'start'
 document.querySelectorAll('[data-ab-camera]').forEach((button) => {
   button.addEventListener('click', () => setAbCamera(button.dataset.abCamera));
 });
+abMapBar?.querySelectorAll('[data-ab-map]').forEach((button) => {
+  button.addEventListener('click', () => applyAbShade(button.dataset.abMap));
+});
+abLock?.addEventListener('click', () => {
+  const next = !abRig.locked;
+  abRig.setLocked(next);
+  abLock.classList.toggle('is-active', next);
+  abLock.setAttribute('aria-pressed', String(next));
+  abLock.textContent = next ? '锁机位' : '独立机位';
+});
+abAvatar?.addEventListener('click', async () => {
+  ab.showAvatar = !ab.showAvatar;
+  abAvatar.classList.toggle('is-active', ab.showAvatar);
+  abAvatar.setAttribute('aria-pressed', String(ab.showAvatar));
+  await applyAbAvatar();
+});
 abSpin.addEventListener('click', () => {
   if (ab.box) setAbSpin(abSpin.getAttribute('aria-pressed') !== 'true');
 });
+abExport?.addEventListener('click', () => {
+  const ready = ab.views.filter((v) => v.article.dataset.meshReady && v.engine);
+  if (ready.length < 2) return;
+  ready[0].engine.renderNow();
+  ready[ready.length - 1].engine.renderNow();
+  const aLabel = ready[0].article.dataset.run || 'A';
+  const bLabel = ready[ready.length - 1].article.dataset.run || 'B';
+  exportComparisonPng({
+    canvasA: ready[0].article.querySelector('canvas'),
+    canvasB: ready[ready.length - 1].article.querySelector('canvas'),
+    labelA: aLabel,
+    labelB: bLabel,
+    subtitle: `${ab.shade} · ${ab.camera}`,
+    filename: `compare-${aLabel}-vs-${bLabel}.png`,
+  });
+});
+new ResizeObserver(() => abRig.resizePreserveCamera()).observe(abGrid);
 new IntersectionObserver(([entry]) => {
   ab.visible = entry.isIntersecting;
   if (ab.visible) loadAbMeshes();

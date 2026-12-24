@@ -76,14 +76,77 @@ class UnifiedLiteViewer(BaseLiteViewer):
         parsed = self._sproj_cache[key]
         return parsed.get("binary", b""), parsed.get("meta", {})
 
-    def load_clo_bundle(self, garment_dir: Path) -> Tuple[bytes, Dict[str, Any]]:
+    def load_clo_bundle(self, garment_dir: Path, spu: Optional[str] = None) -> bytes:
         from lite_viewer.engines import clo_bundle_parser
 
         key = str(garment_dir.resolve())
         if key not in self._clo_cache:
-            self._clo_cache[key] = clo_bundle_parser.build_clo_garment_bundle(garment_dir)
-        bundle = self._clo_cache[key]
-        return bundle.get("binary", b""), bundle.get("meta", {})
+            blob = clo_bundle_parser.parse_clo_garment_bundle(garment_dir, spu or garment_dir.name)
+            self._clo_cache[key] = {"binary": blob}
+        return self._clo_cache[key]["binary"]
+
+    def load_clo_avatar(self, garment_dir: Path) -> bytes:
+        from lite_viewer.engines import clo_bundle_parser
+
+        key = f"avatar::{garment_dir.resolve()}"
+        if key not in self._clo_cache:
+            blob = clo_bundle_parser.parse_clo_avatar_bundle(garment_dir)
+            self._clo_cache[key] = {"binary": blob}
+        return self._clo_cache[key]["binary"]
+
+    def resolve_clo_source(self, fid: str) -> Optional[Tuple[str, Path]]:
+        raw = str(fid or "").strip()
+        spu = raw.split(":", 1)[1] if ":" in raw else raw
+        for item in self.garment_sources:
+            if item["engine"] != "clo3d":
+                continue
+            if item["id"] == raw or item["id"] == spu or f"active:{item['id']}" == raw:
+                return item["id"], Path(item["path"])
+        return None
+
+    def build_clo_state_payload(self) -> Dict[str, Any]:
+        items: List[Dict[str, Any]] = []
+        for idx, src in enumerate(self.garment_sources, start=1):
+            if src["engine"] != "clo3d":
+                continue
+            gdir = Path(src["path"])
+            if not gdir.is_dir():
+                continue
+            files = sorted(p.name for p in gdir.iterdir() if p.is_file())
+            obj_files = [f for f in files if f.endswith("_garment.obj") or (f.endswith(".obj") and not f.startswith("avatar"))]
+            avatar_files = [f for f in files if f.startswith("avatar") and f.endswith(".obj")]
+            dxf_files = [f for f in files if f.lower().endswith(".dxf")]
+            zprj_files = [f for f in files if f.lower().endswith(".zprj")]
+            spu = src["id"]
+            items.append(
+                {
+                    "id": f"active:{spu}",
+                    "scope": "active",
+                    "spu": spu,
+                    "display_spu": spu,
+                    "order": idx,
+                    "status": "pass",
+                    "disk": {
+                        "exists": True,
+                        "files": files,
+                        "has_obj": bool(obj_files),
+                        "has_avatar": bool(avatar_files),
+                        "has_dxf": bool(dxf_files),
+                        "dxf_file": dxf_files[0] if dxf_files else None,
+                        "zprj_file": zprj_files[0] if zprj_files else None,
+                        "renders": {},
+                    },
+                }
+            )
+        return {
+            "ok": True,
+            "viewer": self.viewer_kind,
+            "version": self.version,
+            "preset": self.plugin_config.preset,
+            "enabled_plugins": list(self.plugin_config.enabled),
+            "items": items,
+            "quarantined_items": [],
+        }
 
     def emit_ax_report(self, phase: str, garment_id: Optional[str] = None) -> Dict[str, Any]:
         src = None
@@ -188,6 +251,102 @@ def make_handler(viewer: UnifiedLiteViewer):
                 self._send_json(200, viewer.list_garments_payload())
                 return
 
+            if path == "/api/state":
+                self._send_json(200, viewer.build_clo_state_payload())
+                return
+
+            if path == "/api/garment.bin":
+                fid = (query.get("id") or [""])[0]
+                resolved = viewer.resolve_clo_source(fid)
+                if not resolved:
+                    self._send_json(404, {"ok": False, "error": f"Unknown garment: {fid}"})
+                    return
+                try:
+                    blob = viewer.load_clo_bundle(resolved[1], spu=resolved[0])
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Length", str(len(blob)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(blob)
+                except Exception as exc:
+                    self._send_json(500, {"ok": False, "error": str(exc)})
+                return
+
+            if path == "/api/avatar.bin":
+                fid = (query.get("id") or [""])[0]
+                resolved = viewer.resolve_clo_source(fid)
+                if not resolved:
+                    self._send_json(404, {"ok": False, "error": f"Unknown garment: {fid}"})
+                    return
+                try:
+                    blob = viewer.load_clo_avatar(resolved[1])
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Length", str(len(blob)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(blob)
+                except Exception as exc:
+                    self._send_json(404, {"ok": False, "error": str(exc)})
+                return
+
+            if path == "/api/dxf/svg":
+                fid = (query.get("id") or [""])[0]
+                resolved = viewer.resolve_clo_source(fid)
+                if not resolved:
+                    self._send_json(404, {"ok": False, "error": f"Unknown garment: {fid}"})
+                    return
+                dxf_files = sorted(resolved[1].glob("*.dxf"))
+                if not dxf_files:
+                    self._send_json(404, {"ok": False, "error": "No DXF found"})
+                    return
+                try:
+                    from lite_viewer.engines import dxf_drafting
+
+                    svg = dxf_drafting.drafting_svg(dxf_files[0], 1280, 920)
+                    raw = svg.encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
+                    self.send_header("Content-Length", str(len(raw)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(raw)
+                except Exception as exc:
+                    self._send_json(500, {"ok": False, "error": str(exc)})
+                return
+
+            if path == "/api/tex":
+                fid = (query.get("id") or [""])[0]
+                name = (query.get("name") or [""])[0]
+                resolved = viewer.resolve_clo_source(fid)
+                if resolved and name and ".." not in name:
+                    cand = (resolved[1] / name).resolve()
+                    try:
+                        cand.relative_to(resolved[1].resolve())
+                        if _serve_static_file(self, cand):
+                            return
+                    except ValueError:
+                        pass
+                self._send_json(404, {"ok": False, "error": "Texture not found"})
+                return
+
+            if path.startswith("/files/"):
+                parts = [urllib.parse.unquote(p) for p in path[len("/files/"):].split("/") if p]
+                if len(parts) >= 3 and ".." not in parts:
+                    _scope, spu, rel = parts[0], parts[1], "/".join(parts[2:])
+                    resolved = viewer.resolve_clo_source(f"{_scope}:{spu}")
+                    if resolved:
+                        cand = (resolved[1] / rel).resolve()
+                        try:
+                            cand.relative_to(resolved[1].resolve())
+                            if _serve_static_file(self, cand):
+                                return
+                        except ValueError:
+                            pass
+                self._send_json(404, {"ok": False, "error": "File not found"})
+                return
+
             plugin_resp = viewer.dispatch_plugin_get(path, query)
             if plugin_resp is not None:
                 self._send_json(plugin_resp[0], plugin_resp[1])
@@ -195,6 +354,11 @@ def make_handler(viewer: UnifiedLiteViewer):
 
             if viewer._video_hub is not None and (path.startswith("/api/video/") or path.startswith("/shared/")):
                 if video_recorder_api.handle_shared_and_video_get(self, path, query):
+                    return
+
+            if path.startswith("/shared/"):
+                rel = path[len("/shared/"):].lstrip("/")
+                if ".." not in rel and _serve_static_file(self, WEB_DIR / "shared" / rel):
                     return
 
             if path.startswith("/lite-viewer/"):
@@ -220,7 +384,16 @@ def make_handler(viewer: UnifiedLiteViewer):
                 if ".." not in rel and _serve_static_file(self, WEB_DIR / "s3d" / rel):
                     return
 
-            if path in ("/", "/index.html"):
+            if path in ("/compare", "/compare.html"):
+                if not viewer.has_plugin("compare"):
+                    self._send_json(403, {"ok": False, "error": "compare plugin is disabled in current preset"})
+                    return
+                ax = viewer.emit_ax_report("display") if viewer.has_plugin("ax-red-zone-report") else None
+                bootstrap = viewer.client_bootstrap_script(ax_report=ax)
+                if _serve_static_file(self, WEB_DIR / "clo" / "compare.html", inject_bootstrap=bootstrap):
+                    return
+
+            if path in ("/", "/index.html") or path.startswith("/garment/") or path.startswith("/designer/"):
                 ax = viewer.emit_ax_report("display") if viewer.has_plugin("ax-red-zone-report") else None
                 bootstrap = viewer.client_bootstrap_script(ax_report=ax)
                 has_style3d = any(g["engine"] == "style3d" for g in viewer.garment_sources)

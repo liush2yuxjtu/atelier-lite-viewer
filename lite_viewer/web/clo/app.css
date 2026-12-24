@@ -1851,6 +1851,65 @@ input[type="range"] {
   gap: 6px 12px;
 }
 
+.ab-compare__head {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ab-compare__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ab-compare__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ab-compare__delta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-delta-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+.ab-delta-pill.is-better { background: rgba(21, 128, 61, 0.12); color: #15803d; }
+.ab-delta-pill.is-worse { background: rgba(185, 28, 28, 0.12); color: #b91c1c; }
+.ab-delta-pill.is-neutral { background: rgba(82, 90, 105, 0.1); color: #525a69; }
+
+.ab-compare__crosshair {
+  position: absolute;
+  z-index: 6;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(26, 86, 219, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.ab-compare__probe {
+  top: 8px;
+  font-size: 0.74rem;
+}
+
+#ab-lock.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 #ab-spin[aria-pressed="true"] {
   color: var(--accent);
   background: var(--accent-soft);

@@ -1692,17 +1692,30 @@ export function queryPosedCapsulesDistance(capsules, px, py, pz, outNormal, prim
 /**
  * Main 10-Posture + Video Recording Studio controller mounted into any Lite Viewer.
  */
+export async function loadPosturePack(packUrl = '/shared/ten_postures_pack.json') {
+  if (typeof window !== 'undefined' && window.__TEN_POSTURES_PACK__) {
+    return window.__TEN_POSTURES_PACK__;
+  }
+  const url = typeof window !== 'undefined' && typeof window.__CLO_ASSET_URL__ === 'function'
+    ? window.__CLO_ASSET_URL__(packUrl)
+    : packUrl;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load ${packUrl}: ${res.status}`);
+  return res.json();
+}
+
 export class PostureVideoStudio {
   constructor(opts) {
     this.mountEl = opts.mountEl;
     this.viewportWrapEl = opts.viewportWrapEl;
     this.theme = opts.theme || 'light';
     this.floating = Boolean(opts.floating);
+    this.headless = Boolean(opts.headless);
     this.engineName = opts.engineName || 'CLO3D';
     this.adapter = opts.adapter;
     this.packUrl = opts.packUrl || '/shared/ten_postures_pack.json';
 
-    this.pack = null;
+    this.pack = opts.pack || null;
     this.rig = null;
     this.rigBoundForKey = null;
 
@@ -1735,11 +1748,17 @@ export class PostureVideoStudio {
     this.lastTelemetry = null;
 
     this.els = {};
-    this._initPromise = this._init();
-    document.addEventListener('visibilitychange', this._syncPlaybackFrame);
+    if (this.headless && this.pack) {
+      this.rig = new AutoHumanoidRig(this.pack);
+      this.defaultTimeline = this.buildTimeline(this.pack.postures || [], { secPerPosture: 2.2 });
+      this._initPromise = Promise.resolve(true);
+    } else {
+      this._initPromise = this._init();
+      document.addEventListener('visibilitychange', this._syncPlaybackFrame);
+    }
 
     // Expose programmatic API for Playwright / CLI video recording & $verify
-    window.__POSTURE_STUDIO__ = {
+    if (!this.headless) window.__POSTURE_STUDIO__ = {
       ready: () => this._initPromise,
       getState: () => ({
         ready: Boolean(this.pack),
@@ -2589,6 +2608,34 @@ export class PostureVideoStudio {
     this.normTime = clamp(Number(u) || 0, 0, 1);
     this._applyCurrentFrame(true, this.autoCameraOn);
     this._syncUI();
+  }
+
+  async preparePreview() {
+    await this._initPromise;
+    return this._ensureRigBound();
+  }
+
+  applyPreviewFrame(tl, opts = {}) {
+    if (!tl) return null;
+    const ctx = this.adapter.getSceneContext();
+    ctx?.onPoseActiveChange?.(true);
+    this.timelineSec = tl.t;
+    this.activePostureId = tl.activePosture.id;
+    this.normTime = tl.activeU;
+    this.lastTimelineEval = tl;
+    const poseState = this._applyTimelineState(tl, opts.recomputeDiag !== false, opts.silent !== false);
+    if (opts.applyCamera !== false && ctx) {
+      this._applyAutoCamera(ctx, tl, opts.cameraMode || 'live', null, null);
+    }
+    return poseState;
+  }
+
+  resetPreview() {
+    this.activePostureId = '00';
+    this.normTime = 0;
+    this.timelineSec = 0;
+    this.lastTimelineEval = null;
+    this._restoreRestPose();
   }
 
   /**

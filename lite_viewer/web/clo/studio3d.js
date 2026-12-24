@@ -1260,11 +1260,13 @@ export class Studio3DEngine {
         throw new Error(err.error || '加载失败');
       }
       const ab = await res.arrayBuffer();
-      if (token !== this.activeLoadToken) return;
+      if (token !== this.activeLoadToken) return false;
       await this._loadBundle(fileId, ab, token);
       if (token === this.activeLoadToken) this.hideToast();
+      return token === this.activeLoadToken && this.pieceRecords.length > 0;
     } catch (err) {
       if (token === this.activeLoadToken) this.showToast(`载入失败: ${err.message}`, 3200);
+      return false;
     }
   }
 
@@ -2045,7 +2047,7 @@ export class Studio3DEngine {
       const ok = await this._ensureAvatarContactComputed();
       if (!ok) {
         if (this.els.selShade) this.els.selShade.value = this.shadeMode;
-        return;
+        return false;
       }
     } else if (mode === 'fit' && this.currentMeta?.hasAvatar && !this.garmentDiag.airGapComputed) {
       await this._ensureAvatarContactComputed();
@@ -2054,6 +2056,7 @@ export class Studio3DEngine {
     if (this.els.selShade) this.els.selShade.value = mode;
     this._syncMapBarUI();
     this._applyShadeMode();
+    return true;
   }
 
   renderNow() {
@@ -2859,12 +2862,77 @@ export class Studio3DEngine {
     return box;
   }
 
+  getAnchorCenter() {
+    const box = this.getActiveBoundingBox();
+    return box.getCenter(new THREE.Vector3());
+  }
+
+  getCameraSnapshot(anchorCenter = null) {
+    const anchor = anchorCenter || this.getAnchorCenter();
+    return {
+      offset: this.camera.position.clone().sub(anchor),
+      targetOffset: this.controls.target.clone().sub(anchor),
+      up: this.camera.up.clone(),
+      zoom: this.camera.zoom,
+      rotY: this.garmentGroup.rotation.y,
+      worldPos: this.camera.position.clone(),
+      worldTarget: this.controls.target.clone(),
+    };
+  }
+
+  applyCameraSnapshot(snap, anchorCenter = null, { aligned = true } = {}) {
+    if (!snap) return;
+    if (aligned) {
+      const anchor = anchorCenter || this.getAnchorCenter();
+      this.camera.position.copy(anchor).add(snap.offset);
+      this.controls.target.copy(anchor).add(snap.targetOffset);
+    } else {
+      this.camera.position.copy(snap.worldPos);
+      this.controls.target.copy(snap.worldTarget);
+    }
+    if (snap.up) this.camera.up.copy(snap.up);
+    if (Number.isFinite(snap.zoom) && this.camera.zoom !== snap.zoom) {
+      this.camera.zoom = snap.zoom;
+      this.camera.updateProjectionMatrix();
+    }
+    if (Number.isFinite(snap.rotY)) {
+      this.garmentGroup.rotation.y = snap.rotY;
+      this.avatarGroup.rotation.y = snap.rotY;
+    }
+    const prevDamp = this.controls.enableDamping;
+    if (this.controls._sphericalDelta) this.controls._sphericalDelta.set(0, 0, 0);
+    if (this.controls._panOffset) this.controls._panOffset.set(0, 0, 0);
+    if (typeof this.controls._scale === 'number') this.controls._scale = 1;
+    this.controls.enableDamping = false;
+    this.controls.update();
+    this.controls.enableDamping = prevDamp;
+    this.requestRender();
+  }
+
+  probeAtNdc(ndcX, ndcY, { renderBadge = true } = {}) {
+    if (!DIAG_MODES.has(this.shadeMode) || !this.pieceRecords.length) {
+      if (renderBadge) this._renderProbeBadge(null);
+      return null;
+    }
+    const raycaster = this._sharedProbeRaycaster || (this._sharedProbeRaycaster = new THREE.Raycaster());
+    const pt = this._sharedProbePtr || (this._sharedProbePtr = new THREE.Vector2());
+    pt.set(ndcX, ndcY);
+    raycaster.setFromCamera(pt, this.camera);
+    const targets = this.pieceRecords.filter((r) => r.mesh.visible && !r.isTrim).map((r) => r.mesh);
+    const hits = raycaster.intersectObjects(targets, false);
+    const probe = hits.length ? this._probeHit(hits[0]) : null;
+    if (renderBadge) this._renderProbeBadge(probe);
+    return probe;
+  }
+
   focusCameraOnBox(box, preset = 'front', aspect = this.camera.aspect) {
     const center = box.getCenter(new THREE.Vector3());
     const direction = new THREE.Vector3(0, 0.02, 1);
     if (preset === 'back') direction.set(0, 0.02, -1);
     else if (preset === 'left') direction.set(1, 0.02, 0);
     else if (preset === 'right') direction.set(-1, 0.02, 0);
+    else if (preset === 'three-quarter' || preset === '3/4') direction.set(0.54, 0.06, 0.84);
+    else if (preset === 'top') direction.set(0, 0.94, 0.34);
     else if (preset !== 'front') direction.set(0.35, 0.04, 0.94);
     direction.normalize();
 
@@ -2880,14 +2948,20 @@ export class Studio3DEngine {
           corner.set(x, y, z).sub(center);
           const horizontal = Math.abs(corner.dot(right)) / tanHorizontal;
           const vertical = Math.abs(corner.dot(up)) / tanVertical;
-          // Reserve space for the stage controls and fit the nearest corners in perspective.
-          dist = Math.max(dist, corner.dot(direction) + Math.max(horizontal, vertical) * 1.30);
+          // Frame subject generously at ~75–85% stage height.
+          dist = Math.max(dist, corner.dot(direction) + Math.max(horizontal, vertical) * 1.18);
         }
       }
     }
+    const prevDamp = this.controls.enableDamping;
+    if (this.controls._sphericalDelta) this.controls._sphericalDelta.set(0, 0, 0);
+    if (this.controls._panOffset) this.controls._panOffset.set(0, 0, 0);
+    if (typeof this.controls._scale === 'number') this.controls._scale = 1;
+    this.controls.enableDamping = false;
     this.controls.target.copy(center);
     this.camera.position.copy(center).addScaledVector(direction, dist);
     this.controls.update();
+    this.controls.enableDamping = prevDamp;
     this.requestRender();
   }
 
@@ -3059,20 +3133,28 @@ export class Studio3DEngine {
       if (now - this._lastProbeTs < 45) return;
       this._lastProbeTs = now;
       const rect = this.canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, this.camera);
       const targets = this.pieceRecords.filter((r) => r.mesh.visible && !r.isTrim).map((r) => r.mesh);
       const hits = raycaster.intersectObjects(targets, false);
-      if (hits.length) {
-        this._renderProbeBadge(this._probeHit(hits[0]));
-      } else {
-        this._renderProbeBadge(null);
+      const probe = hits.length ? this._probeHit(hits[0]) : null;
+      this._renderProbeBadge(probe);
+      if (typeof this.els.onHoverNdc === 'function') {
+        this.els.onHoverNdc({
+          ndcX: pointer.x,
+          ndcY: pointer.y,
+          normX: (e.clientX - rect.left) / rect.width,
+          normY: (e.clientY - rect.top) / rect.height,
+          probe,
+        });
       }
     });
 
     this.canvas.addEventListener('pointerleave', () => {
       this._renderProbeBadge(null);
+      if (typeof this.els.onHoverNdc === 'function') this.els.onHoverNdc(null);
     });
 
     this.canvas.addEventListener('pointerup', (e) => {
@@ -3102,12 +3184,15 @@ export class Studio3DEngine {
       }
     });
 
+    const isIsolated = Boolean(this.els.comparison || this.els.isolated);
     if (this.els.selShade) {
       this.els.selShade.addEventListener('change', (e) => this.setShadeMode(e.target.value));
     }
-    document.querySelectorAll('[data-shade-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => this.setShadeMode(btn.dataset.shadeMode));
-    });
+    if (!isIsolated) {
+      document.querySelectorAll('[data-shade-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => this.setShadeMode(btn.dataset.shadeMode));
+      });
+    }
     if (this.els.btnAvatar) this.els.btnAvatar.addEventListener('click', () => this.toggleAvatar());
     if (this.els.btnWind) this.els.btnWind.addEventListener('click', () => this.toggleWindPlay());
     if (this.els.btnSpin) this.els.btnSpin.addEventListener('click', () => this.toggleSpin());
@@ -3115,9 +3200,11 @@ export class Studio3DEngine {
     if (this.els.btnWire) this.els.btnWire.addEventListener('click', () => this.toggleWireframe());
     if (this.els.btnOutline) this.els.btnOutline.addEventListener('click', () => this.toggleOutlines());
 
-    document.querySelectorAll('[data-cam]').forEach((btn) => {
-      btn.addEventListener('click', () => this.setCamera(btn.dataset.cam));
-    });
+    if (!isIsolated) {
+      document.querySelectorAll('[data-cam]').forEach((btn) => {
+        btn.addEventListener('click', () => this.setCamera(btn.dataset.cam));
+      });
+    }
 
     if (this.els.slMorph) {
       this.els.slMorph.addEventListener('input', (e) => this.setMorph(e.target.value));

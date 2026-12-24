@@ -48,6 +48,7 @@
     </div>
 
     <div class="nav-right">
+      <a class="btn-outline hidden" id="nav-compare-link" href="/compare" title="打开全屏同步对比工作台">对比</a>
       <div class="segmented hidden" id="role-mode-switch" role="tablist" aria-label="角色视图切换">
         <button class="seg-item is-active" type="button" data-role-mode="patternmaker">版师开版台</button>
         <button class="seg-item" type="button" data-role-mode="designer">设计师定稿</button>
@@ -210,13 +211,34 @@
     </div>
 
     <section class="gallery-section ab-compare hidden" id="section-ab-compare" aria-labelledby="ab-heading">
-      <div class="section-head">
-        <h2 id="ab-heading">并排 3D 对照</h2>
-        <div class="segmented" role="group" aria-label="对照视角">
-          <button class="seg-item" type="button" data-ab-camera="front">正面</button>
-          <button class="seg-item" type="button" data-ab-camera="back">背面</button>
-          <button class="seg-item" type="button" data-ab-camera="right">右侧</button>
-          <button class="seg-item" type="button" id="ab-spin" aria-pressed="false">同步旋转</button>
+      <div class="section-head ab-compare__head">
+        <div class="ab-compare__title-wrap">
+          <h2 id="ab-heading">并排 3D 对照</h2>
+          <span class="ab-compare__delta" id="ab-delta" hidden></span>
+        </div>
+        <div class="ab-compare__controls">
+          <div class="segmented" role="group" aria-label="对照图层" id="ab-map-bar">
+            <button class="seg-item is-active" type="button" data-ab-map="textured">面料</button>
+            <button class="seg-item" type="button" data-ab-map="fit">试身</button>
+            <button class="seg-item" type="button" data-ab-map="pressure">压力</button>
+            <button class="seg-item" type="button" data-ab-map="stress">应力</button>
+            <button class="seg-item" type="button" data-ab-map="strain">应变</button>
+            <button class="seg-item" type="button" data-ab-map="airgap">松量</button>
+            <button class="seg-item" type="button" data-ab-map="wrinkle">褶皱</button>
+          </div>
+          <div class="segmented" role="group" aria-label="对照视角">
+            <button class="seg-item is-active" type="button" data-ab-camera="front">正</button>
+            <button class="seg-item" type="button" data-ab-camera="back">背</button>
+            <button class="seg-item" type="button" data-ab-camera="left">左</button>
+            <button class="seg-item" type="button" data-ab-camera="right">右</button>
+            <button class="seg-item" type="button" data-ab-camera="three-quarter">3/4</button>
+          </div>
+          <div class="segmented" role="group" aria-label="对照同步控制">
+            <button class="seg-item is-active" type="button" id="ab-lock" aria-pressed="true" title="锁定所有人台同步机位">锁机位</button>
+            <button class="seg-item is-active" type="button" id="ab-avatar" aria-pressed="true">人台</button>
+            <button class="seg-item" type="button" id="ab-spin" aria-pressed="false">旋转</button>
+            <button class="seg-item" type="button" id="ab-export" title="导出并排对比图 PNG">导出图</button>
+          </div>
         </div>
       </div>
       <div class="ab-compare__grid" id="ab-compare-grid"></div>
