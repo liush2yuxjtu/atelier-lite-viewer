@@ -2,9 +2,9 @@
   "label": "盲猜(R3)·焦糖短T",
   "structured_output": {
     "verdict": "FAIL（3 轮未通过）",
-    "penetration": "首轮 23.08mm / 第3轮 0.05mm",
-    "self_x": "首轮 4 处 / 第3轮 0 处",
-    "fit_maps": "第3轮基本清零但尺寸仍严重跑偏",
+    "penetration": "第3轮 0.05mm（0 穿入点）",
+    "self_x": "第3轮 0 处",
+    "fit_maps": "第3轮应变仅 5px · 但尺寸跑偏",
     "pom_mae": "四锚点均差 1.74 cm（领围 +4.67cm）",
     "rounds": "3 轮失败"
   }

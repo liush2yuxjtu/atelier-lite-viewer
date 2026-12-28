@@ -2,8 +2,8 @@
   "label": "盲猜(R3)·焦糖短T",
   "structured_input": {
     "fabric": "未锁定棉氨平纹克重与弹力",
-    "anchors": "估尺（领围偏大 +4.67cm）",
+    "anchors": "无工艺单估尺（领围偏大 +4.67cm）",
     "back_view": "缺失（仅单正面图）",
-    "pattern_gate": "跳过门禁 · 首轮直进 3D"
+    "pattern_gate": "跳过门禁（首轮因2D倒置穿23mm）"
   }
 }

@@ -1,11 +1,11 @@
 {
   "label": "清洗+4片·亚麻船领",
   "structured_output": {
-    "verdict": "PASS（1 轮直过）",
+    "verdict": "PASS（4片结构 1 轮过）",
     "penetration": "0.00 mm（0 穿入点）",
     "self_x": "0 处自交",
     "fit_maps": "四张热力图全部 0.0% 红橙黄",
-    "pom_mae": "船领 62.27cm（贴合 62.0cm）",
-    "rounds": "1 轮通过"
+    "pom_mae": "船领 62.27cm（含工艺单 · 下摆略波浪）",
+    "rounds": "1 轮通过（4片落肩）"
   }
 }

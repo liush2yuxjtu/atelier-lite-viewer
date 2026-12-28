@@ -2,8 +2,8 @@
   "label": "盲猜(R3)·撞色Polo",
   "structured_output": {
     "verdict": "FAIL（3 轮未通过）",
-    "penetration": "首轮 14.68mm / 第3轮 0.05mm",
-    "self_x": "首轮 366 处 / 第3轮 0 处",
+    "penetration": "第3轮 0.05mm（首轮 14.68mm）",
+    "self_x": "第3轮 0 处（首轮 366 处）",
     "fit_maps": "首轮应变 0.59% 红 · 翻领翘立",
     "pom_mae": "胸围差 8.4cm · 袖长差 7.0cm",
     "rounds": "3 轮失败"

@@ -8,7 +8,7 @@
     "back_short": "补全背·待核",
     "compact": {
       "fabric": "盲估麻感",
-      "anchors": "估尺2片宽袖",
+      "anchors": "无工艺单·2片",
       "back_view": "缺失(仅正面)",
       "pattern_gate": "跳过·2片直进",
       "verdict": "未过·3轮",
@@ -40,16 +40,16 @@
   "active:oyz1049_clean": {
     "spu": "oyz1049_clean",
     "label": "清洗+4片·亚麻船领",
-    "verdict": "1轮全绿 · 0穿模",
+    "verdict": "1轮过 · 0穿模",
     "ref_front": "./data/refs/oyz1049_front.jpg",
     "ref_back": "./data/refs/oyz1049_back.jpg",
     "back_short": "补全背·待核",
     "compact": {
       "fabric": "100%亚麻·无弹",
-      "anchors": "M码实测·领62cm",
+      "anchors": "含M码工艺单",
       "back_view": "补全背图(待核)",
       "pattern_gate": "4片落肩·0错缝",
-      "verdict": "通过·1轮",
+      "verdict": "通过·4片1轮",
       "penetration": "0.00mm(0点)",
       "self_x": "0处",
       "fit_maps": "四图全0.0%",
@@ -57,17 +57,17 @@
     },
     "input": {
       "fabric": "100% 亚麻 · 150g · 无弹（门禁已核）",
-      "anchors": "M 码实测锚点（船领 62.0cm）",
+      "anchors": "含 M 码工艺单（船领 62.0cm）",
       "back_view": "可溯源补全工作室背图（待确认）",
-      "pattern_gate": "4 片落肩结构 · 进 3D 前 0 错片 0 错缝"
+      "pattern_gate": "4 片落肩结构（2片单加门禁仍穿36.4mm）"
     },
     "output": {
-      "verdict": "PASS（1 轮直过）",
+      "verdict": "PASS（4片结构 1 轮过）",
       "penetration": "0.00 mm（0 穿入点）",
       "self_x": "0 处自交",
       "fit_maps": "四张热力图全部 0.0% 红橙黄",
-      "pom_mae": "船领 62.27cm（贴合 62.0cm）",
-      "rounds": "1 轮通过"
+      "pom_mae": "船领 62.27cm（含工艺单 · 下摆略波浪）",
+      "rounds": "1 轮通过（4片落肩）"
     },
     "records": {
       "input": "./data/records/oyz1049_clean/clo-input.json",
@@ -84,25 +84,25 @@
     "back_short": "补全背·待核",
     "compact": {
       "fabric": "未定罗纹弹力",
-      "anchors": "估尺(胸89.6)",
+      "anchors": "无单(胸89.6)",
       "back_view": "缺失(仅正面)",
       "pattern_gate": "跳过·9片直进",
       "verdict": "未过·3轮",
-      "penetration": "14.7→0.05mm",
-      "self_x": "366→0处",
+      "penetration": "R3:0.05mm",
+      "self_x": "R3:0处",
       "fit_maps": "R1应变0.59%红",
       "pom_mae": "胸差8.4·袖7.0"
     },
     "input": {
       "fabric": "未区分罗纹克重与弹力",
-      "anchors": "估尺（胸 89.6 / 长 53 / 袖 30cm）",
+      "anchors": "无工艺单估尺（胸 89.6 / 袖 30cm）",
       "back_view": "缺失（仅单正面图）",
       "pattern_gate": "跳过门禁 · 9 片直进 3D"
     },
     "output": {
       "verdict": "FAIL（3 轮未通过）",
-      "penetration": "首轮 14.68mm / 第3轮 0.05mm",
-      "self_x": "首轮 366 处 / 第3轮 0 处",
+      "penetration": "第3轮 0.05mm（首轮 14.68mm）",
+      "self_x": "第3轮 0 处（首轮 366 处）",
       "fit_maps": "首轮应变 0.59% 红 · 翻领翘立",
       "pom_mae": "胸围差 8.4cm · 袖长差 7.0cm",
       "rounds": "3 轮失败"
@@ -115,35 +115,35 @@
   },
   "active:olz1384_clean": {
     "spu": "olz1384_clean",
-    "label": "清洗(V领)·撞色Polo",
-    "verdict": "1轮全绿 · 0误差",
+    "label": "清洗(2轮V领)·撞色Polo",
+    "verdict": "2轮补V领 · 0红区",
     "ref_front": "./data/refs/olz1384_front.jpg",
     "ref_back": "./data/refs/olz1384_back.jpg",
     "back_short": "补全背·待核",
     "compact": {
       "fabric": "95棉5氨·中弹",
-      "anchors": "M码(胸98/袖23)",
+      "anchors": "含M码工艺单",
       "back_view": "补全背图(待核)",
       "pattern_gate": "8片24缝·含V领",
-      "verdict": "通过·1轮",
+      "verdict": "通过·2轮补V领",
       "penetration": "0.00mm(0点)",
       "self_x": "0处",
-      "fit_maps": "四图全0.0%",
-      "pom_mae": "胸/袖0.0cm差"
+      "fit_maps": "四图0.0%红",
+      "pom_mae": "按工艺单建版"
     },
     "input": {
       "fabric": "95%棉 5%氨纶 · 250g 罗纹 · 中弹",
-      "anchors": "M 码实测（胸 98 / 长 56 / 袖 23 / 领 50cm）",
+      "anchors": "含 M 码工艺单（胸 98 / 长 56 / 袖 23cm）",
       "back_view": "可溯源补全背图（待确认）",
-      "pattern_gate": "8 片 24 缝（含 20mm 橄榄绿 V 领）· 0 报错"
+      "pattern_gate": "8 片 24 缝（第2轮补齐20mm橄榄绿V领）"
     },
     "output": {
-      "verdict": "PASS（1 轮直过）",
+      "verdict": "PASS（第2轮补V领过）",
       "penetration": "0.00 mm（0 穿入点）",
       "self_x": "0 处自交",
-      "fit_maps": "四张热力图全部 0.0% 红区",
-      "pom_mae": "胸围 98.0cm (0差) · 袖长 23.0cm (0差)",
-      "rounds": "1 轮通过"
+      "fit_maps": "四张热力图 0.0% 红区（前翻领形态待精修）",
+      "pom_mae": "含 M 码工艺单建版（非单图估码）",
+      "rounds": "2 轮通过（含V领返补）"
     },
     "records": {
       "input": "./data/records/olz1384_clean/clo-input.json",
@@ -160,26 +160,26 @@
     "back_short": "补全背·待核",
     "compact": {
       "fabric": "未定克重弹力",
-      "anchors": "估尺(领+4.7cm)",
+      "anchors": "无单(领+4.7cm)",
       "back_view": "缺失(仅正面)",
       "pattern_gate": "跳过门禁",
       "verdict": "未过·3轮",
-      "penetration": "23.1→0.05mm",
-      "self_x": "4→0处",
-      "fit_maps": "R3清零但跑版",
+      "penetration": "R3:0.05mm",
+      "self_x": "R3:0处",
+      "fit_maps": "R3应变5px·跑版",
       "pom_mae": "均差1.74cm"
     },
     "input": {
       "fabric": "未锁定棉氨平纹克重与弹力",
-      "anchors": "估尺（领围偏大 +4.67cm）",
+      "anchors": "无工艺单估尺（领围偏大 +4.67cm）",
       "back_view": "缺失（仅单正面图）",
-      "pattern_gate": "跳过门禁 · 首轮直进 3D"
+      "pattern_gate": "跳过门禁（首轮因2D倒置穿23mm）"
     },
     "output": {
       "verdict": "FAIL（3 轮未通过）",
-      "penetration": "首轮 23.08mm / 第3轮 0.05mm",
-      "self_x": "首轮 4 处 / 第3轮 0 处",
-      "fit_maps": "第3轮基本清零但尺寸仍严重跑偏",
+      "penetration": "第3轮 0.05mm（0 穿入点）",
+      "self_x": "第3轮 0 处",
+      "fit_maps": "第3轮应变仅 5px · 但尺寸跑偏",
       "pom_mae": "四锚点均差 1.74 cm（领围 +4.67cm）",
       "rounds": "3 轮失败"
     },
@@ -191,35 +191,35 @@
   },
   "active:yhz0259_clean": {
     "spu": "yhz0259_clean",
-    "label": "清洗(平摆)·焦糖短T",
-    "verdict": "1轮全绿 · 0.005cm",
+    "label": "清洗(2轮平摆)·焦糖短T",
+    "verdict": "2轮平摆 · 留袖口应变",
     "ref_front": "./data/refs/yhz0259_front.jpg",
     "ref_back": "./data/refs/yhz0259_back.jpg",
     "back_short": "补全背·待核",
     "compact": {
       "fabric": "95棉5氨·170g",
-      "anchors": "M码4项实测",
+      "anchors": "含M码工艺单",
       "back_view": "补全背图(待核)",
-      "pattern_gate": "6片16缝·平摆",
-      "verdict": "通过·1轮",
-      "penetration": "0.00mm(0点)",
+      "pattern_gate": "6片16缝·2轮平摆",
+      "verdict": "通过·2轮平摆",
+      "penetration": "0.00–0.05mm",
       "self_x": "0处",
-      "fit_maps": "三图0%·摆平顺",
-      "pom_mae": "均差0.005cm"
+      "fit_maps": "三图0%·袖口127px",
+      "pom_mae": "按工艺单建版"
     },
     "input": {
       "fabric": "95%棉 5%氨纶 · 170g 平纹 · 中弹",
-      "anchors": "M 码实测（胸 85 / 长 46 / 袖 16 / 领 46cm）",
+      "anchors": "含 M 码工艺单（胸 85 / 长 46 / 袖 16cm）",
       "back_view": "可溯源补全背图（待确认）",
-      "pattern_gate": "6 片 16 缝 · 下摆直角顺修 · 0 报错"
+      "pattern_gate": "6 片 16 缝 · 第2轮修顺下摆（外翘30.6→2.2mm）"
     },
     "output": {
-      "verdict": "PASS（1 轮直过）",
-      "penetration": "0.00 mm（0 穿入点）",
+      "verdict": "PASS（2轮平摆 · 需关注袖口）",
+      "penetration": "0.00–0.05 mm（0 穿入点）",
       "self_x": "0 处自交",
-      "fit_maps": "试身/压力/应力 0.0% · 下摆贴身无外翘",
-      "pom_mae": "四锚点均差 0.005 cm（降幅 99.7%）",
-      "rounds": "1 轮通过"
+      "fit_maps": "试身/压力/应力 0.0% · 袖口局部应变 127px(0.06%)",
+      "pom_mae": "含 M 码工艺单建版（非单图估码）",
+      "rounds": "2 轮通过（含平摆修版）"
     },
     "records": {
       "input": "./data/records/yhz0259_clean/clo-input.json",
@@ -233,30 +233,30 @@
     "verdict": "失败 · 均差3.67cm",
     "ref_front": "./data/refs/cnz2252_front.jpg",
     "ref_back": "",
-    "back_short": "补全背·待核",
+    "back_short": "3D模板背",
     "compact": {
       "fabric": "未定双纱高弹",
-      "anchors": "后+4.5·袖-5.5",
+      "anchors": "胸+5.2·袖-5.5",
       "back_view": "缺失(仅正面)",
-      "pattern_gate": "领缝差4.07mm",
+      "pattern_gate": "跳过(R1曾倒置)",
       "verdict": "未过·3轮",
-      "penetration": "14.8→0.05mm",
-      "self_x": "10,959→0处",
-      "fit_maps": "R1应变2.14%红",
+      "penetration": "R3:0.05mm",
+      "self_x": "R3:0处",
+      "fit_maps": "R3应变8px·跑版",
       "pom_mae": "均差3.67cm"
     },
     "input": {
       "fabric": "未锁定双纱高弹参数",
-      "anchors": "估尺（后片宽 +4.5cm · 袖短 -5.5cm）",
+      "anchors": "无工艺单估尺（胸 +5.2cm · 袖 -5.5cm）",
       "back_view": "缺失（仅单正面图）",
-      "pattern_gate": "跳过门禁 · 领缝差 4.07mm 超红线"
+      "pattern_gate": "跳过门禁（首轮因2D倒置崩布）"
     },
     "output": {
       "verdict": "FAIL（3 轮未通过）",
-      "penetration": "首轮 14.76mm / 第3轮 0.05mm",
-      "self_x": "首轮 10,959 处崩布 / 第3轮 0 处",
-      "fit_maps": "首轮应变 2.14% 红 (4,696 像素)",
-      "pom_mae": "四锚点均差 3.67 cm",
+      "penetration": "第3轮 0.05mm（0 穿入点）",
+      "self_x": "第3轮 0 处（首轮2D倒置 10,959 处）",
+      "fit_maps": "第3轮应变仅 8px · 但尺寸跑偏",
+      "pom_mae": "四锚点均差 3.67 cm（胸 +5.2cm）",
       "rounds": "3 轮失败"
     },
     "records": {
@@ -268,33 +268,33 @@
   "active:cnz2252_clean": {
     "spu": "cnz2252_clean",
     "label": "清洗(高弹)·小立领",
-    "verdict": "1轮全绿 · 0自交",
+    "verdict": "1轮过 · 留108px应变",
     "ref_front": "./data/refs/cnz2252_front.jpg",
     "ref_back": "./data/refs/cnz2252_back.jpg",
-    "back_short": "补全背·待核",
+    "back_short": "3D模板背",
     "compact": {
       "fabric": "双纱200g·高弹",
-      "anchors": "M码4项紧身",
-      "back_view": "补全背图(待核)",
+      "anchors": "含M码工艺单",
+      "back_view": "3D模板背(待核)",
       "pattern_gate": "6片18缝≤1.87mm",
       "verdict": "通过·1轮",
       "penetration": "0.00–0.05mm",
       "self_x": "0处",
-      "fit_maps": "三图0%·应变0.05%",
-      "pom_mae": "均差0.20cm"
+      "fit_maps": "三图0%·应变108px",
+      "pom_mae": "按工艺单建版"
     },
     "input": {
       "fabric": "100%棉双纱平纹 · 200g · 门禁解码「高弹」",
-      "anchors": "M 码实测 4 项紧身锚点",
-      "back_view": "可溯源补全背图（待确认）",
+      "anchors": "含 M 码工艺单（紧身 4 项锚点）",
+      "back_view": "3D 模板背图（待确认）",
       "pattern_gate": "6 片 18 缝 · 最大缝差 1.87mm（≤3mm）"
     },
     "output": {
-      "verdict": "PASS（1 轮直过）",
+      "verdict": "PASS（1轮 · 局部应变108px）",
       "penetration": "0.00–0.05 mm（0 穿入点）",
       "self_x": "0 处自交",
-      "fit_maps": "试身/压力/应力 0.0% · 应变 0.05%",
-      "pom_mae": "四锚点均差 0.20 cm（降幅 94.6%）",
+      "fit_maps": "试身/压力/应力 0.0% · 袖口/胸局部应变 108px",
+      "pom_mae": "含 M 码工艺单建版（非单图估码）",
       "rounds": "1 轮通过"
     },
     "records": {
@@ -309,14 +309,14 @@
     "verdict": "失败 · 穿模19.7mm",
     "ref_front": "./data/refs/cnz2252_front.jpg",
     "ref_back": "./data/refs/cnz2252_back.jpg",
-    "back_short": "补全背·待核",
+    "back_short": "3D模板背",
     "compact": {
       "fabric": "脏码1→无弹梭织",
       "anchors": "与B同版100%",
       "back_view": "与B相同",
       "pattern_gate": "同6片18缝·仅改料",
-      "verdict": "未过·必败反例",
-      "penetration": "19.69mm(395×)",
+      "verdict": "未过·单变量反例",
+      "penetration": "19.69mm(左腕)",
       "self_x": "6处(左腕挤压)",
       "fit_maps": "212红·应力321×",
       "pom_mae": "下摆上缩-11.4mm"
@@ -391,7 +391,7 @@
       "anchors": "领+65.6·口+175",
       "back_view": "实拍正背双图",
       "pattern_gate": "3D反推改版(4片)",
-      "verdict": "通过·1轮清零",
+      "verdict": "通过·返修清零",
       "penetration": "0.00mm(0点)",
       "self_x": "0处",
       "fit_maps": "四图全0.00%",

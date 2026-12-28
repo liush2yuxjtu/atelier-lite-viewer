@@ -2,10 +2,10 @@
   "label": "盲猜(R3)·小立领",
   "structured_output": {
     "verdict": "FAIL（3 轮未通过）",
-    "penetration": "首轮 14.76mm / 第3轮 0.05mm",
-    "self_x": "首轮 10,959 处崩布 / 第3轮 0 处",
-    "fit_maps": "首轮应变 2.14% 红 (4,696 像素)",
-    "pom_mae": "四锚点均差 3.67 cm",
+    "penetration": "第3轮 0.05mm（0 穿入点）",
+    "self_x": "第3轮 0 处（首轮2D倒置 10,959 处）",
+    "fit_maps": "第3轮应变仅 8px · 但尺寸跑偏",
+    "pom_mae": "四锚点均差 3.67 cm（胸 +5.2cm）",
     "rounds": "3 轮失败"
   }
 }

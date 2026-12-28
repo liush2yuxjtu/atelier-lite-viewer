@@ -1,11 +1,11 @@
 {
-  "label": "清洗(V领)·撞色Polo",
+  "label": "清洗(2轮V领)·撞色Polo",
   "structured_output": {
-    "verdict": "PASS（1 轮直过）",
+    "verdict": "PASS（第2轮补V领过）",
     "penetration": "0.00 mm（0 穿入点）",
     "self_x": "0 处自交",
-    "fit_maps": "四张热力图全部 0.0% 红区",
-    "pom_mae": "胸围 98.0cm (0差) · 袖长 23.0cm (0差)",
-    "rounds": "1 轮通过"
+    "fit_maps": "四张热力图 0.0% 红区（前翻领形态待精修）",
+    "pom_mae": "含 M 码工艺单建版（非单图估码）",
+    "rounds": "2 轮通过（含V领返补）"
   }
 }

@@ -1,11 +1,11 @@
 {
-  "label": "清洗(平摆)·焦糖短T",
+  "label": "清洗(2轮平摆)·焦糖短T",
   "structured_output": {
-    "verdict": "PASS（1 轮直过）",
-    "penetration": "0.00 mm（0 穿入点）",
+    "verdict": "PASS（2轮平摆 · 需关注袖口）",
+    "penetration": "0.00–0.05 mm（0 穿入点）",
     "self_x": "0 处自交",
-    "fit_maps": "试身/压力/应力 0.0% · 下摆贴身无外翘",
-    "pom_mae": "四锚点均差 0.005 cm（降幅 99.7%）",
-    "rounds": "1 轮通过"
+    "fit_maps": "试身/压力/应力 0.0% · 袖口局部应变 127px(0.06%)",
+    "pom_mae": "含 M 码工艺单建版（非单图估码）",
+    "rounds": "2 轮通过（含平摆修版）"
   }
 }
