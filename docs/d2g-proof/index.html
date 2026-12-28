@@ -12,37 +12,115 @@
   </script>
   <script type="module" src="./public/compare.js"></script>
 
+  <link rel="preload" href="./data/state.json?v=4" as="fetch" crossorigin />
+  <link rel="preload" href="./data/avatar.bin?v=4" as="fetch" crossorigin />
+  <link rel="preload" href="./data/garments/oyz1049_blind.bin?v=4" as="fetch" crossorigin />
+  <link rel="preload" href="./data/garments/oyz1049_clean.bin?v=4" as="fetch" crossorigin />
+
   <style>
     .d2g-subbar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 5px 12px; background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(17,19,24,0.09);
+      padding: 5px 12px; background: rgba(255,255,255,0.94); border-bottom: 1px solid rgba(17,19,24,0.09);
       overflow-x: auto; scrollbar-width: none; flex: 0 0 auto;
     }
     .d2g-subbar::-webkit-scrollbar { display: none; }
-    .preset-strip { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+    .d2g-subbar-left { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .preset-strip { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
     .preset-chip {
       border: 1px solid rgba(17,19,24,0.14); background: #fff; color: #171614;
       border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
     }
     .preset-chip:hover, .preset-chip.is-active { background: #171614; color: #fff; border-color: #171614; }
+    .d2g-subbar-right { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+    .d2g-mini-ref {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 3px;
+      border-radius: 999px; border: 1px solid rgba(17,19,24,0.15); background: #fff; color: #171614;
+      font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .d2g-mini-ref:hover { border-color: #171614; background: #f4f2ec; }
+    .d2g-mini-ref img { width: 22px; height: 22px; border-radius: 999px; object-fit: cover; display: block; }
     .d2g-context-note {
       font-size: 11px; font-weight: 600; color: #374151; white-space: nowrap;
       padding: 2px 9px; border-radius: 999px; background: rgba(23,22,20,0.05);
     }
-    .compare-picker select { min-width: 145px; font-size: 11.5px; }
-    /* Fix upstream compare.css bug: right .compare-stage opaque radial-gradient covered left Blue A in 2D Overlay! */
+    .compare-picker select { min-width: 142px; font-size: 11.5px; }
     .compare-shell[data-layout="pattern-overlay"] .compare-pane[data-side="right"] .compare-stage {
       background: transparent !important;
     }
     .compare-shell[data-layout="pattern-overlay"] .compare-overlay-bar {
-      top: auto !important;
-      bottom: 14px !important;
+      top: auto !important; bottom: 14px !important;
     }
+    /* Slide-over Structured Input & Output + Input Images Drawer */
+    .io-drawer {
+      position: fixed; top: 84px; right: 12px; bottom: 12px; width: min(460px, calc(100vw - 24px));
+      z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(18px);
+      border: 1px solid rgba(17,19,24,0.14); border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(17,19,24,0.18);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .io-drawer[hidden] { display: none; }
+    .io-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid rgba(17,19,24,0.09);
+      font-size: 13px; font-weight: 800; color: #171614;
+    }
+    .io-close {
+      border: 1px solid rgba(17,19,24,0.14); background: #fff; color: #171614;
+      border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .io-body {
+      flex: 1 1 auto; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .io-sec-title {
+      font-size: 11px; font-weight: 800; color: #6b6862; letter-spacing: 0.03em; margin-bottom: 5px;
+    }
+    .io-photos {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .io-photo-card {
+      position: relative; margin: 0; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(17,19,24,0.10); background: #f4f2ec; height: 178px;
+    }
+    .io-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+    .io-photo-cap {
+      position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(23,22,20,0.80); color: #fff; font-size: 10px; font-weight: 700;
+    }
+    .io-table {
+      width: 100%; border-collapse: collapse; font-size: 11.5px; background: #fff;
+      border: 1px solid rgba(17,19,24,0.09); border-radius: 10px; overflow: hidden;
+    }
+    .io-table th, .io-table td {
+      padding: 6px 8px; border-bottom: 1px solid rgba(17,19,24,0.07); text-align: left; vertical-align: top;
+    }
+    .io-table th { background: #f6f4ef; font-size: 10.5px; font-weight: 700; color: #57534e; }
+    .io-table tr:last-child td { border-bottom: none; }
+    .io-k { font-weight: 700; color: #57534e; white-space: nowrap; width: 64px; }
+    .io-a { color: #991b1b; }
+    .io-b { color: #166534; font-weight: 600; }
+    .io-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .io-link {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid rgba(17,19,24,0.14); background: #f6f4ef; color: #171614;
+      font-size: 11px; font-weight: 600; text-decoration: none;
+    }
+    .io-link:hover { background: #171614; color: #fff; }
+    .io-lightbox {
+      position: fixed; inset: 0; z-index: 60; background: rgba(17,19,24,0.82);
+      display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .io-lightbox[hidden] { display: none; }
+    .io-lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
   </style>
 
   <script>
   (function () {
-    var PRESETS = [{"label": "亚麻船领", "left": "active:oyz1049_blind", "right": "active:oyz1049_clean", "note": "语境+4片落肩：双臂穿模 36.1→0.0mm · 压力 134→0红点 · 2片→4片"}, {"label": "撞色Polo", "left": "active:olz1384_blind", "right": "active:olz1384_clean", "note": "同条件对照：胸差 8.4→0cm · 袖差 7.0→0cm · 3轮失败→1轮过 · 撞色V领已补"}, {"label": "焦糖短T", "left": "active:yhz0259_blind", "right": "active:yhz0259_clean", "note": "同条件对照：4锚点均差 1.74→0.005cm · 下摆已收平 · 3轮失败→1轮过"}, {"label": "小立领", "left": "active:cnz2252_blind", "right": "active:cnz2252_clean", "note": "同条件对照：后片宽差 4.5cm · 袖长差 5.5cm · 首轮自交 10,959→0"}, {"label": "脏料反例", "left": "active:cnz2252_dirty", "right": "active:cnz2252_clean", "note": "故意同版型(2D完全相同)：仅面料由脏码「无弹」改为清洗「高弹」→ 穿模 19.69→0.05mm · 压力 212→0红点"}, {"label": "高领返修", "left": "active:yhz1502_before", "right": "active:yhz1502_after", "note": "闭环返修专列：领口红区 1.2→0.0% · 高领扩宽 +175mm"}];
+    var V = '?v=4';
+    var PRESETS = [{"label": "亚麻船领", "left": "active:oyz1049_blind", "right": "active:oyz1049_clean", "note": "语境+4片落肩：双臂穿模 36.1→0.0mm · 压力 134→0红点", "ref_front_rel": "./data/refs/oyz1049_front.jpg", "ref_back_rel": "./data/refs/oyz1049_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "撞色Polo", "left": "active:olz1384_blind", "right": "active:olz1384_clean", "note": "同条件对照：胸差 8.4→0cm · 袖差 7.0→0cm · 撞色V领已补", "ref_front_rel": "./data/refs/olz1384_front.jpg", "ref_back_rel": "./data/refs/olz1384_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "焦糖短T", "left": "active:yhz0259_blind", "right": "active:yhz0259_clean", "note": "同条件对照：4锚点均差 1.74→0.005cm · 下摆已收平", "ref_front_rel": "./data/refs/yhz0259_front.jpg", "ref_back_rel": "./data/refs/yhz0259_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "小立领", "left": "active:cnz2252_blind", "right": "active:cnz2252_clean", "note": "同条件对照：后片差 4.5cm · 袖长差 5.5cm · 首轮自交 10,959→0", "ref_front_rel": "./data/refs/cnz2252_front.jpg", "ref_back_rel": "./data/refs/cnz2252_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "脏料反例", "left": "active:cnz2252_dirty", "right": "active:cnz2252_clean", "note": "同版型单变量：脏码误判无弹→穿模 19.69mm · 压力 212红点", "ref_front_rel": "./data/refs/cnz2252_front.jpg", "ref_back_rel": "./data/refs/cnz2252_back.jpg", "back_tag": "同款同纸样对照"}, {"label": "高领返修", "left": "active:yhz1502_before", "right": "active:yhz1502_after", "note": "闭环返修专列：领口红区 1.2→0.0% · 高领扩宽 +175mm", "ref_front_rel": "./data/refs/yhz1502_front.jpg", "ref_back_rel": "./data/refs/yhz1502_back.jpg", "back_tag": "实拍背图"}];
+    var IO_CAT = {"active:oyz1049_blind": {"spu": "oyz1049_blind", "label": "盲猜(2片)·亚麻船领", "verdict": "失败 · 穿模36.1mm", "ref_front": "./data/refs/oyz1049_front.jpg", "ref_back": "", "input": {"fabric": "未核验（凭图盲估麻感）", "anchors": "无厂标尺寸（估尺 2 片宽袖）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 2 片平袖直进 3D"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "36.10 mm（140 穿入点）", "self_x": "首轮 17,639 处 / 第3轮 6 处", "fit_maps": "压力图双臂 134 红点", "pom_mae": "宽袖夹臂变形", "rounds": "3 轮失败"}, "records": {"input": "./data/records/oyz1049_blind/clo-input.json", "output": "./data/records/oyz1049_blind/clo-receipt.json", "summary": "./data/records/oyz1049_blind/tryon-comparison.json"}}, "active:oyz1049_clean": {"spu": "oyz1049_clean", "label": "清洗+4片·亚麻船领", "verdict": "1轮全绿 · 0穿模", "ref_front": "./data/refs/oyz1049_front.jpg", "ref_back": "./data/refs/oyz1049_back.jpg", "input": {"fabric": "100% 亚麻 · 150g · 无弹（门禁已核）", "anchors": "M 码实测锚点（船领 62.0cm）", "back_view": "可溯源补全工作室背图（待确认）", "pattern_gate": "4 片落肩结构 · 进 3D 前 0 错片 0 错缝"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "四张热力图全部 0.0% 红橙黄", "pom_mae": "船领 62.27cm（贴合 62.0cm）", "rounds": "1 轮通过"}, "records": {"input": "./data/records/oyz1049_clean/clo-input.json", "output": "./data/records/oyz1049_clean/clo-receipt.json", "summary": "./data/records/oyz1049_clean/tryon-comparison.json"}}, "active:olz1384_blind": {"spu": "olz1384_blind", "label": "盲猜(R3)·撞色Polo", "verdict": "失败 · 胸差8.4cm", "ref_front": "./data/refs/olz1384_front.jpg", "ref_back": "", "input": {"fabric": "未区分罗纹克重与弹力", "anchors": "估尺（胸 89.6 / 长 53 / 袖 30cm）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 9 片直进 3D"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "首轮 14.68mm / 第3轮 0.05mm", "self_x": "首轮 366 处 / 第3轮 0 处", "fit_maps": "首轮应变 0.59% 红 · 翻领翘立", "pom_mae": "胸围差 8.4cm · 袖长差 7.0cm", "rounds": "3 轮失败"}, "records": {"input": "./data/records/olz1384_blind/clo-input.json", "output": "./data/records/olz1384_blind/clo-receipt.json", "summary": "./data/records/olz1384_blind/tryon-comparison.json"}}, "active:olz1384_clean": {"spu": "olz1384_clean", "label": "清洗(V领)·撞色Polo", "verdict": "1轮全绿 · 0误差", "ref_front": "./data/refs/olz1384_front.jpg", "ref_back": "./data/refs/olz1384_back.jpg", "input": {"fabric": "95%棉 5%氨纶 · 250g 罗纹 · 中弹", "anchors": "M 码实测（胸 98 / 长 56 / 袖 23 / 领 50cm）", "back_view": "可溯源补全背图（待确认）", "pattern_gate": "8 片 24 缝（含 20mm 橄榄绿 V 领）· 0 报错"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "四张热力图全部 0.0% 红区", "pom_mae": "胸围 98.0cm (0差) · 袖长 23.0cm (0差)", "rounds": "1 轮通过"}, "records": {"input": "./data/records/olz1384_clean/clo-input.json", "output": "./data/records/olz1384_clean/clo-receipt.json", "summary": "./data/records/olz1384_clean/tryon-comparison.json"}}, "active:yhz0259_blind": {"spu": "yhz0259_blind", "label": "盲猜(R3)·焦糖短T", "verdict": "失败 · 领差4.7cm", "ref_front": "./data/refs/yhz0259_front.jpg", "ref_back": "", "input": {"fabric": "未锁定棉氨平纹克重与弹力", "anchors": "估尺（领围偏大 +4.67cm）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 首轮直进 3D"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "首轮 23.08mm / 第3轮 0.05mm", "self_x": "首轮 4 处 / 第3轮 0 处", "fit_maps": "第3轮基本清零但尺寸仍严重跑偏", "pom_mae": "四锚点均差 1.74 cm（领围 +4.67cm）", "rounds": "3 轮失败"}, "records": {"input": "./data/records/yhz0259_blind/clo-input.json", "output": "./data/records/yhz0259_blind/clo-receipt.json", "summary": "./data/records/yhz0259_blind/tryon-comparison.json"}}, "active:yhz0259_clean": {"spu": "yhz0259_clean", "label": "清洗(平摆)·焦糖短T", "verdict": "1轮全绿 · 0.005cm", "ref_front": "./data/refs/yhz0259_front.jpg", "ref_back": "./data/refs/yhz0259_back.jpg", "input": {"fabric": "95%棉 5%氨纶 · 170g 平纹 · 中弹", "anchors": "M 码实测（胸 85 / 长 46 / 袖 16 / 领 46cm）", "back_view": "可溯源补全背图（待确认）", "pattern_gate": "6 片 16 缝 · 下摆直角顺修 · 0 报错"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "试身/压力/应力 0.0% · 下摆贴身无外翘", "pom_mae": "四锚点均差 0.005 cm（降幅 99.7%）", "rounds": "1 轮通过"}, "records": {"input": "./data/records/yhz0259_clean/clo-input.json", "output": "./data/records/yhz0259_clean/clo-receipt.json", "summary": "./data/records/yhz0259_clean/tryon-comparison.json"}}, "active:cnz2252_blind": {"spu": "cnz2252_blind", "label": "盲猜(R3)·小立领", "verdict": "失败 · 均差3.67cm", "ref_front": "./data/refs/cnz2252_front.jpg", "ref_back": "", "input": {"fabric": "未锁定双纱高弹参数", "anchors": "估尺（后片宽 +4.5cm · 袖短 -5.5cm）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 领缝差 4.07mm 超红线"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "首轮 14.76mm / 第3轮 0.05mm", "self_x": "首轮 10,959 处崩布 / 第3轮 0 处", "fit_maps": "首轮应变 2.14% 红 (4,696 像素)", "pom_mae": "四锚点均差 3.67 cm", "rounds": "3 轮失败"}, "records": {"input": "./data/records/cnz2252_blind/clo-input.json", "output": "./data/records/cnz2252_blind/clo-receipt.json", "summary": "./data/records/cnz2252_blind/tryon-comparison.json"}}, "active:cnz2252_clean": {"spu": "cnz2252_clean", "label": "清洗(高弹)·小立领", "verdict": "1轮全绿 · 0自交", "ref_front": "./data/refs/cnz2252_front.jpg", "ref_back": "./data/refs/cnz2252_back.jpg", "input": {"fabric": "100%棉双纱平纹 · 200g · 门禁解码「高弹」", "anchors": "M 码实测 4 项紧身锚点", "back_view": "可溯源补全背图（待确认）", "pattern_gate": "6 片 18 缝 · 最大缝差 1.87mm（≤3mm）"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00–0.05 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "试身/压力/应力 0.0% · 应变 0.05%", "pom_mae": "四锚点均差 0.20 cm（降幅 94.6%）", "rounds": "1 轮通过"}, "records": {"input": "./data/records/cnz2252_clean/clo-input.json", "output": "./data/records/cnz2252_clean/clo-receipt.json", "summary": "./data/records/cnz2252_clean/tryon-comparison.json"}}, "active:cnz2252_dirty": {"spu": "cnz2252_dirty", "label": "脏料(无弹)·小立领", "verdict": "失败 · 穿模19.7mm", "ref_front": "./data/refs/cnz2252_front.jpg", "ref_back": "./data/refs/cnz2252_back.jpg", "input": {"fabric": "未清洗脏编码：直读 1 =「无弹硬梭织」", "anchors": "与清洗版 100% 相同（字节级同一纸样）", "back_view": "与清洗版相同", "pattern_gate": "同一 6 片 18 缝 · 唯一变量=脏面料编码"}, "output": {"verdict": "FAIL（穿模与压迫红带）", "penetration": "19.69 mm（16 穿入点 · 恶化 395×）", "self_x": "6 处自交（左袖口褶皱挤压）", "fit_maps": "压力 212 红点 · 应力青带暴增 321×", "pom_mae": "下摆因无弹上缩 -11.44 mm", "rounds": "单变量必败反例"}, "records": {"input": "./data/records/cnz2252_dirty/clo-input.json", "output": "./data/records/cnz2252_dirty/clo-receipt.json", "summary": "./data/records/cnz2252_dirty/tryon-comparison.json"}}, "active:yhz1502_before": {"spu": "yhz1502_before", "label": "初版(9mm)·高领", "verdict": "偏紧 · 1.2%红区", "ref_front": "./data/refs/yhz1502_front.jpg", "ref_back": "./data/refs/yhz1502_back.jpg", "input": {"fabric": "初版估算针织（旧 9mm 粗网）", "anchors": "高领上口偏紧（181 mm）", "back_view": "实拍正背双图", "pattern_gate": "闭环返修前初版（3 片）"}, "output": {"verdict": "WARN/FAIL（卡喉过紧）", "penetration": "旧网格未通过红区检验", "self_x": "领圈过紧", "fit_maps": "试身红区 1.2%（领口+双腋下 3 处）", "pom_mae": "高领上口 181 mm 勒颈", "rounds": "返修前基线"}, "records": {"input": "./data/records/yhz1502_before/clo-input.json", "output": "./data/records/yhz1502_before/clo-receipt.json", "summary": "./data/records/yhz1502_before/tryon-comparison.json"}}, "active:yhz1502_after": {"spu": "yhz1502_after", "label": "修版(5mm)·高领", "verdict": "0.00% 全清零", "ref_front": "./data/refs/yhz1502_front.jpg", "ref_back": "./data/refs/yhz1502_back.jpg", "input": {"fabric": "高弹针织（升级 5mm 非线性精网）", "anchors": "自动扩宽领口 +65.6mm · 上口 +175.1mm", "back_view": "实拍正背双图", "pattern_gate": "3D 报错自动反推 2D 改版（4 片）"}, "output": {"verdict": "PASS（红区全部清零）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "四张原生热力图全部 0.00% 红区", "pom_mae": "高领上口 356 mm 舒适贴合", "rounds": "自动返修 1 轮清零"}, "records": {"input": "./data/records/yhz1502_after/clo-input.json", "output": "./data/records/yhz1502_after/clo-receipt.json", "summary": "./data/records/yhz1502_after/tryon-comparison.json"}}};
+
+    // Default immediately to OYZ1049 Blind vs Clean in Split Curtain mode
     var u = new URL(location.href);
     if (!u.searchParams.get('left') || !u.searchParams.get('right')) {
       u.searchParams.set('left', 'active:oyz1049_blind');
@@ -50,26 +128,131 @@
       if (!u.searchParams.get('layout')) u.searchParams.set('layout', 'curtain');
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     }
+
+    // High-speed in-memory Promise cache: deduplicates avatar.bin (downloaded ONCE!) + caches every garment/svg/record!
     var origFetch = window.fetch.bind(window);
+    var binCache = new Map();
+    var textCache = new Map();
+
+    function fetchCachedBin(staticUrl, mime) {
+      if (!binCache.has(staticUrl)) {
+        binCache.set(staticUrl, origFetch(staticUrl).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.arrayBuffer();
+        }));
+      }
+      return binCache.get(staticUrl).then(function (buf) {
+        return new Response(new Uint8Array(buf), { status: 200, headers: { 'Content-Type': mime } });
+      });
+    }
+
+    function fetchCachedText(staticUrl, mime) {
+      if (!textCache.has(staticUrl)) {
+        textCache.set(staticUrl, origFetch(staticUrl).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }));
+      }
+      return textCache.get(staticUrl).then(function (txt) {
+        return new Response(txt, { status: 200, headers: { 'Content-Type': mime } });
+      });
+    }
+
     window.fetch = function (input, init) {
       var urlStr = typeof input === 'string' ? input : (input && input.url) || '';
       try {
         var parsed = new URL(urlStr, location.href);
         var p = parsed.pathname;
         var id = (parsed.searchParams.get('id') || '').replace(/^active:/, '');
-        if (p.endsWith('/api/state')) return origFetch('./data/state.json?v=3', init);
-        if (p.endsWith('/api/garment.bin')) return origFetch('./data/garments/' + encodeURIComponent(id) + '.bin?v=3', init);
-        if (p.endsWith('/api/avatar.bin')) return origFetch('./data/avatar.bin?v=3', init);
-        if (p.endsWith('/api/dxf/svg')) return origFetch('./data/dxf/' + encodeURIComponent(id) + '.svg?v=3', init);
-        if (p.endsWith('/shared/ten_postures_pack.json')) return origFetch('./shared/ten_postures_pack.json?v=3', init);
+        if (p.endsWith('/api/state')) return fetchCachedText('./data/state.json' + V, 'application/json');
+        if (p.endsWith('/api/garment.bin')) return fetchCachedBin('./data/garments/' + encodeURIComponent(id) + '.bin' + V, 'application/octet-stream');
+        if (p.endsWith('/api/avatar.bin')) return fetchCachedBin('./data/avatar.bin' + V, 'application/octet-stream');
+        if (p.endsWith('/api/dxf/svg')) return fetchCachedText('./data/dxf/' + encodeURIComponent(id) + '.svg' + V, 'image/svg+xml');
+        if (p.endsWith('/shared/ten_postures_pack.json')) return fetchCachedText('./shared/ten_postures_pack.json' + V, 'application/json');
+        var fm = p.match(/\/files\/active\/([^/]+)\/([^/]+)$/);
+        if (fm) {
+          return fetchCachedText('./data/records/' + fm[1] + '/' + fm[2] + V, 'application/json');
+        }
       } catch (_) {}
       return origFetch(input, init);
     };
-    function syncSubbar() {
+
+    function getActivePair() {
       var qs = new URLSearchParams(location.search);
-      var curL = qs.get('left') || '';
-      var curR = qs.get('right') || '';
+      var l = qs.get('left') || '';
+      var r = qs.get('right') || '';
+      if (window.__COMPARE_STUDIO__ && window.__COMPARE_STUDIO__.panes) {
+        var p0 = window.__COMPARE_STUDIO__.panes[0]?.select?.value;
+        var p1 = window.__COMPARE_STUDIO__.panes[1]?.select?.value;
+        if (p0) l = p0;
+        if (p1) r = p1;
+      }
+      return [l, r];
+    }
+
+    function renderIoDrawer() {
+      var pair = getActivePair();
+      var a = IO_CAT[pair[0]];
+      var b = IO_CAT[pair[1]];
+      var body = document.getElementById('io-body');
+      var title = document.getElementById('io-title');
+      if (!body) return;
+      if (!a || !b) {
+        body.innerHTML = '<p style="color:#6b6862;">请先选择 A / B 两个对比版本。</p>';
+        return;
+      }
+      if (title) title.textContent = a.label + '  vs  ' + b.label;
+      var refF = b.ref_front || a.ref_front || '';
+      var refB = b.ref_back || a.ref_back || '';
+      var backCap = (b.input && b.input.back_view) ? b.input.back_view : '参考背图';
+      var photosHtml =
+        '<div><div class="io-sec-title">1. 输入设计原图（用于核对款式还原度）</div><div class="io-photos">' +
+        (refF ? '<figure class="io-photo-card"><img src="' + refF + '" alt="原设计正面" data-zoom="' + refF + '"/><figcaption class="io-photo-cap">原设计 · 正面</figcaption></figure>' : '') +
+        (refB ? '<figure class="io-photo-card"><img src="' + refB + '" alt="参考背面" data-zoom="' + refB + '"/><figcaption class="io-photo-cap">' + backCap + '</figcaption></figure>' : '<figure class="io-photo-card" style="display:flex;align-items:center;justify-content:center;color:#6b6862;font-size:11px;">仅单正面盲猜输入</figure>') +
+        '</div></div>';
+
+      function rowsHtml(fields, objA, objB) {
+        return fields.map(function (f) {
+          return '<tr><td class="io-k">' + f[1] + '</td><td class="io-a">' + (objA[f[0]] || '—') + '</td><td class="io-b">' + (objB[f[0]] || '—') + '</td></tr>';
+        }).join('');
+      }
+
+      var inTable =
+        '<div><div class="io-sec-title">2. 结构化输入对照（A 到底喂了什么 vs B 多喂了什么）</div>' +
+        '<table class="io-table"><thead><tr><th>维度</th><th>A · ' + a.label + '</th><th>B · ' + b.label + '</th></tr></thead><tbody>' +
+        rowsHtml([['fabric','面料'],['anchors','尺寸锚点'],['back_view','背面来源'],['pattern_gate','纸样门禁']], a.input, b.input) +
+        '</tbody></table></div>';
+
+      var outTable =
+        '<div><div class="io-sec-title">3. 结构化 5mm 实测产出对照（真实 CLO3D 验版回执）</div>' +
+        '<table class="io-table"><thead><tr><th>指标</th><th>A · ' + a.label + '</th><th>B · ' + b.label + '</th></tr></thead><tbody>' +
+        rowsHtml([['verdict','验版判定'],['penetration','精确穿模'],['self_x','自交对数'],['fit_maps','原生热力图'],['pom_mae','尺寸误差'],['rounds','达标轮次']], a.output, b.output) +
+        '</tbody></table></div>';
+
+      var linksHtml =
+        '<div><div class="io-sec-title">4. 结构化 JSON 记录直读</div><div class="io-links">' +
+        '<a class="io-link" href="' + a.records.input + '" target="_blank" rel="noopener">A 输入 JSON</a>' +
+        '<a class="io-link" href="' + a.records.output + '" target="_blank" rel="noopener">A 产出回执</a>' +
+        '<a class="io-link" href="' + b.records.input + '" target="_blank" rel="noopener">B 输入 JSON</a>' +
+        '<a class="io-link" href="' + b.records.output + '" target="_blank" rel="noopener">B 产出回执</a>' +
+        '</div></div>';
+
+      body.innerHTML = photosHtml + inTable + outTable + linksHtml;
+      body.querySelectorAll('img[data-zoom]').forEach(function (im) {
+        im.addEventListener('click', function () {
+          var lb = document.getElementById('io-lightbox');
+          if (!lb) return;
+          lb.querySelector('img').src = im.dataset.zoom;
+          lb.hidden = false;
+        });
+      });
+    }
+
+    function syncSubbar() {
+      var pair = getActivePair();
+      var curL = pair[0], curR = pair[1];
       var noteEl = document.getElementById('d2g-context-note');
+      var miniImg = document.getElementById('d2g-mini-img');
       var matched = null;
       document.querySelectorAll('.preset-chip').forEach(function (btn) {
         var hit = (btn.dataset.left === curL && btn.dataset.right === curR) ||
@@ -77,23 +260,116 @@
         btn.classList.toggle('is-active', hit);
         if (hit) matched = PRESETS.find(function (x) { return x.label === btn.textContent; });
       });
-      if (noteEl) {
-        noteEl.textContent = matched ? matched.note : '自定义对比：上方可一键切 6 组实测配对';
+      if (noteEl) noteEl.textContent = matched ? matched.note : '自定义对比 · 点击左侧一键切 6 组实测案例';
+      if (miniImg) {
+        var src = (matched && matched.ref_front_rel) || (IO_CAT[curR] && IO_CAT[curR].ref_front) || (IO_CAT[curL] && IO_CAT[curL].ref_front) || '';
+        if (src) miniImg.src = src;
       }
+      var drawer = document.getElementById('io-drawer');
+      if (drawer && !drawer.hidden) renderIoDrawer();
     }
+
+    // ZERO-RELOAD SPA PRESET SWITCHER (10x faster than location.href!)
+    function switchPairFast(leftId, rightId) {
+      var studio = window.__COMPARE_STUDIO__;
+      if (studio && studio.panes && studio.panes.length >= 2) {
+        var p0 = studio.panes[0].select;
+        var p1 = studio.panes[1].select;
+        if (p0 && p1) {
+          // Temporarily unlock disabled mutually-exclusive options before swapping
+          [...p0.options, ...p1.options].forEach(function (o) { o.disabled = false; });
+          p0.value = leftId;
+          p1.value = rightId;
+          p0.dispatchEvent(new Event('change', { bubbles: true }));
+          var nu = new URL(location.href);
+          nu.searchParams.set('left', leftId);
+          nu.searchParams.set('right', rightId);
+          history.replaceState(null, '', nu.pathname + nu.search);
+          setTimeout(syncSubbar, 40);
+          return;
+        }
+      }
+      var nu = new URL(location.href);
+      nu.searchParams.set('left', leftId);
+      nu.searchParams.set('right', rightId);
+      location.href = nu.pathname + nu.search;
+    }
+
+    // Background idle prefetch of remaining garment meshes + SVGs + ref images so every click is sub-second!
+    function startIdlePrefetch() {
+      var seenImg = new Set();
+      Object.values(IO_CAT).forEach(function (v) {
+        [v.ref_front, v.ref_back].forEach(function (src) {
+          if (src && !seenImg.has(src)) {
+            seenImg.add(src);
+            var im = new Image();
+            im.decoding = 'async';
+            im.src = src;
+          }
+        });
+      });
+      var ids = Object.keys(IO_CAT).map(function (k) { return k.replace(/^active:/, ''); });
+      var idx = 0;
+      function next() {
+        if (idx >= ids.length) return;
+        var id = ids[idx++];
+        var binUrl = './data/garments/' + encodeURIComponent(id) + '.bin' + V;
+        var svgUrl = './data/dxf/' + encodeURIComponent(id) + '.svg' + V;
+        Promise.all([
+          fetchCachedBin(binUrl, 'application/octet-stream').catch(function () {}),
+          fetchCachedText(svgUrl, 'image/svg+xml').catch(function () {}),
+        ]).then(function () {
+          if (window.requestIdleCallback) window.requestIdleCallback(next, { timeout: 1500 });
+          else setTimeout(next, 250);
+        });
+      }
+      setTimeout(function () {
+        if (window.requestIdleCallback) window.requestIdleCallback(next, { timeout: 2000 });
+        else setTimeout(next, 600);
+      }, 1400);
+    }
+
     window.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('.preset-chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var nu = new URL(location.href);
-          nu.searchParams.set('left', btn.dataset.left);
-          nu.searchParams.set('right', btn.dataset.right);
-          location.href = nu.pathname + nu.search;
+          switchPairFast(btn.dataset.left, btn.dataset.right);
         });
       });
+      var toggleBtn = document.getElementById('d2g-io-toggle');
+      var drawer = document.getElementById('io-drawer');
+      var closeBtn = document.getElementById('io-close');
+      var lb = document.getElementById('io-lightbox');
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', function () {
+          drawer.hidden = !drawer.hidden;
+          if (!drawer.hidden) renderIoDrawer();
+        });
+      }
+      if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      if (lb) lb.addEventListener('click', function () { lb.hidden = true; });
+
+      // Keyboard [ / ] cycles all 6 pairs instantly!
+      window.addEventListener('keydown', function (e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === '[' || e.key === ']') {
+          var pair = getActivePair();
+          var curIdx = PRESETS.findIndex(function (p) { return p.left === pair[0] && p.right === pair[1]; });
+          var nextIdx = (curIdx + (e.key === ']' ? 1 : -1) + PRESETS.length) % PRESETS.length;
+          switchPairFast(PRESETS[nextIdx].left, PRESETS[nextIdx].right);
+        } else if (e.key === 'i' && drawer) {
+          drawer.hidden = !drawer.hidden;
+          if (!drawer.hidden) renderIoDrawer();
+        } else if (e.key === 'Escape') {
+          if (lb && !lb.hidden) lb.hidden = true;
+          else if (drawer && !drawer.hidden) drawer.hidden = true;
+        }
+      });
+
       syncSubbar();
       document.addEventListener('change', function (e) {
-        if (e.target && e.target.tagName === 'SELECT') setTimeout(syncSubbar, 80);
+        if (e.target && e.target.tagName === 'SELECT') setTimeout(syncSubbar, 60);
       });
+      startIdlePrefetch();
     });
   })();
   </script>
@@ -124,8 +400,16 @@
     </header>
 
     <div class="d2g-subbar">
-      <div class="preset-strip" aria-label="一键切换实测案例"><button class="preset-chip" type="button" data-left="active:oyz1049_blind" data-right="active:oyz1049_clean">亚麻船领</button><button class="preset-chip" type="button" data-left="active:olz1384_blind" data-right="active:olz1384_clean">撞色Polo</button><button class="preset-chip" type="button" data-left="active:yhz0259_blind" data-right="active:yhz0259_clean">焦糖短T</button><button class="preset-chip" type="button" data-left="active:cnz2252_blind" data-right="active:cnz2252_clean">小立领</button><button class="preset-chip" type="button" data-left="active:cnz2252_dirty" data-right="active:cnz2252_clean">脏料反例</button><button class="preset-chip" type="button" data-left="active:yhz1502_before" data-right="active:yhz1502_after">高领返修</button></div>
-      <span class="d2g-context-note" id="d2g-context-note"></span>
+      <div class="d2g-subbar-left">
+        <div class="preset-strip" aria-label="一键切换实测案例（快捷键 [ / ]）"><button class="preset-chip" type="button" data-left="active:oyz1049_blind" data-right="active:oyz1049_clean">亚麻船领</button><button class="preset-chip" type="button" data-left="active:olz1384_blind" data-right="active:olz1384_clean">撞色Polo</button><button class="preset-chip" type="button" data-left="active:yhz0259_blind" data-right="active:yhz0259_clean">焦糖短T</button><button class="preset-chip" type="button" data-left="active:cnz2252_blind" data-right="active:cnz2252_clean">小立领</button><button class="preset-chip" type="button" data-left="active:cnz2252_dirty" data-right="active:cnz2252_clean">脏料反例</button><button class="preset-chip" type="button" data-left="active:yhz1502_before" data-right="active:yhz1502_after">高领返修</button></div>
+      </div>
+      <div class="d2g-subbar-right">
+        <button class="d2g-mini-ref" id="d2g-io-toggle" type="button" title="查看原设计正背图、结构化输入与 5mm 实测产出对照 (快捷键 I)">
+          <img id="d2g-mini-img" src="./data/refs/oyz1049_front.jpg" alt="原设计图"/>
+          <span>输入/产出</span>
+        </button>
+        <span class="d2g-context-note" id="d2g-context-note"></span>
+      </div>
     </div>
 
 
@@ -273,5 +557,15 @@
       </div>
     </section>
   </template>
+
+  <aside class="io-drawer" id="io-drawer" hidden aria-label="输入原图与结构化输入产出对照">
+    <div class="io-head">
+      <span id="io-title">输入与结构化产出对照</span>
+      <button type="button" class="io-close" id="io-close">关闭</button>
+    </div>
+    <div class="io-body" id="io-body"></div>
+  </aside>
+  <div class="io-lightbox" id="io-lightbox" hidden><img alt="放大预览"/></div>
+
 </body>
 </html>

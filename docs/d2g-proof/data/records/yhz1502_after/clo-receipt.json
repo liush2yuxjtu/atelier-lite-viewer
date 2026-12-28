@@ -1,0 +1,11 @@
+{
+  "label": "修版(5mm)·高领",
+  "structured_output": {
+    "verdict": "PASS（红区全部清零）",
+    "penetration": "0.00 mm（0 穿入点）",
+    "self_x": "0 处自交",
+    "fit_maps": "四张原生热力图全部 0.00% 红区",
+    "pom_mae": "高领上口 356 mm 舒适贴合",
+    "rounds": "自动返修 1 轮清零"
+  }
+}

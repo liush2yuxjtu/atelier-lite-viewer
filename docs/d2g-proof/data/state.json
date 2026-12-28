@@ -12,7 +12,7 @@
       "title_zh": "盲猜(2片)·亚麻船领",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "偏紧",
+      "fit_verdict": "失败 · 穿模36.1mm",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -22,7 +22,10 @@
         "has_avatar": true,
         "files": [
           "oyz1049_blind_garment.obj",
-          "oyz1049_blind_pattern.dxf"
+          "oyz1049_blind_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -36,7 +39,7 @@
       "title_zh": "清洗+4片·亚麻船领",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "合体",
+      "fit_verdict": "1轮全绿 · 0穿模",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -46,7 +49,10 @@
         "has_avatar": true,
         "files": [
           "oyz1049_clean_garment.obj",
-          "oyz1049_clean_pattern.dxf"
+          "oyz1049_clean_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -60,7 +66,7 @@
       "title_zh": "盲猜(R3)·撞色Polo",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "偏紧",
+      "fit_verdict": "失败 · 胸差8.4cm",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -70,7 +76,10 @@
         "has_avatar": true,
         "files": [
           "olz1384_blind_garment.obj",
-          "olz1384_blind_pattern.dxf"
+          "olz1384_blind_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -84,7 +93,7 @@
       "title_zh": "清洗(V领)·撞色Polo",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "合体",
+      "fit_verdict": "1轮全绿 · 0误差",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -94,7 +103,10 @@
         "has_avatar": true,
         "files": [
           "olz1384_clean_garment.obj",
-          "olz1384_clean_pattern.dxf"
+          "olz1384_clean_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -108,7 +120,7 @@
       "title_zh": "盲猜(R3)·焦糖短T",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "偏紧",
+      "fit_verdict": "失败 · 领差4.7cm",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -118,7 +130,10 @@
         "has_avatar": true,
         "files": [
           "yhz0259_blind_garment.obj",
-          "yhz0259_blind_pattern.dxf"
+          "yhz0259_blind_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -132,7 +147,7 @@
       "title_zh": "清洗(平摆)·焦糖短T",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "合体",
+      "fit_verdict": "1轮全绿 · 0.005cm",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -142,7 +157,10 @@
         "has_avatar": true,
         "files": [
           "yhz0259_clean_garment.obj",
-          "yhz0259_clean_pattern.dxf"
+          "yhz0259_clean_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -156,7 +174,7 @@
       "title_zh": "盲猜(R3)·小立领",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "偏紧",
+      "fit_verdict": "失败 · 均差3.67cm",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -166,7 +184,10 @@
         "has_avatar": true,
         "files": [
           "cnz2252_blind_garment.obj",
-          "cnz2252_blind_pattern.dxf"
+          "cnz2252_blind_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -180,7 +201,7 @@
       "title_zh": "清洗(高弹)·小立领",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "合体",
+      "fit_verdict": "1轮全绿 · 0自交",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -190,55 +211,10 @@
         "has_avatar": true,
         "files": [
           "cnz2252_clean_garment.obj",
-          "cnz2252_clean_pattern.dxf"
-        ]
-      }
-    },
-    {
-      "id": "active:yhz1502_before",
-      "scope": "active",
-      "spu": "初版(9mm)·高领",
-      "display_spu": "初版(9mm)·高领",
-      "raw_spu": "yhz1502_before",
-      "title": "初版(9mm)·高领",
-      "title_zh": "初版(9mm)·高领",
-      "engine": "clo3d",
-      "status": "verified_pass",
-      "fit_verdict": "偏紧",
-      "has_3d": true,
-      "has_dxf": true,
-      "disk": {
-        "exists": true,
-        "has_obj": true,
-        "has_dxf": true,
-        "has_avatar": true,
-        "files": [
-          "yhz1502_before_garment.obj",
-          "yhz1502_before_pattern.dxf"
-        ]
-      }
-    },
-    {
-      "id": "active:yhz1502_after",
-      "scope": "active",
-      "spu": "修版(5mm)·高领",
-      "display_spu": "修版(5mm)·高领",
-      "raw_spu": "yhz1502_after",
-      "title": "修版(5mm)·高领",
-      "title_zh": "修版(5mm)·高领",
-      "engine": "clo3d",
-      "status": "verified_pass",
-      "fit_verdict": "合体",
-      "has_3d": true,
-      "has_dxf": true,
-      "disk": {
-        "exists": true,
-        "has_obj": true,
-        "has_dxf": true,
-        "has_avatar": true,
-        "files": [
-          "yhz1502_after_garment.obj",
-          "yhz1502_after_pattern.dxf"
+          "cnz2252_clean_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     },
@@ -252,7 +228,7 @@
       "title_zh": "脏料(无弹)·小立领",
       "engine": "clo3d",
       "status": "verified_pass",
-      "fit_verdict": "过紧",
+      "fit_verdict": "失败 · 穿模19.7mm",
       "has_3d": true,
       "has_dxf": true,
       "disk": {
@@ -262,7 +238,64 @@
         "has_avatar": true,
         "files": [
           "cnz2252_dirty_garment.obj",
-          "cnz2252_dirty_pattern.dxf"
+          "cnz2252_dirty_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
+        ]
+      }
+    },
+    {
+      "id": "active:yhz1502_before",
+      "scope": "active",
+      "spu": "初版(9mm)·高领",
+      "display_spu": "初版(9mm)·高领",
+      "raw_spu": "yhz1502_before",
+      "title": "初版(9mm)·高领",
+      "title_zh": "初版(9mm)·高领",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "偏紧 · 1.2%红区",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "yhz1502_before_garment.obj",
+          "yhz1502_before_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
+        ]
+      }
+    },
+    {
+      "id": "active:yhz1502_after",
+      "scope": "active",
+      "spu": "修版(5mm)·高领",
+      "display_spu": "修版(5mm)·高领",
+      "raw_spu": "yhz1502_after",
+      "title": "修版(5mm)·高领",
+      "title_zh": "修版(5mm)·高领",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "0.00% 全清零",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "yhz1502_after_garment.obj",
+          "yhz1502_after_pattern.dxf",
+          "tryon-comparison.json",
+          "clo-input.json",
+          "clo-receipt.json"
         ]
       }
     }

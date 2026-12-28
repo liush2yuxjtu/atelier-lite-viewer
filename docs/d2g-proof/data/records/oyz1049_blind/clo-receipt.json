@@ -1,0 +1,11 @@
+{
+  "label": "盲猜(2片)·亚麻船领",
+  "structured_output": {
+    "verdict": "FAIL（3 轮未通过）",
+    "penetration": "36.10 mm（140 穿入点）",
+    "self_x": "首轮 17,639 处 / 第3轮 6 处",
+    "fit_maps": "压力图双臂 134 红点",
+    "pom_mae": "宽袖夹臂变形",
+    "rounds": "3 轮失败"
+  }
+}

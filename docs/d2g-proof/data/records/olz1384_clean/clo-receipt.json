@@ -1,0 +1,11 @@
+{
+  "label": "清洗(V领)·撞色Polo",
+  "structured_output": {
+    "verdict": "PASS（1 轮直过）",
+    "penetration": "0.00 mm（0 穿入点）",
+    "self_x": "0 处自交",
+    "fit_maps": "四张热力图全部 0.0% 红区",
+    "pom_mae": "胸围 98.0cm (0差) · 袖长 23.0cm (0差)",
+    "rounds": "1 轮通过"
+  }
+}

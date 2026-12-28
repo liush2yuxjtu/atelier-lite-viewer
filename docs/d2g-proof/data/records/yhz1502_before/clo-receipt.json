@@ -1,0 +1,11 @@
+{
+  "label": "初版(9mm)·高领",
+  "structured_output": {
+    "verdict": "WARN/FAIL（卡喉过紧）",
+    "penetration": "旧网格未通过红区检验",
+    "self_x": "领圈过紧",
+    "fit_maps": "试身红区 1.2%（领口+双腋下 3 处）",
+    "pom_mae": "高领上口 181 mm 勒颈",
+    "rounds": "返修前基线"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "label": "清洗(高弹)·小立领",
+  "structured_output": {
+    "verdict": "PASS（1 轮直过）",
+    "penetration": "0.00–0.05 mm（0 穿入点）",
+    "self_x": "0 处自交",
+    "fit_maps": "试身/压力/应力 0.0% · 应变 0.05%",
+    "pom_mae": "四锚点均差 0.20 cm（降幅 94.6%）",
+    "rounds": "1 轮通过"
+  }
+}
