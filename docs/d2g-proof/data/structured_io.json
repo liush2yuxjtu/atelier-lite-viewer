@@ -5,6 +5,18 @@
     "verdict": "失败 · 穿模36.1mm",
     "ref_front": "./data/refs/oyz1049_front.jpg",
     "ref_back": "",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "盲估麻感",
+      "anchors": "估尺2片宽袖",
+      "back_view": "缺失(仅正面)",
+      "pattern_gate": "跳过·2片直进",
+      "verdict": "未过·3轮",
+      "penetration": "36.10mm(140点)",
+      "self_x": "17,639→6处",
+      "fit_maps": "压力134红点",
+      "pom_mae": "宽袖夹臂变形"
+    },
     "input": {
       "fabric": "未核验（凭图盲估麻感）",
       "anchors": "无厂标尺寸（估尺 2 片宽袖）",
@@ -31,6 +43,18 @@
     "verdict": "1轮全绿 · 0穿模",
     "ref_front": "./data/refs/oyz1049_front.jpg",
     "ref_back": "./data/refs/oyz1049_back.jpg",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "100%亚麻·无弹",
+      "anchors": "M码实测·领62cm",
+      "back_view": "补全背图(待核)",
+      "pattern_gate": "4片落肩·0错缝",
+      "verdict": "通过·1轮",
+      "penetration": "0.00mm(0点)",
+      "self_x": "0处",
+      "fit_maps": "四图全0.0%",
+      "pom_mae": "船领62.27cm"
+    },
     "input": {
       "fabric": "100% 亚麻 · 150g · 无弹（门禁已核）",
       "anchors": "M 码实测锚点（船领 62.0cm）",
@@ -57,6 +81,18 @@
     "verdict": "失败 · 胸差8.4cm",
     "ref_front": "./data/refs/olz1384_front.jpg",
     "ref_back": "",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "未定罗纹弹力",
+      "anchors": "估尺(胸89.6)",
+      "back_view": "缺失(仅正面)",
+      "pattern_gate": "跳过·9片直进",
+      "verdict": "未过·3轮",
+      "penetration": "14.7→0.05mm",
+      "self_x": "366→0处",
+      "fit_maps": "R1应变0.59%红",
+      "pom_mae": "胸差8.4·袖7.0"
+    },
     "input": {
       "fabric": "未区分罗纹克重与弹力",
       "anchors": "估尺（胸 89.6 / 长 53 / 袖 30cm）",
@@ -83,6 +119,18 @@
     "verdict": "1轮全绿 · 0误差",
     "ref_front": "./data/refs/olz1384_front.jpg",
     "ref_back": "./data/refs/olz1384_back.jpg",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "95棉5氨·中弹",
+      "anchors": "M码(胸98/袖23)",
+      "back_view": "补全背图(待核)",
+      "pattern_gate": "8片24缝·含V领",
+      "verdict": "通过·1轮",
+      "penetration": "0.00mm(0点)",
+      "self_x": "0处",
+      "fit_maps": "四图全0.0%",
+      "pom_mae": "胸/袖0.0cm差"
+    },
     "input": {
       "fabric": "95%棉 5%氨纶 · 250g 罗纹 · 中弹",
       "anchors": "M 码实测（胸 98 / 长 56 / 袖 23 / 领 50cm）",
@@ -109,6 +157,18 @@
     "verdict": "失败 · 领差4.7cm",
     "ref_front": "./data/refs/yhz0259_front.jpg",
     "ref_back": "",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "未定克重弹力",
+      "anchors": "估尺(领+4.7cm)",
+      "back_view": "缺失(仅正面)",
+      "pattern_gate": "跳过门禁",
+      "verdict": "未过·3轮",
+      "penetration": "23.1→0.05mm",
+      "self_x": "4→0处",
+      "fit_maps": "R3清零但跑版",
+      "pom_mae": "均差1.74cm"
+    },
     "input": {
       "fabric": "未锁定棉氨平纹克重与弹力",
       "anchors": "估尺（领围偏大 +4.67cm）",
@@ -135,6 +195,18 @@
     "verdict": "1轮全绿 · 0.005cm",
     "ref_front": "./data/refs/yhz0259_front.jpg",
     "ref_back": "./data/refs/yhz0259_back.jpg",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "95棉5氨·170g",
+      "anchors": "M码4项实测",
+      "back_view": "补全背图(待核)",
+      "pattern_gate": "6片16缝·平摆",
+      "verdict": "通过·1轮",
+      "penetration": "0.00mm(0点)",
+      "self_x": "0处",
+      "fit_maps": "三图0%·摆平顺",
+      "pom_mae": "均差0.005cm"
+    },
     "input": {
       "fabric": "95%棉 5%氨纶 · 170g 平纹 · 中弹",
       "anchors": "M 码实测（胸 85 / 长 46 / 袖 16 / 领 46cm）",
@@ -161,6 +233,18 @@
     "verdict": "失败 · 均差3.67cm",
     "ref_front": "./data/refs/cnz2252_front.jpg",
     "ref_back": "",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "未定双纱高弹",
+      "anchors": "后+4.5·袖-5.5",
+      "back_view": "缺失(仅正面)",
+      "pattern_gate": "领缝差4.07mm",
+      "verdict": "未过·3轮",
+      "penetration": "14.8→0.05mm",
+      "self_x": "10,959→0处",
+      "fit_maps": "R1应变2.14%红",
+      "pom_mae": "均差3.67cm"
+    },
     "input": {
       "fabric": "未锁定双纱高弹参数",
       "anchors": "估尺（后片宽 +4.5cm · 袖短 -5.5cm）",
@@ -187,6 +271,18 @@
     "verdict": "1轮全绿 · 0自交",
     "ref_front": "./data/refs/cnz2252_front.jpg",
     "ref_back": "./data/refs/cnz2252_back.jpg",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "双纱200g·高弹",
+      "anchors": "M码4项紧身",
+      "back_view": "补全背图(待核)",
+      "pattern_gate": "6片18缝≤1.87mm",
+      "verdict": "通过·1轮",
+      "penetration": "0.00–0.05mm",
+      "self_x": "0处",
+      "fit_maps": "三图0%·应变0.05%",
+      "pom_mae": "均差0.20cm"
+    },
     "input": {
       "fabric": "100%棉双纱平纹 · 200g · 门禁解码「高弹」",
       "anchors": "M 码实测 4 项紧身锚点",
@@ -213,6 +309,18 @@
     "verdict": "失败 · 穿模19.7mm",
     "ref_front": "./data/refs/cnz2252_front.jpg",
     "ref_back": "./data/refs/cnz2252_back.jpg",
+    "back_short": "补全背·待核",
+    "compact": {
+      "fabric": "脏码1→无弹梭织",
+      "anchors": "与B同版100%",
+      "back_view": "与B相同",
+      "pattern_gate": "同6片18缝·仅改料",
+      "verdict": "未过·必败反例",
+      "penetration": "19.69mm(395×)",
+      "self_x": "6处(左腕挤压)",
+      "fit_maps": "212红·应力321×",
+      "pom_mae": "下摆上缩-11.4mm"
+    },
     "input": {
       "fabric": "未清洗脏编码：直读 1 =「无弹硬梭织」",
       "anchors": "与清洗版 100% 相同（字节级同一纸样）",
@@ -239,6 +347,18 @@
     "verdict": "偏紧 · 1.2%红区",
     "ref_front": "./data/refs/yhz1502_front.jpg",
     "ref_back": "./data/refs/yhz1502_back.jpg",
+    "back_short": "实拍背",
+    "compact": {
+      "fabric": "旧9mm粗网针织",
+      "anchors": "高领上口181mm",
+      "back_view": "实拍正背双图",
+      "pattern_gate": "返修前初版(3片)",
+      "verdict": "偏紧·卡喉",
+      "penetration": "旧网未过红区",
+      "self_x": "领圈过紧",
+      "fit_maps": "试身红区1.2%",
+      "pom_mae": "勒颈(181mm)"
+    },
     "input": {
       "fabric": "初版估算针织（旧 9mm 粗网）",
       "anchors": "高领上口偏紧（181 mm）",
@@ -265,6 +385,18 @@
     "verdict": "0.00% 全清零",
     "ref_front": "./data/refs/yhz1502_front.jpg",
     "ref_back": "./data/refs/yhz1502_back.jpg",
+    "back_short": "实拍背",
+    "compact": {
+      "fabric": "5mm精网·高弹",
+      "anchors": "领+65.6·口+175",
+      "back_view": "实拍正背双图",
+      "pattern_gate": "3D反推改版(4片)",
+      "verdict": "通过·1轮清零",
+      "penetration": "0.00mm(0点)",
+      "self_x": "0处",
+      "fit_maps": "四图全0.00%",
+      "pom_mae": "上口356mm贴合"
+    },
     "input": {
       "fabric": "高弹针织（升级 5mm 非线性精网）",
       "anchors": "自动扩宽领口 +65.6mm · 上口 +175.1mm",
