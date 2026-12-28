@@ -30,6 +30,14 @@
       padding: 2px 9px; border-radius: 999px; background: rgba(23,22,20,0.05);
     }
     .compare-picker select { min-width: 145px; font-size: 11.5px; }
+    /* Fix upstream compare.css bug: right .compare-stage opaque radial-gradient covered left Blue A in 2D Overlay! */
+    .compare-shell[data-layout="pattern-overlay"] .compare-pane[data-side="right"] .compare-stage {
+      background: transparent !important;
+    }
+    .compare-shell[data-layout="pattern-overlay"] .compare-overlay-bar {
+      top: auto !important;
+      bottom: 14px !important;
+    }
   </style>
 
   <script>
@@ -49,11 +57,11 @@
         var parsed = new URL(urlStr, location.href);
         var p = parsed.pathname;
         var id = (parsed.searchParams.get('id') || '').replace(/^active:/, '');
-        if (p.endsWith('/api/state')) return origFetch('./data/state.json', init);
-        if (p.endsWith('/api/garment.bin')) return origFetch('./data/garments/' + encodeURIComponent(id) + '.bin', init);
-        if (p.endsWith('/api/avatar.bin')) return origFetch('./data/avatar.bin', init);
-        if (p.endsWith('/api/dxf/svg')) return origFetch('./data/dxf/' + encodeURIComponent(id) + '.svg', init);
-        if (p.endsWith('/shared/ten_postures_pack.json')) return origFetch('./shared/ten_postures_pack.json', init);
+        if (p.endsWith('/api/state')) return origFetch('./data/state.json?v=3', init);
+        if (p.endsWith('/api/garment.bin')) return origFetch('./data/garments/' + encodeURIComponent(id) + '.bin?v=3', init);
+        if (p.endsWith('/api/avatar.bin')) return origFetch('./data/avatar.bin?v=3', init);
+        if (p.endsWith('/api/dxf/svg')) return origFetch('./data/dxf/' + encodeURIComponent(id) + '.svg?v=3', init);
+        if (p.endsWith('/shared/ten_postures_pack.json')) return origFetch('./shared/ten_postures_pack.json?v=3', init);
       } catch (_) {}
       return origFetch(input, init);
     };
