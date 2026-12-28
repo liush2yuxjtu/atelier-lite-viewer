@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>清洗语境 3D 实时对比 · 成衣工坊</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3E比%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./public/app.css" />
+  <link rel="stylesheet" href="./public/compare.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+  <script type="module" src="./public/compare.js"></script>
+
+  <style>
+    .preset-strip {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none;
+    }
+    .preset-strip::-webkit-scrollbar { display: none; }
+    .preset-chip {
+      border: 1px solid rgba(17,19,24,0.14); background: rgba(255,255,255,0.85); color: #171614;
+      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .preset-chip:hover, .preset-chip.is-active { background: #171614; color: #fff; border-color: #171614; }
+    @media (max-width: 900px) { .preset-strip { display: none; } }
+  </style>
+
+  <script>
+  (function () {
+    // Default directly to OYZ1049 Blind vs Clean in pixel-aligned Split Curtain mode
+    var u = new URL(location.href);
+    if (!u.searchParams.get('left') || !u.searchParams.get('right')) {
+      u.searchParams.set('left', 'active:oyz1049_blind');
+      u.searchParams.set('right', 'active:oyz1049_clean');
+      if (!u.searchParams.get('layout')) u.searchParams.set('layout', 'curtain');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+    var origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      var urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+      try {
+        var parsed = new URL(urlStr, location.href);
+        var p = parsed.pathname;
+        var id = (parsed.searchParams.get('id') || '').replace(/^active:/, '');
+        if (p.endsWith('/api/state')) {
+          return origFetch('./data/state.json', init);
+        }
+        if (p.endsWith('/api/garment.bin')) {
+          return origFetch('./data/garments/' + encodeURIComponent(id) + '.bin', init);
+        }
+        if (p.endsWith('/api/avatar.bin')) {
+          return origFetch('./data/avatar.bin', init);
+        }
+        if (p.endsWith('/api/dxf/svg')) {
+          return origFetch('./data/dxf/' + encodeURIComponent(id) + '.svg', init);
+        }
+        if (p.endsWith('/shared/ten_postures_pack.json')) {
+          return origFetch('./shared/ten_postures_pack.json', init);
+        }
+      } catch (_) {}
+      return origFetch(input, init);
+    };
+    window.addEventListener('DOMContentLoaded', function () {
+      var curL = new URLSearchParams(location.search).get('left');
+      var curR = new URLSearchParams(location.search).get('right');
+      document.querySelectorAll('.preset-chip').forEach(function (btn) {
+        if (btn.dataset.left === curL && btn.dataset.right === curR) btn.classList.add('is-active');
+        btn.addEventListener('click', function () {
+          var nu = new URL(location.href);
+          nu.searchParams.set('left', btn.dataset.left);
+          nu.searchParams.set('right', btn.dataset.right);
+          location.href = nu.pathname + nu.search;
+        });
+      });
+    });
+  })();
+  </script>
+
+</head>
+<body>
+  <main class="compare-shell" data-layout="side">
+    <!-- Single slim 48px top bar (DESIGN.md compliant) -->
+    <header class="compare-toolbar">
+      <div class="compare-heading">
+        <a class="compare-back" href="./snapshot.html" aria-label="打开2D静态快照">2D 快照</a>
+        <h1>对比</h1>
+      </div>
+
+      <div class="preset-strip" aria-label="一键切换实测案例"><button class="preset-chip" type="button" data-left="active:oyz1049_blind" data-right="active:oyz1049_clean">亚麻船领</button><button class="preset-chip" type="button" data-left="active:olz1384_blind" data-right="active:olz1384_clean">撞色Polo</button><button class="preset-chip" type="button" data-left="active:yhz0259_blind" data-right="active:yhz0259_clean">焦糖短T</button><button class="preset-chip" type="button" data-left="active:cnz2252_blind" data-right="active:cnz2252_clean">小立领</button><button class="preset-chip" type="button" data-left="active:cnz2252_dirty" data-right="active:cnz2252_clean">脏料反例</button><button class="preset-chip" type="button" data-left="active:yhz1502_before" data-right="active:yhz1502_after">高领返修</button></div>
+      <div class="segmented" role="group" aria-label="对比模式" id="compare-modes">
+        <button class="seg-item is-active" type="button" data-layout="side" aria-pressed="true">并排</button>
+        <button class="seg-item" type="button" data-layout="curtain" aria-pressed="false">卷帘</button>
+        <button class="seg-item" type="button" data-layout="blink" aria-pressed="false">闪切</button>
+        <button class="seg-item" type="button" data-layout="pattern" aria-pressed="false">2D</button>
+        <button class="seg-item" type="button" data-layout="pattern-overlay" aria-pressed="false">2D 叠图</button>
+      </div>
+
+      <div class="compare-top-actions">
+        <button class="btn-ghost" id="compare-toggle-postures" type="button" aria-expanded="false">十姿势</button>
+        <button class="btn-ghost" id="compare-swap" type="button" title="交换左右 (X)" disabled>换边</button>
+        <button class="btn-ghost" id="compare-export-png" type="button" title="导出高清对比图 (E)" disabled>导出图</button>
+      </div>
+    </header>
+
+    <!-- Progressive-disclosure 10-posture drawer (hidden until toggled) -->
+    <section class="compare-postures" id="compare-postures" aria-label="十姿势对比" hidden>
+      <fieldset class="compare-motion-controls" disabled>
+        <label class="compare-motion-pose">姿势
+          <select id="compare-pose" aria-label="同步姿势">
+            <option value="00">00 原始姿势</option>
+          </select>
+        </label>
+        <button class="btn-ghost" id="compare-pose-play" type="button">播放</button>
+        <button class="btn-ghost" id="compare-pose-cycle" type="button">连播 10 姿势</button>
+        <label class="compare-motion-track">
+          <input id="compare-pose-time" type="range" min="0" max="1000" value="0" aria-label="同步动作进度" disabled />
+          <span id="compare-pose-clock">0.00 s</span>
+        </label>
+        <select id="compare-pose-speed" aria-label="播放倍速">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+        <label class="compare-check"><input id="compare-pose-camera" type="checkbox" checked />自动机位</label>
+        <label class="compare-check"><input id="compare-pose-cloth" type="checkbox" checked />布料物理</label>
+      </fieldset>
+      <div class="compare-motion-note">
+        <span id="compare-pose-status" role="status"></span>
+        <a id="compare-pose-source" hidden>打开站姿版对比</a>
+      </div>
+    </section>
+
+    <p class="compare-message" id="compare-message" role="status"></p>
+
+    <!-- Full-bleed stage (>= 82% viewport height) -->
+    <div class="compare-workspace" id="compare-workspace">
+      <!-- Live Quantitative Delta Scorecard (floating top-center pill) -->
+      <div class="compare-delta-pill" id="compare-delta" hidden aria-live="polite"></div>
+
+      <!-- Blink A/B indicator & quick flip button (only in blink mode) -->
+      <div class="compare-blink-bar" id="compare-blink-bar" hidden>
+        <button class="seg-item is-active" type="button" data-blink-side="left">A</button>
+        <button class="seg-item" type="button" data-blink-side="right">B</button>
+        <span class="compare-blink-hint">空格切换</span>
+      </div>
+
+      <!-- 2D Overlay mix slider (only in pattern-overlay mode) -->
+      <div class="compare-overlay-bar" id="compare-overlay-bar" hidden>
+        <span class="overlay-chip is-a">A 蓝</span>
+        <input id="compare-overlay-mix" type="range" min="0" max="100" value="50" aria-label="2D 叠图混合比例" />
+        <span class="overlay-chip is-b">B 红</span>
+        <button class="btn-ghost compare-2d-reset" id="compare-2d-reset" type="button">复位</button>
+      </div>
+
+      <!-- Synchronized Dual Panes (side-by-side OR stacked for curtain/blink/overlay) -->
+      <div class="compare-grid" id="compare-panes"></div>
+
+      <!-- Draggable Split-Curtain Handle (only in curtain mode) -->
+      <div class="compare-curtain-divider" id="compare-curtain-divider" hidden role="slider" aria-label="卷帘对比分割线" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
+        <div class="compare-curtain-knob" aria-hidden="true">
+          <span>A</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4.5 3L1.5 7L4.5 11M9.5 3L12.5 7L9.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>B</span>
+        </div>
+      </div>
+
+      <!-- ONE unified floating frosted bottom dock over the stage -->
+      <div class="compare-dock-wrap" id="compare-fit-tools">
+        <div class="compare-dock-capsule">
+          <div class="compare-maps" role="group" aria-label="同步图层" id="compare-maps">
+            <button class="map-pill is-active" type="button" data-map="textured" aria-pressed="true" title="面料 (M)">面料</button>
+            <button class="map-pill" type="button" data-map="fit" aria-pressed="false" title="试身 (F)">试身</button>
+            <button class="map-pill" type="button" data-map="pressure" aria-pressed="false" title="压力 (C)">压力</button>
+            <button class="map-pill" type="button" data-map="stress" aria-pressed="false" title="应力 (T)">应力</button>
+            <button class="map-pill" type="button" data-map="strain" aria-pressed="false" title="应变 (S)">应变</button>
+            <button class="map-pill" type="button" data-map="airgap" aria-pressed="false" title="松量 (G)">松量</button>
+            <button class="map-pill" type="button" data-map="wrinkle" aria-pressed="false" title="褶皱 (K)">褶皱</button>
+            <button class="map-pill" type="button" data-map="clay" aria-pressed="false">素模</button>
+            <button class="map-pill" type="button" data-map="pieces" aria-pressed="false">裁片</button>
+            <button class="map-pill" type="button" data-map="normals" aria-pressed="false">法线</button>
+          </div>
+
+          <span class="dock-sep" aria-hidden="true"></span>
+
+          <div class="segmented compare-cam-seg" role="group" aria-label="同步视角">
+            <button class="seg-item is-active" type="button" data-camera="front" title="正面 (1)">正</button>
+            <button class="seg-item" type="button" data-camera="back" title="背面 (2)">背</button>
+            <button class="seg-item" type="button" data-camera="left" title="左侧 (3)">左</button>
+            <button class="seg-item" type="button" data-camera="right" title="右侧 (4)">右</button>
+            <button class="seg-item" type="button" data-camera="three-quarter" title="3/4 视角 (5)">3/4</button>
+          </div>
+
+          <span class="dock-sep" aria-hidden="true"></span>
+
+          <div class="compare-toggles">
+            <button class="dock-chip is-active" id="compare-lock" type="button" aria-pressed="true" title="锁定双人台同步机位 (L)">锁机位</button>
+            <button class="dock-chip is-active" id="compare-align" type="button" aria-pressed="true" title="按人台重心对齐同步">对齐</button>
+            <button class="dock-chip is-active" id="compare-avatar" type="button" aria-pressed="true" title="人台 (A)">人台</button>
+            <button class="dock-chip" id="compare-outlines" type="button" aria-pressed="false" title="缝线 (O)">缝线</button>
+            <button class="dock-chip" id="compare-wire" type="button" aria-pressed="false" title="线框 (W)">线框</button>
+            <button class="dock-chip" id="compare-spin" type="button" aria-pressed="false" title="同步旋转">旋转</button>
+            <button class="dock-chip" id="compare-light" type="button" data-light="studio" title="切换展厅灯光">展厅光</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <template id="compare-pane">
+    <section class="compare-pane">
+      <!-- Floating frosted corner garment picker -->
+      <div class="compare-side-head">
+        <label class="compare-picker">
+          <span class="compare-side"></span>
+          <select disabled></select>
+        </label>
+        <span class="compare-verdict" hidden></span>
+        <button class="compare-record-button" type="button" disabled>记录</button>
+      </div>
+
+      <div class="compare-stage">
+        <div class="compare-fit" hidden>
+          <canvas></canvas>
+          <div class="compare-crosshair" hidden aria-hidden="true"></div>
+          <div class="probe-badge compare-probe hidden" aria-live="polite"></div>
+          <div class="compare-legend hidden">
+            <span class="compare-legend-title compare-sr"></span>
+            <div class="legend-bar"></div>
+            <div class="legend-ticks"></div>
+            <span class="compare-legend-stats compare-sr"></span>
+          </div>
+          <p class="compare-map-status" role="status" hidden></p>
+        </div>
+        <div class="compare-pattern" hidden>
+          <div class="compare-pattern-surface">
+            <img alt="2D 纸样" draggable="false" />
+          </div>
+        </div>
+        <p class="compare-placeholder" role="status">请选择版本。</p>
+      </div>
+
+      <div class="compare-records" popover>
+        <h2></h2>
+        <div class="compare-record-content"></div>
+        <div class="compare-links"></div>
+      </div>
+    </section>
+  </template>
+</body>
+</html>

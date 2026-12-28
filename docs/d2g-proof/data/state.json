@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "mode": "static_online",
+  "items": [
+    {
+      "id": "active:oyz1049_blind",
+      "scope": "active",
+      "spu": "亚麻船领 · 盲猜 (2片)",
+      "display_spu": "亚麻船领 · 盲猜 (2片)",
+      "raw_spu": "oyz1049_blind",
+      "title": "亚麻船领 · 盲猜 (2片)",
+      "title_zh": "亚麻船领 · 盲猜 (2片)",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "偏紧",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "oyz1049_blind_garment.obj",
+          "oyz1049_blind_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:oyz1049_clean",
+      "scope": "active",
+      "spu": "亚麻船领 · 清洗+4片落肩",
+      "display_spu": "亚麻船领 · 清洗+4片落肩",
+      "raw_spu": "oyz1049_clean",
+      "title": "亚麻船领 · 清洗+4片落肩",
+      "title_zh": "亚麻船领 · 清洗+4片落肩",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "合体",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "oyz1049_clean_garment.obj",
+          "oyz1049_clean_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:olz1384_blind",
+      "scope": "active",
+      "spu": "撞色Polo · 盲猜 (第3轮)",
+      "display_spu": "撞色Polo · 盲猜 (第3轮)",
+      "raw_spu": "olz1384_blind",
+      "title": "撞色Polo · 盲猜 (第3轮)",
+      "title_zh": "撞色Polo · 盲猜 (第3轮)",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "偏紧",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "olz1384_blind_garment.obj",
+          "olz1384_blind_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:olz1384_clean",
+      "scope": "active",
+      "spu": "撞色Polo · 清洗语境",
+      "display_spu": "撞色Polo · 清洗语境",
+      "raw_spu": "olz1384_clean",
+      "title": "撞色Polo · 清洗语境",
+      "title_zh": "撞色Polo · 清洗语境",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "合体",
+      "has_3d": true,
+      "has_dxf": false,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": false,
+        "has_avatar": true,
+        "files": [
+          "olz1384_clean_garment.obj"
+        ]
+      }
+    },
+    {
+      "id": "active:yhz0259_blind",
+      "scope": "active",
+      "spu": "焦糖短T · 盲猜 (第3轮)",
+      "display_spu": "焦糖短T · 盲猜 (第3轮)",
+      "raw_spu": "yhz0259_blind",
+      "title": "焦糖短T · 盲猜 (第3轮)",
+      "title_zh": "焦糖短T · 盲猜 (第3轮)",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "偏紧",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "yhz0259_blind_garment.obj",
+          "yhz0259_blind_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:yhz0259_clean",
+      "scope": "active",
+      "spu": "焦糖短T · 清洗语境",
+      "display_spu": "焦糖短T · 清洗语境",
+      "raw_spu": "yhz0259_clean",
+      "title": "焦糖短T · 清洗语境",
+      "title_zh": "焦糖短T · 清洗语境",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "合体",
+      "has_3d": true,
+      "has_dxf": false,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": false,
+        "has_avatar": true,
+        "files": [
+          "yhz0259_clean_garment.obj"
+        ]
+      }
+    },
+    {
+      "id": "active:cnz2252_blind",
+      "scope": "active",
+      "spu": "小立领长袖 · 盲猜 (第3轮)",
+      "display_spu": "小立领长袖 · 盲猜 (第3轮)",
+      "raw_spu": "cnz2252_blind",
+      "title": "小立领长袖 · 盲猜 (第3轮)",
+      "title_zh": "小立领长袖 · 盲猜 (第3轮)",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "偏紧",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "cnz2252_blind_garment.obj",
+          "cnz2252_blind_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:cnz2252_clean",
+      "scope": "active",
+      "spu": "小立领长袖 · 清洗语境(高弹)",
+      "display_spu": "小立领长袖 · 清洗语境(高弹)",
+      "raw_spu": "cnz2252_clean",
+      "title": "小立领长袖 · 清洗语境(高弹)",
+      "title_zh": "小立领长袖 · 清洗语境(高弹)",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "合体",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "cnz2252_clean_garment.obj",
+          "cnz2252_clean_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:yhz1502_before",
+      "scope": "active",
+      "spu": "高领返修 · 初版",
+      "display_spu": "高领返修 · 初版",
+      "raw_spu": "yhz1502_before",
+      "title": "高领返修 · 初版",
+      "title_zh": "高领返修 · 初版",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "偏紧",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "yhz1502_before_garment.obj",
+          "yhz1502_before_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:yhz1502_after",
+      "scope": "active",
+      "spu": "高领返修 · 自动扩领",
+      "display_spu": "高领返修 · 自动扩领",
+      "raw_spu": "yhz1502_after",
+      "title": "高领返修 · 自动扩领",
+      "title_zh": "高领返修 · 自动扩领",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "合体",
+      "has_3d": true,
+      "has_dxf": true,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": true,
+        "has_avatar": true,
+        "files": [
+          "yhz1502_after_garment.obj",
+          "yhz1502_after_pattern.dxf"
+        ]
+      }
+    },
+    {
+      "id": "active:cnz2252_dirty",
+      "scope": "active",
+      "spu": "小立领长袖 · 脏面料反例(误判无弹)",
+      "display_spu": "小立领长袖 · 脏面料反例(误判无弹)",
+      "raw_spu": "cnz2252_dirty",
+      "title": "小立领长袖 · 脏面料反例(误判无弹)",
+      "title_zh": "小立领长袖 · 脏面料反例(误判无弹)",
+      "engine": "clo3d",
+      "status": "verified_pass",
+      "fit_verdict": "过紧",
+      "has_3d": true,
+      "has_dxf": false,
+      "disk": {
+        "exists": true,
+        "has_obj": true,
+        "has_dxf": false,
+        "has_avatar": true,
+        "files": [
+          "cnz2252_dirty_garment.obj"
+        ]
+      }
+    }
+  ],
+  "quarantined_items": [],
+  "counts": {
+    "active": 11,
+    "pass": 11,
+    "quarantined": 0
+  }
+}
