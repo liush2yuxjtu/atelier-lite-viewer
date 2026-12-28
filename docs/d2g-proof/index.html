@@ -13,21 +13,28 @@
   <script type="module" src="./public/compare.js"></script>
 
   <style>
-    .preset-strip {
-      display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none;
+    .d2g-subbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 5px 12px; background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(17,19,24,0.09);
+      overflow-x: auto; scrollbar-width: none; flex: 0 0 auto;
     }
-    .preset-strip::-webkit-scrollbar { display: none; }
+    .d2g-subbar::-webkit-scrollbar { display: none; }
+    .preset-strip { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
     .preset-chip {
-      border: 1px solid rgba(17,19,24,0.14); background: rgba(255,255,255,0.85); color: #171614;
-      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      border: 1px solid rgba(17,19,24,0.14); background: #fff; color: #171614;
+      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .preset-chip:hover, .preset-chip.is-active { background: #171614; color: #fff; border-color: #171614; }
-    @media (max-width: 900px) { .preset-strip { display: none; } }
+    .d2g-context-note {
+      font-size: 11px; font-weight: 600; color: #374151; white-space: nowrap;
+      padding: 2px 9px; border-radius: 999px; background: rgba(23,22,20,0.05);
+    }
+    .compare-picker select { min-width: 145px; font-size: 11.5px; }
   </style>
 
   <script>
   (function () {
-    // Default directly to OYZ1049 Blind vs Clean in pixel-aligned Split Curtain mode
+    var PRESETS = [{"label": "亚麻船领", "left": "active:oyz1049_blind", "right": "active:oyz1049_clean", "note": "语境+4片落肩：双臂穿模 36.1→0.0mm · 压力 134→0红点 · 2片→4片"}, {"label": "撞色Polo", "left": "active:olz1384_blind", "right": "active:olz1384_clean", "note": "同条件对照：胸差 8.4→0cm · 袖差 7.0→0cm · 3轮失败→1轮过 · 撞色V领已补"}, {"label": "焦糖短T", "left": "active:yhz0259_blind", "right": "active:yhz0259_clean", "note": "同条件对照：4锚点均差 1.74→0.005cm · 下摆已收平 · 3轮失败→1轮过"}, {"label": "小立领", "left": "active:cnz2252_blind", "right": "active:cnz2252_clean", "note": "同条件对照：后片宽差 4.5cm · 袖长差 5.5cm · 首轮自交 10,959→0"}, {"label": "脏料反例", "left": "active:cnz2252_dirty", "right": "active:cnz2252_clean", "note": "故意同版型(2D完全相同)：仅面料由脏码「无弹」改为清洗「高弹」→ 穿模 19.69→0.05mm · 压力 212→0红点"}, {"label": "高领返修", "left": "active:yhz1502_before", "right": "active:yhz1502_after", "note": "闭环返修专列：领口红区 1.2→0.0% · 高领扩宽 +175mm"}];
     var u = new URL(location.href);
     if (!u.searchParams.get('left') || !u.searchParams.get('right')) {
       u.searchParams.set('left', 'active:oyz1049_blind');
@@ -42,35 +49,42 @@
         var parsed = new URL(urlStr, location.href);
         var p = parsed.pathname;
         var id = (parsed.searchParams.get('id') || '').replace(/^active:/, '');
-        if (p.endsWith('/api/state')) {
-          return origFetch('./data/state.json', init);
-        }
-        if (p.endsWith('/api/garment.bin')) {
-          return origFetch('./data/garments/' + encodeURIComponent(id) + '.bin', init);
-        }
-        if (p.endsWith('/api/avatar.bin')) {
-          return origFetch('./data/avatar.bin', init);
-        }
-        if (p.endsWith('/api/dxf/svg')) {
-          return origFetch('./data/dxf/' + encodeURIComponent(id) + '.svg', init);
-        }
-        if (p.endsWith('/shared/ten_postures_pack.json')) {
-          return origFetch('./shared/ten_postures_pack.json', init);
-        }
+        if (p.endsWith('/api/state')) return origFetch('./data/state.json', init);
+        if (p.endsWith('/api/garment.bin')) return origFetch('./data/garments/' + encodeURIComponent(id) + '.bin', init);
+        if (p.endsWith('/api/avatar.bin')) return origFetch('./data/avatar.bin', init);
+        if (p.endsWith('/api/dxf/svg')) return origFetch('./data/dxf/' + encodeURIComponent(id) + '.svg', init);
+        if (p.endsWith('/shared/ten_postures_pack.json')) return origFetch('./shared/ten_postures_pack.json', init);
       } catch (_) {}
       return origFetch(input, init);
     };
-    window.addEventListener('DOMContentLoaded', function () {
-      var curL = new URLSearchParams(location.search).get('left');
-      var curR = new URLSearchParams(location.search).get('right');
+    function syncSubbar() {
+      var qs = new URLSearchParams(location.search);
+      var curL = qs.get('left') || '';
+      var curR = qs.get('right') || '';
+      var noteEl = document.getElementById('d2g-context-note');
+      var matched = null;
       document.querySelectorAll('.preset-chip').forEach(function (btn) {
-        if (btn.dataset.left === curL && btn.dataset.right === curR) btn.classList.add('is-active');
+        var hit = (btn.dataset.left === curL && btn.dataset.right === curR) ||
+                  (btn.dataset.left === curR && btn.dataset.right === curL);
+        btn.classList.toggle('is-active', hit);
+        if (hit) matched = PRESETS.find(function (x) { return x.label === btn.textContent; });
+      });
+      if (noteEl) {
+        noteEl.textContent = matched ? matched.note : '自定义对比：上方可一键切 6 组实测配对';
+      }
+    }
+    window.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.preset-chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var nu = new URL(location.href);
           nu.searchParams.set('left', btn.dataset.left);
           nu.searchParams.set('right', btn.dataset.right);
           location.href = nu.pathname + nu.search;
         });
+      });
+      syncSubbar();
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.tagName === 'SELECT') setTimeout(syncSubbar, 80);
       });
     });
   })();
@@ -86,7 +100,6 @@
         <h1>对比</h1>
       </div>
 
-      <div class="preset-strip" aria-label="一键切换实测案例"><button class="preset-chip" type="button" data-left="active:oyz1049_blind" data-right="active:oyz1049_clean">亚麻船领</button><button class="preset-chip" type="button" data-left="active:olz1384_blind" data-right="active:olz1384_clean">撞色Polo</button><button class="preset-chip" type="button" data-left="active:yhz0259_blind" data-right="active:yhz0259_clean">焦糖短T</button><button class="preset-chip" type="button" data-left="active:cnz2252_blind" data-right="active:cnz2252_clean">小立领</button><button class="preset-chip" type="button" data-left="active:cnz2252_dirty" data-right="active:cnz2252_clean">脏料反例</button><button class="preset-chip" type="button" data-left="active:yhz1502_before" data-right="active:yhz1502_after">高领返修</button></div>
       <div class="segmented" role="group" aria-label="对比模式" id="compare-modes">
         <button class="seg-item is-active" type="button" data-layout="side" aria-pressed="true">并排</button>
         <button class="seg-item" type="button" data-layout="curtain" aria-pressed="false">卷帘</button>
@@ -101,6 +114,12 @@
         <button class="btn-ghost" id="compare-export-png" type="button" title="导出高清对比图 (E)" disabled>导出图</button>
       </div>
     </header>
+
+    <div class="d2g-subbar">
+      <div class="preset-strip" aria-label="一键切换实测案例"><button class="preset-chip" type="button" data-left="active:oyz1049_blind" data-right="active:oyz1049_clean">亚麻船领</button><button class="preset-chip" type="button" data-left="active:olz1384_blind" data-right="active:olz1384_clean">撞色Polo</button><button class="preset-chip" type="button" data-left="active:yhz0259_blind" data-right="active:yhz0259_clean">焦糖短T</button><button class="preset-chip" type="button" data-left="active:cnz2252_blind" data-right="active:cnz2252_clean">小立领</button><button class="preset-chip" type="button" data-left="active:cnz2252_dirty" data-right="active:cnz2252_clean">脏料反例</button><button class="preset-chip" type="button" data-left="active:yhz1502_before" data-right="active:yhz1502_after">高领返修</button></div>
+      <span class="d2g-context-note" id="d2g-context-note"></span>
+    </div>
+
 
     <!-- Progressive-disclosure 10-posture drawer (hidden until toggled) -->
     <section class="compare-postures" id="compare-postures" aria-label="十姿势对比" hidden>
