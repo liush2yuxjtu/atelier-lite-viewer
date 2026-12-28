@@ -37,7 +37,8 @@
       "output": "./data/records/oyz1049_blind/clo-receipt.json",
       "summary": "./data/records/oyz1049_blind/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   },
   "active:oyz1049_clean": {
     "spu": "oyz1049_clean",
@@ -79,7 +80,8 @@
       "recognition": "./data/records/oyz1049_clean/style-recognition.json",
       "brief_v2": "./data/records/oyz1049_clean/design-brief-v2.json"
     },
-    "gate00_summary": "23维过检 · 明确35/初判1/未知46/冲突0 · C04+S06 · 4项POM锚点"
+    "gate00_summary": "事后补证（未重跑3D） · 明确35/初判1/未知46/冲突0 · C04+S06 · 4项POM锚点",
+    "gate00_causal_mode": "POST_HOC_AUDIT_ONLY"
   },
   "active:olz1384_blind": {
     "spu": "olz1384_blind",
@@ -119,7 +121,8 @@
       "output": "./data/records/olz1384_blind/clo-receipt.json",
       "summary": "./data/records/olz1384_blind/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   },
   "active:olz1384_clean": {
     "spu": "olz1384_clean",
@@ -161,7 +164,8 @@
       "recognition": "./data/records/olz1384_clean/style-recognition.json",
       "brief_v2": "./data/records/olz1384_clean/design-brief-v2.json"
     },
-    "gate00_summary": "23维过检 · 明确75/初判0/未知13/冲突0 · C26+S01 · 10项POM锚点"
+    "gate00_summary": "事后补证（未重跑3D） · 明确75/初判0/未知13/冲突0 · C26+S01 · 10项POM锚点",
+    "gate00_causal_mode": "POST_HOC_AUDIT_ONLY"
   },
   "active:yhz0259_blind": {
     "spu": "yhz0259_blind",
@@ -201,7 +205,8 @@
       "output": "./data/records/yhz0259_blind/clo-receipt.json",
       "summary": "./data/records/yhz0259_blind/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   },
   "active:yhz0259_clean": {
     "spu": "yhz0259_clean",
@@ -243,7 +248,8 @@
       "recognition": "./data/records/yhz0259_clean/style-recognition.json",
       "brief_v2": "./data/records/yhz0259_clean/design-brief-v2.json"
     },
-    "gate00_summary": "23维过检 · 明确69/初判1/未知13/冲突0 · C01+S01 · 9项POM锚点"
+    "gate00_summary": "事后补证（未重跑3D） · 明确69/初判1/未知13/冲突0 · C01+S01 · 9项POM锚点",
+    "gate00_causal_mode": "POST_HOC_AUDIT_ONLY"
   },
   "active:cnz2252_blind": {
     "spu": "cnz2252_blind",
@@ -283,7 +289,8 @@
       "output": "./data/records/cnz2252_blind/clo-receipt.json",
       "summary": "./data/records/cnz2252_blind/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   },
   "active:cnz2252_clean": {
     "spu": "cnz2252_clean",
@@ -325,7 +332,8 @@
       "recognition": "./data/records/cnz2252_clean/style-recognition.json",
       "brief_v2": "./data/records/cnz2252_clean/design-brief-v2.json"
     },
-    "gate00_summary": "23维过检 · 明确68/初判1/未知27/冲突0 · C11+S01 · 11项POM锚点"
+    "gate00_summary": "事后补证（未重跑3D） · 明确68/初判1/未知27/冲突0 · C11+S01 · 11项POM锚点",
+    "gate00_causal_mode": "POST_HOC_AUDIT_ONLY"
   },
   "active:cnz2252_dirty": {
     "spu": "cnz2252_dirty",
@@ -365,7 +373,8 @@
       "output": "./data/records/cnz2252_dirty/clo-receipt.json",
       "summary": "./data/records/cnz2252_dirty/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   },
   "active:yhz1502_before": {
     "spu": "yhz1502_before",
@@ -405,7 +414,8 @@
       "output": "./data/records/yhz1502_before/clo-receipt.json",
       "summary": "./data/records/yhz1502_before/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   },
   "active:yhz1502_after": {
     "spu": "yhz1502_after",
@@ -445,6 +455,7 @@
       "output": "./data/records/yhz1502_after/clo-receipt.json",
       "summary": "./data/records/yhz1502_after/tryon-comparison.json"
     },
-    "gate00_summary": ""
+    "gate00_summary": "",
+    "gate00_causal_mode": "NO_GATE00"
   }
 }

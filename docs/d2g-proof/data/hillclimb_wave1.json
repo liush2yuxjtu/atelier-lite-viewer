@@ -1,0 +1,392 @@
+{
+  "schema": "design-to-garment/hillclimb-wave-report/v1",
+  "wave_id": "wave1_largescale_2026_12_28",
+  "wave_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28",
+  "generated_at_utc": "2026-12-28T09:30:34Z",
+  "total_cases": 8,
+  "error_count": 2,
+  "dod_counts": {
+    "REAL_DOD_PASS": 0,
+    "PASS_POST_HOC_GATE00": 6,
+    "ANDON_STOP": 0,
+    "BLOCKED_LEAKAGE": 0,
+    "FAILED_REPAIRABLE": 2,
+    "UNVERIFIED": 0
+  },
+  "causal_counts": {
+    "PRE_3D_CAUSAL": 0,
+    "POST_HOC_AUDIT_ONLY": 7,
+    "NO_GATE00": 1
+  },
+  "failure_buckets": [
+    {
+      "bucket_id": "POST_HOC_GATE00_CONFOUNDING",
+      "count": 7,
+      "style_ids": [
+        "CNZ2252A0J",
+        "OLZ1384D9QCL",
+        "OYZ1049C6G",
+        "YHZ0259C1DL"
+      ],
+      "root_cause_stage": "eval_protocol",
+      "distill_target_skill": "design-to-garment",
+      "recommended_fix": "re-run 2D+3D strictly AFTER Gate 00 without existing DXF leakage."
+    },
+    {
+      "bucket_id": "SYNTHETIC_BACK_ASSUMPTION",
+      "count": 7,
+      "style_ids": [
+        "CNZ2252A0J",
+        "OLZ1384D9QCL",
+        "OYZ1049C6G",
+        "YHZ0259C1DL"
+      ],
+      "root_cause_stage": "gate_00_intake",
+      "distill_target_skill": "d2g-multiview-imagegen",
+      "recommended_fix": "replace synthetic/proxy back with real factory back photo before factory sign-off."
+    },
+    {
+      "bucket_id": "DIRTY_ERP_FABRIC",
+      "count": 2,
+      "style_ids": [
+        "CNZ2252A0J",
+        "GLZ2077J5CSY"
+      ],
+      "root_cause_stage": "gate_0a_fabric",
+      "distill_target_skill": "design-to-garment",
+      "recommended_fix": "enforce inverted ERP h_code decoding + 4,392-SKU catalog preflight before 3D."
+    },
+    {
+      "bucket_id": "SELF_INTERSECTION_COLLISION",
+      "count": 2,
+      "style_ids": [
+        "CNZ2252A0J",
+        "GLZ2077J5CSY"
+      ],
+      "root_cause_stage": "3d_simulation",
+      "distill_target_skill": "d2g-3d-multilayer-mesh-physics",
+      "recommended_fix": "enforce 2.5mm collision offset + staged 15->10->5mm Complete Nonlinear relax."
+    },
+    {
+      "bucket_id": "WIDE_NECK_SLIP",
+      "count": 1,
+      "style_ids": [
+        "GLZ2077J5CSY"
+      ],
+      "root_cause_stage": "3d_physics",
+      "distill_target_skill": "d2g-3d-stabilize-wide-neck",
+      "recommended_fix": "apply stay-tape/clear elastic + symmetric shoulder-point anchoring during Stage-1 settle."
+    }
+  ],
+  "distill_skill_routing": {
+    "design-to-garment": [
+      "POST_HOC_GATE00_CONFOUNDING",
+      "DIRTY_ERP_FABRIC"
+    ],
+    "d2g-multiview-imagegen": [
+      "SYNTHETIC_BACK_ASSUMPTION"
+    ],
+    "d2g-3d-multilayer-mesh-physics": [
+      "SELF_INTERSECTION_COLLISION"
+    ],
+    "d2g-3d-stabilize-wide-neck": [
+      "WIDE_NECK_SLIP"
+    ]
+  },
+  "ratchet": {
+    "ratchet_passed": true,
+    "baseline_count": 0,
+    "current_pass_count": 4,
+    "newly_passed": [
+      "CNZ2252A0J",
+      "OLZ1384D9QCL",
+      "OYZ1049C6G",
+      "YHZ0259C1DL"
+    ],
+    "regressed": [],
+    "preserved": []
+  },
+  "records": [
+    {
+      "style_id": "CNZ2252A0J",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/arm_c_dirty_3d_proof",
+      "arm": "arm_c_dirty_3d_proof",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "FAILED_REPAIRABLE",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "MISSING",
+      "gate0b_status": "MISSING",
+      "grader_route": "REJECT_TO_BOM",
+      "dxf_hash_intact": true,
+      "penetration_mm": 19.6908,
+      "self_intersections": 6,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "DIRTY_ERP_FABRIC",
+        "SYNTHETIC_BACK_ASSUMPTION",
+        "SELF_INTERSECTION_COLLISION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen",
+        "d2g-3d-multilayer-mesh-physics"
+      ],
+      "repair_rounds": 0,
+      "obj_mtime": 1798430881.7903354,
+      "gate00_mtime": 1798448284.8354263,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/CNZ2252A0J/CNZ2252A0J_gate00_audit.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/arm_c_dirty_3d_proof/exact_penetration_receipt.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/arm_c_dirty_3d_proof/worker_receipt.json",
+        "arm_c_proof": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/arm_c_dirty_3d_proof.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/arm_c_dirty_3d_proof/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "YHZ0259C1DL",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL",
+      "arm": "B_full_context",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "PASS_POST_HOC_GATE00",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "PASS_WITH_SYNTHETIC_BACK_ASSUMPTION",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "PASS_TO_DESIGNER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.05,
+      "self_intersections": 0,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "SYNTHETIC_BACK_ASSUMPTION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen"
+      ],
+      "repair_rounds": 0,
+      "obj_mtime": 1798428379.2813087,
+      "gate00_mtime": 1798448146.1428447,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/YHZ0259C1DL/YHZ0259C1DL_gate00_audit.json",
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/grade_result_arm_b.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/exact_penetration.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/grade_bundle_arm_b/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL/clo_out/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "YHZ0259C1DL",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix",
+      "arm": "hem_fix_trued_side_seam",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "PASS_POST_HOC_GATE00",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "PASS_WITH_SYNTHETIC_BACK_ASSUMPTION",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "PASS_TO_DESIGNER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.05,
+      "self_intersections": 0,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "SYNTHETIC_BACK_ASSUMPTION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen"
+      ],
+      "repair_rounds": 1,
+      "obj_mtime": 1798430988.789817,
+      "gate00_mtime": 1798448146.1428447,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/YHZ0259C1DL/YHZ0259C1DL_gate00_audit.json",
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/grade_result_hem_fix.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/exact_penetration.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/grade_bundle_hem_fix/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w1_YHZ0259C1DL_hem_fix/clo_out/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "CNZ2252A0J",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J",
+      "arm": "arm_b",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "PASS_POST_HOC_GATE00",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "PASS_WITH_SYNTHETIC_BACK_ASSUMPTION",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "PASS_TO_DESIGNER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.0498,
+      "self_intersections": 0,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "SYNTHETIC_BACK_ASSUMPTION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen"
+      ],
+      "repair_rounds": 0,
+      "obj_mtime": 1798428356.3940332,
+      "gate00_mtime": 1798448284.8354263,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/CNZ2252A0J/CNZ2252A0J_gate00_audit.json",
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/grade_result.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/exact_penetration_receipt.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/grade_bundle/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w2_CNZ2252A0J/clo_out/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "OLZ1384D9QCL",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL",
+      "arm": "B_full_4gate_context",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "PASS_POST_HOC_GATE00",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "PASS_WITH_SYNTHETIC_BACK_ASSUMPTION",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "PASS_TO_DESIGNER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.0499,
+      "self_intersections": 0,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "SYNTHETIC_BACK_ASSUMPTION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen"
+      ],
+      "repair_rounds": 0,
+      "obj_mtime": 1798428502.5452592,
+      "gate00_mtime": 1798448174.015133,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/OLZ1384D9QCL/OLZ1384D9QCL_gate00_audit.json",
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/grade_fit_result.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/exact_penetration_audit.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL/clo_out/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "OLZ1384D9QCL",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix",
+      "arm": "B_full_4gate_context_vtrim_fix",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "PASS_POST_HOC_GATE00",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "PASS_WITH_SYNTHETIC_BACK_ASSUMPTION",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "PASS_TO_DESIGNER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.05,
+      "self_intersections": 0,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "SYNTHETIC_BACK_ASSUMPTION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen"
+      ],
+      "repair_rounds": 1,
+      "obj_mtime": 1798431521.7096436,
+      "gate00_mtime": 1798448174.015133,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/OLZ1384D9QCL/OLZ1384D9QCL_gate00_audit.json",
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/grade_fit_result.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/exact_penetration_audit.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w3_OLZ1384D9QCL_vtrim_fix/clo_out/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "OYZ1049C6G",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G",
+      "arm": "B_4piece_drop_shoulder_fix",
+      "causal_mode": "POST_HOC_AUDIT_ONLY",
+      "dod_status": "PASS_POST_HOC_GATE00",
+      "gate00_status": "PASS_WITH_EXPLICIT_GAPS",
+      "gate0a_status": "PASS_WITH_SYNTHETIC_BACK_ASSUMPTION",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "PASS_TO_DESIGNER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.05,
+      "self_intersections": 0,
+      "failure_buckets": [
+        "POST_HOC_GATE00_CONFOUNDING",
+        "SYNTHETIC_BACK_ASSUMPTION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-multiview-imagegen"
+      ],
+      "repair_rounds": 0,
+      "obj_mtime": 1798428393.5086572,
+      "gate00_mtime": 1798448284.579154,
+      "evidence_paths": {
+        "gate00_audit": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/OYZ1049C6G/OYZ1049C6G_gate00_audit.json",
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/grade_result_w4.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/exact_penetration_receipt.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/grade_bundle_w4/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w4_OYZ1049C6G/clo_out/design_garment.obj"
+      }
+    },
+    {
+      "style_id": "GLZ2077J5CSY",
+      "case_dir": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY",
+      "arm": "arm_b",
+      "causal_mode": "NO_GATE00",
+      "dod_status": "FAILED_REPAIRABLE",
+      "gate00_status": "MISSING",
+      "gate0a_status": "HITL_REQUIRED",
+      "gate0b_status": "PASS_TO_3D",
+      "grader_route": "REJECT_TO_SAMPLE_MAKER",
+      "dxf_hash_intact": true,
+      "penetration_mm": 0.05,
+      "self_intersections": 28,
+      "failure_buckets": [
+        "DIRTY_ERP_FABRIC",
+        "WIDE_NECK_SLIP",
+        "SELF_INTERSECTION_COLLISION"
+      ],
+      "distill_target_skills": [
+        "design-to-garment",
+        "d2g-3d-stabilize-wide-neck",
+        "d2g-3d-multilayer-mesh-physics"
+      ],
+      "repair_rounds": 0,
+      "obj_mtime": 1798428417.1037297,
+      "gate00_mtime": null,
+      "evidence_paths": {
+        "gate0a": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/gate_0a.json",
+        "gate0b": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/gate_0b.json",
+        "grade_result": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/grade_result.json",
+        "exact_penetration": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/exact_penetration_audit.json",
+        "worker_receipt": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/clo_out/worker_receipt.json",
+        "fit_comment_sheet": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/grade_bundle/fit_comment_sheet.json",
+        "garment_obj": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/w5_GLZ2077J5CSY/clo_out/design_garment.obj"
+      }
+    }
+  ]
+}
