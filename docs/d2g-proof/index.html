@@ -12,10 +12,10 @@
   </script>
   <script type="module" src="./public/compare.js"></script>
 
-  <link rel="preload" href="./data/state.json?v=7" as="fetch" crossorigin />
-  <link rel="preload" href="./data/avatar.bin?v=7" as="fetch" crossorigin />
-  <link rel="preload" href="./data/garments/oyz1049_blind.bin?v=7" as="fetch" crossorigin />
-  <link rel="preload" href="./data/garments/oyz1049_clean.bin?v=7" as="fetch" crossorigin />
+  <link rel="preload" href="./data/state.json?v=8" as="fetch" crossorigin />
+  <link rel="preload" href="./data/avatar.bin?v=8" as="fetch" crossorigin />
+  <link rel="preload" href="./data/garments/oyz1049_blind.bin?v=8" as="fetch" crossorigin />
+  <link rel="preload" href="./data/garments/oyz1049_clean.bin?v=8" as="fetch" crossorigin />
   <link rel="preload" href="./data/refs/oyz1049_front.jpg" as="image" />
   <link rel="preload" href="./data/refs/oyz1049_back.jpg" as="image" />
 
@@ -202,7 +202,7 @@
 
   <script>
   (function () {
-    var V = '?v=7';
+    var V = '?v=8';
     var PRESETS = [{"label": "亚麻船领", "left": "active:oyz1049_blind", "right": "active:oyz1049_clean", "note": "语境+4片落肩：双臂穿模 36.1→0.0mm · 压力 134→0红点", "ref_front_rel": "./data/refs/oyz1049_front.jpg", "ref_back_rel": "./data/refs/oyz1049_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "撞色Polo", "left": "active:olz1384_blind", "right": "active:olz1384_clean", "note": "同条件对照：胸差 8.4→0cm · 袖差 7.0→0cm · 撞色V领已补", "ref_front_rel": "./data/refs/olz1384_front.jpg", "ref_back_rel": "./data/refs/olz1384_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "焦糖短T", "left": "active:yhz0259_blind", "right": "active:yhz0259_clean", "note": "同条件对照：4锚点均差 1.74→0.005cm · 下摆已收平", "ref_front_rel": "./data/refs/yhz0259_front.jpg", "ref_back_rel": "./data/refs/yhz0259_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "小立领", "left": "active:cnz2252_blind", "right": "active:cnz2252_clean", "note": "同条件对照：后片差 4.5cm · 袖长差 5.5cm · 首轮自交 10,959→0", "ref_front_rel": "./data/refs/cnz2252_front.jpg", "ref_back_rel": "./data/refs/cnz2252_back.jpg", "back_tag": "补全背图·可溯源"}, {"label": "脏料反例", "left": "active:cnz2252_dirty", "right": "active:cnz2252_clean", "note": "同版型单变量：脏码误判无弹→穿模 19.69mm · 压力 212红点", "ref_front_rel": "./data/refs/cnz2252_front.jpg", "ref_back_rel": "./data/refs/cnz2252_back.jpg", "back_tag": "同款同纸样对照"}, {"label": "高领返修", "left": "active:yhz1502_before", "right": "active:yhz1502_after", "note": "闭环返修专列：领口红区 1.2→0.0% · 高领扩宽 +175mm", "ref_front_rel": "./data/refs/yhz1502_front.jpg", "ref_back_rel": "./data/refs/yhz1502_back.jpg", "back_tag": "实拍背图"}];
     var IO_CAT = {"active:oyz1049_blind": {"spu": "oyz1049_blind", "label": "盲猜(2片)·亚麻船领", "verdict": "失败 · 穿模36.1mm", "ref_front": "./data/refs/oyz1049_front.jpg", "ref_back": "", "back_short": "补全背·待核", "compact": {"fabric": "盲估麻感", "anchors": "估尺2片宽袖", "back_view": "缺失(仅正面)", "pattern_gate": "跳过·2片直进", "verdict": "未过·3轮", "penetration": "36.10mm(140点)", "self_x": "17,639→6处", "fit_maps": "压力134红点", "pom_mae": "宽袖夹臂变形"}, "input": {"fabric": "未核验（凭图盲估麻感）", "anchors": "无厂标尺寸（估尺 2 片宽袖）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 2 片平袖直进 3D"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "36.10 mm（140 穿入点）", "self_x": "首轮 17,639 处 / 第3轮 6 处", "fit_maps": "压力图双臂 134 红点", "pom_mae": "宽袖夹臂变形", "rounds": "3 轮失败"}, "records": {"input": "./data/records/oyz1049_blind/clo-input.json", "output": "./data/records/oyz1049_blind/clo-receipt.json", "summary": "./data/records/oyz1049_blind/tryon-comparison.json"}}, "active:oyz1049_clean": {"spu": "oyz1049_clean", "label": "清洗+4片·亚麻船领", "verdict": "1轮全绿 · 0穿模", "ref_front": "./data/refs/oyz1049_front.jpg", "ref_back": "./data/refs/oyz1049_back.jpg", "back_short": "补全背·待核", "compact": {"fabric": "100%亚麻·无弹", "anchors": "M码实测·领62cm", "back_view": "补全背图(待核)", "pattern_gate": "4片落肩·0错缝", "verdict": "通过·1轮", "penetration": "0.00mm(0点)", "self_x": "0处", "fit_maps": "四图全0.0%", "pom_mae": "船领62.27cm"}, "input": {"fabric": "100% 亚麻 · 150g · 无弹（门禁已核）", "anchors": "M 码实测锚点（船领 62.0cm）", "back_view": "可溯源补全工作室背图（待确认）", "pattern_gate": "4 片落肩结构 · 进 3D 前 0 错片 0 错缝"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "四张热力图全部 0.0% 红橙黄", "pom_mae": "船领 62.27cm（贴合 62.0cm）", "rounds": "1 轮通过"}, "records": {"input": "./data/records/oyz1049_clean/clo-input.json", "output": "./data/records/oyz1049_clean/clo-receipt.json", "summary": "./data/records/oyz1049_clean/tryon-comparison.json"}}, "active:olz1384_blind": {"spu": "olz1384_blind", "label": "盲猜(R3)·撞色Polo", "verdict": "失败 · 胸差8.4cm", "ref_front": "./data/refs/olz1384_front.jpg", "ref_back": "", "back_short": "补全背·待核", "compact": {"fabric": "未定罗纹弹力", "anchors": "估尺(胸89.6)", "back_view": "缺失(仅正面)", "pattern_gate": "跳过·9片直进", "verdict": "未过·3轮", "penetration": "14.7→0.05mm", "self_x": "366→0处", "fit_maps": "R1应变0.59%红", "pom_mae": "胸差8.4·袖7.0"}, "input": {"fabric": "未区分罗纹克重与弹力", "anchors": "估尺（胸 89.6 / 长 53 / 袖 30cm）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 9 片直进 3D"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "首轮 14.68mm / 第3轮 0.05mm", "self_x": "首轮 366 处 / 第3轮 0 处", "fit_maps": "首轮应变 0.59% 红 · 翻领翘立", "pom_mae": "胸围差 8.4cm · 袖长差 7.0cm", "rounds": "3 轮失败"}, "records": {"input": "./data/records/olz1384_blind/clo-input.json", "output": "./data/records/olz1384_blind/clo-receipt.json", "summary": "./data/records/olz1384_blind/tryon-comparison.json"}}, "active:olz1384_clean": {"spu": "olz1384_clean", "label": "清洗(V领)·撞色Polo", "verdict": "1轮全绿 · 0误差", "ref_front": "./data/refs/olz1384_front.jpg", "ref_back": "./data/refs/olz1384_back.jpg", "back_short": "补全背·待核", "compact": {"fabric": "95棉5氨·中弹", "anchors": "M码(胸98/袖23)", "back_view": "补全背图(待核)", "pattern_gate": "8片24缝·含V领", "verdict": "通过·1轮", "penetration": "0.00mm(0点)", "self_x": "0处", "fit_maps": "四图全0.0%", "pom_mae": "胸/袖0.0cm差"}, "input": {"fabric": "95%棉 5%氨纶 · 250g 罗纹 · 中弹", "anchors": "M 码实测（胸 98 / 长 56 / 袖 23 / 领 50cm）", "back_view": "可溯源补全背图（待确认）", "pattern_gate": "8 片 24 缝（含 20mm 橄榄绿 V 领）· 0 报错"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "四张热力图全部 0.0% 红区", "pom_mae": "胸围 98.0cm (0差) · 袖长 23.0cm (0差)", "rounds": "1 轮通过"}, "records": {"input": "./data/records/olz1384_clean/clo-input.json", "output": "./data/records/olz1384_clean/clo-receipt.json", "summary": "./data/records/olz1384_clean/tryon-comparison.json"}}, "active:yhz0259_blind": {"spu": "yhz0259_blind", "label": "盲猜(R3)·焦糖短T", "verdict": "失败 · 领差4.7cm", "ref_front": "./data/refs/yhz0259_front.jpg", "ref_back": "", "back_short": "补全背·待核", "compact": {"fabric": "未定克重弹力", "anchors": "估尺(领+4.7cm)", "back_view": "缺失(仅正面)", "pattern_gate": "跳过门禁", "verdict": "未过·3轮", "penetration": "23.1→0.05mm", "self_x": "4→0处", "fit_maps": "R3清零但跑版", "pom_mae": "均差1.74cm"}, "input": {"fabric": "未锁定棉氨平纹克重与弹力", "anchors": "估尺（领围偏大 +4.67cm）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 首轮直进 3D"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "首轮 23.08mm / 第3轮 0.05mm", "self_x": "首轮 4 处 / 第3轮 0 处", "fit_maps": "第3轮基本清零但尺寸仍严重跑偏", "pom_mae": "四锚点均差 1.74 cm（领围 +4.67cm）", "rounds": "3 轮失败"}, "records": {"input": "./data/records/yhz0259_blind/clo-input.json", "output": "./data/records/yhz0259_blind/clo-receipt.json", "summary": "./data/records/yhz0259_blind/tryon-comparison.json"}}, "active:yhz0259_clean": {"spu": "yhz0259_clean", "label": "清洗(平摆)·焦糖短T", "verdict": "1轮全绿 · 0.005cm", "ref_front": "./data/refs/yhz0259_front.jpg", "ref_back": "./data/refs/yhz0259_back.jpg", "back_short": "补全背·待核", "compact": {"fabric": "95棉5氨·170g", "anchors": "M码4项实测", "back_view": "补全背图(待核)", "pattern_gate": "6片16缝·平摆", "verdict": "通过·1轮", "penetration": "0.00mm(0点)", "self_x": "0处", "fit_maps": "三图0%·摆平顺", "pom_mae": "均差0.005cm"}, "input": {"fabric": "95%棉 5%氨纶 · 170g 平纹 · 中弹", "anchors": "M 码实测（胸 85 / 长 46 / 袖 16 / 领 46cm）", "back_view": "可溯源补全背图（待确认）", "pattern_gate": "6 片 16 缝 · 下摆直角顺修 · 0 报错"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "试身/压力/应力 0.0% · 下摆贴身无外翘", "pom_mae": "四锚点均差 0.005 cm（降幅 99.7%）", "rounds": "1 轮通过"}, "records": {"input": "./data/records/yhz0259_clean/clo-input.json", "output": "./data/records/yhz0259_clean/clo-receipt.json", "summary": "./data/records/yhz0259_clean/tryon-comparison.json"}}, "active:cnz2252_blind": {"spu": "cnz2252_blind", "label": "盲猜(R3)·小立领", "verdict": "失败 · 均差3.67cm", "ref_front": "./data/refs/cnz2252_front.jpg", "ref_back": "", "back_short": "补全背·待核", "compact": {"fabric": "未定双纱高弹", "anchors": "后+4.5·袖-5.5", "back_view": "缺失(仅正面)", "pattern_gate": "领缝差4.07mm", "verdict": "未过·3轮", "penetration": "14.8→0.05mm", "self_x": "10,959→0处", "fit_maps": "R1应变2.14%红", "pom_mae": "均差3.67cm"}, "input": {"fabric": "未锁定双纱高弹参数", "anchors": "估尺（后片宽 +4.5cm · 袖短 -5.5cm）", "back_view": "缺失（仅单正面图）", "pattern_gate": "跳过门禁 · 领缝差 4.07mm 超红线"}, "output": {"verdict": "FAIL（3 轮未通过）", "penetration": "首轮 14.76mm / 第3轮 0.05mm", "self_x": "首轮 10,959 处崩布 / 第3轮 0 处", "fit_maps": "首轮应变 2.14% 红 (4,696 像素)", "pom_mae": "四锚点均差 3.67 cm", "rounds": "3 轮失败"}, "records": {"input": "./data/records/cnz2252_blind/clo-input.json", "output": "./data/records/cnz2252_blind/clo-receipt.json", "summary": "./data/records/cnz2252_blind/tryon-comparison.json"}}, "active:cnz2252_clean": {"spu": "cnz2252_clean", "label": "清洗(高弹)·小立领", "verdict": "1轮全绿 · 0自交", "ref_front": "./data/refs/cnz2252_front.jpg", "ref_back": "./data/refs/cnz2252_back.jpg", "back_short": "补全背·待核", "compact": {"fabric": "双纱200g·高弹", "anchors": "M码4项紧身", "back_view": "补全背图(待核)", "pattern_gate": "6片18缝≤1.87mm", "verdict": "通过·1轮", "penetration": "0.00–0.05mm", "self_x": "0处", "fit_maps": "三图0%·应变0.05%", "pom_mae": "均差0.20cm"}, "input": {"fabric": "100%棉双纱平纹 · 200g · 门禁解码「高弹」", "anchors": "M 码实测 4 项紧身锚点", "back_view": "可溯源补全背图（待确认）", "pattern_gate": "6 片 18 缝 · 最大缝差 1.87mm（≤3mm）"}, "output": {"verdict": "PASS（1 轮直过）", "penetration": "0.00–0.05 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "试身/压力/应力 0.0% · 应变 0.05%", "pom_mae": "四锚点均差 0.20 cm（降幅 94.6%）", "rounds": "1 轮通过"}, "records": {"input": "./data/records/cnz2252_clean/clo-input.json", "output": "./data/records/cnz2252_clean/clo-receipt.json", "summary": "./data/records/cnz2252_clean/tryon-comparison.json"}}, "active:cnz2252_dirty": {"spu": "cnz2252_dirty", "label": "脏料(无弹)·小立领", "verdict": "失败 · 穿模19.7mm", "ref_front": "./data/refs/cnz2252_front.jpg", "ref_back": "./data/refs/cnz2252_back.jpg", "back_short": "补全背·待核", "compact": {"fabric": "脏码1→无弹梭织", "anchors": "与B同版100%", "back_view": "与B相同", "pattern_gate": "同6片18缝·仅改料", "verdict": "未过·必败反例", "penetration": "19.69mm(395×)", "self_x": "6处(左腕挤压)", "fit_maps": "212红·应力321×", "pom_mae": "下摆上缩-11.4mm"}, "input": {"fabric": "未清洗脏编码：直读 1 =「无弹硬梭织」", "anchors": "与清洗版 100% 相同（字节级同一纸样）", "back_view": "与清洗版相同", "pattern_gate": "同一 6 片 18 缝 · 唯一变量=脏面料编码"}, "output": {"verdict": "FAIL（穿模与压迫红带）", "penetration": "19.69 mm（16 穿入点 · 恶化 395×）", "self_x": "6 处自交（左袖口褶皱挤压）", "fit_maps": "压力 212 红点 · 应力青带暴增 321×", "pom_mae": "下摆因无弹上缩 -11.44 mm", "rounds": "单变量必败反例"}, "records": {"input": "./data/records/cnz2252_dirty/clo-input.json", "output": "./data/records/cnz2252_dirty/clo-receipt.json", "summary": "./data/records/cnz2252_dirty/tryon-comparison.json"}}, "active:yhz1502_before": {"spu": "yhz1502_before", "label": "初版(9mm)·高领", "verdict": "偏紧 · 1.2%红区", "ref_front": "./data/refs/yhz1502_front.jpg", "ref_back": "./data/refs/yhz1502_back.jpg", "back_short": "实拍背", "compact": {"fabric": "旧9mm粗网针织", "anchors": "高领上口181mm", "back_view": "实拍正背双图", "pattern_gate": "返修前初版(3片)", "verdict": "偏紧·卡喉", "penetration": "旧网未过红区", "self_x": "领圈过紧", "fit_maps": "试身红区1.2%", "pom_mae": "勒颈(181mm)"}, "input": {"fabric": "初版估算针织（旧 9mm 粗网）", "anchors": "高领上口偏紧（181 mm）", "back_view": "实拍正背双图", "pattern_gate": "闭环返修前初版（3 片）"}, "output": {"verdict": "WARN/FAIL（卡喉过紧）", "penetration": "旧网格未通过红区检验", "self_x": "领圈过紧", "fit_maps": "试身红区 1.2%（领口+双腋下 3 处）", "pom_mae": "高领上口 181 mm 勒颈", "rounds": "返修前基线"}, "records": {"input": "./data/records/yhz1502_before/clo-input.json", "output": "./data/records/yhz1502_before/clo-receipt.json", "summary": "./data/records/yhz1502_before/tryon-comparison.json"}}, "active:yhz1502_after": {"spu": "yhz1502_after", "label": "修版(5mm)·高领", "verdict": "0.00% 全清零", "ref_front": "./data/refs/yhz1502_front.jpg", "ref_back": "./data/refs/yhz1502_back.jpg", "back_short": "实拍背", "compact": {"fabric": "5mm精网·高弹", "anchors": "领+65.6·口+175", "back_view": "实拍正背双图", "pattern_gate": "3D反推改版(4片)", "verdict": "通过·1轮清零", "penetration": "0.00mm(0点)", "self_x": "0处", "fit_maps": "四图全0.00%", "pom_mae": "上口356mm贴合"}, "input": {"fabric": "高弹针织（升级 5mm 非线性精网）", "anchors": "自动扩宽领口 +65.6mm · 上口 +175.1mm", "back_view": "实拍正背双图", "pattern_gate": "3D 报错自动反推 2D 改版（4 片）"}, "output": {"verdict": "PASS（红区全部清零）", "penetration": "0.00 mm（0 穿入点）", "self_x": "0 处自交", "fit_maps": "四张原生热力图全部 0.00% 红区", "pom_mae": "高领上口 356 mm 舒适贴合", "rounds": "自动返修 1 轮清零"}, "records": {"input": "./data/records/yhz1502_after/clo-input.json", "output": "./data/records/yhz1502_after/clo-receipt.json", "summary": "./data/records/yhz1502_after/tryon-comparison.json"}}};
 
@@ -526,10 +526,32 @@
         } else if (e.key === 'i') {
           toggleEvidence();
         } else if (e.key === 'Escape') {
-          if (lb && !lb.hidden) lb.hidden = true;
+          var vModal = document.getElementById('d2g-video-modal');
+          var vEl = document.getElementById('d2g-video-el');
+          if (vModal && !vModal.hidden) {
+            if (vEl) vEl.pause();
+            vModal.hidden = true;
+          } else if (lb && !lb.hidden) lb.hidden = true;
           else if (modal && !modal.hidden) modal.hidden = true;
         }
       });
+
+      var vOpen = document.getElementById('d2g-video-open');
+      var vModal = document.getElementById('d2g-video-modal');
+      var vClose = document.getElementById('d2g-video-close');
+      var vEl = document.getElementById('d2g-video-el');
+      function closeVideoModal() {
+        if (vEl) vEl.pause();
+        if (vModal) vModal.hidden = true;
+      }
+      if (vOpen && vModal) {
+        vOpen.addEventListener('click', function () {
+          vModal.hidden = false;
+          if (vEl) { vEl.currentTime = 0; vEl.play().catch(function () {}); }
+        });
+      }
+      if (vClose) vClose.addEventListener('click', closeVideoModal);
+      if (vModal) vModal.addEventListener('click', function (e) { if (e.target === vModal) closeVideoModal(); });
 
       syncSubbar();
       document.addEventListener('change', function (e) {
@@ -580,6 +602,7 @@
     <div class="d2g-subbar">
       <div class="preset-strip" aria-label="一键切换实测案例（快捷键 [ / ]）"><button class="preset-chip" type="button" data-left="active:oyz1049_blind" data-right="active:oyz1049_clean">亚麻船领</button><button class="preset-chip" type="button" data-left="active:olz1384_blind" data-right="active:olz1384_clean">撞色Polo</button><button class="preset-chip" type="button" data-left="active:yhz0259_blind" data-right="active:yhz0259_clean">焦糖短T</button><button class="preset-chip" type="button" data-left="active:cnz2252_blind" data-right="active:cnz2252_clean">小立领</button><button class="preset-chip" type="button" data-left="active:cnz2252_dirty" data-right="active:cnz2252_clean">脏料反例</button><button class="preset-chip" type="button" data-left="active:yhz1502_before" data-right="active:yhz1502_after">高领返修</button></div>
       <div class="d2g-subbar-right">
+        <button class="d2g-ev-toggle" id="d2g-video-open" type="button" title="播放 33 秒配音实测演示">33秒演示 ▶</button>
         <button class="d2g-ev-toggle" id="d2g-ev-toggle" type="button" title="切换证据面板 / 全屏 3D (快捷键 I)">全屏 3D</button>
       </div>
     </div>
@@ -743,6 +766,22 @@
         <button type="button" class="io-close" id="io-close">关闭</button>
       </div>
       <div class="io-body" id="io-body"></div>
+    </div>
+  </div>
+  <div class="io-modal" id="d2g-video-modal" hidden role="dialog" aria-modal="true" aria-label="33秒配音实测演示">
+    <div class="io-sheet" style="width:min(1080px,96vw);max-height:92vh;background:#171614;border-color:rgba(255,255,255,0.14);">
+      <div class="io-head" style="background:#1c1b19;color:#fff;border-bottom-color:rgba(255,255,255,0.10);">
+        <span>清洗与门禁上下文 · 33秒配音演示</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a href="./demo.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.78);font-size:11px;font-weight:600;text-decoration:none;">独立播放页 ↗</a>
+          <button type="button" class="io-close" id="d2g-video-close" style="background:#2d2b28;color:#fff;border-color:rgba(255,255,255,0.16);">关闭</button>
+        </div>
+      </div>
+      <div style="padding:0;background:#000;display:flex;align-items:center;justify-content:center;">
+        <video id="d2g-video-el" controls playsinline preload="metadata" poster="./media/d2g-more-context-story-poster.jpg" style="width:100%;max-height:82vh;display:block;">
+          <source src="./media/d2g-more-context-story-with-vo.mp4" type="video/mp4" />
+        </video>
+      </div>
     </div>
   </div>
   <div class="io-lightbox" id="io-lightbox" hidden>
