@@ -1,0 +1,601 @@
+{
+  "style_id": "CNZ2252A0J",
+  "case_id": "case_02_black_mock_long",
+  "title_zh": "黑色小立领修身长袖针织上衣",
+  "target_avatar": "C:/users/Public/Documents/CLO/CLO Assets/Avatar/Female/FV2.1_Mia.avt",
+  "size": "M",
+  "fit_tier": "fitted",
+  "ease_intent": "fitted",
+  "fabric_spu": "SPU00018189",
+  "bom": [
+    {
+      "role": "shell",
+      "fabric_spu": "SPU00018189",
+      "description": "ZT5598A#40支奥代尔双纱平纹 (200gsm, 185cm, 高弹 knit_high)",
+      "clo3d_zfab": "C:/users/Public/Documents/CLO/CLO Assets/Fabric/V2_Cut_Sew_Knit_Jersey_1.zfab",
+      "color_rgb": [
+        24,
+        24,
+        28
+      ]
+    },
+    {
+      "role": "trim_neckband",
+      "fabric_spu": "SPU00021681",
+      "description": "HY40支酷丝爽棉1*1罗纹 (210gsm, 190cm, 高弹 knit_high)",
+      "clo3d_zfab": "C:/users/Public/Documents/CLO/CLO Assets/Fabric/V2_Cut_Sew_Knit_Rib_1.zfab",
+      "color_rgb": [
+        24,
+        24,
+        28
+      ]
+    }
+  ],
+  "reference_images": {
+    "front": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/clo3d-blind-guess-wave2-2026-12-24/cases/case_02_black_mock_long/input/design_front.png",
+    "generated_back": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/sloper-thumbs/CNZ2252A0J_back.jpg"
+  },
+  "back_view_provenance": {
+    "source": "ai_generated_back_view",
+    "model": "sloper-thumbs-3d-render-proxy (gemini-nano-banana-3 returned HTTP 503 capacity unavailable)",
+    "prompt": "Smooth pullover black fitted mock-neck long-sleeve knit top back view without center-back zipper/keyhole, paired to CNZ2252A0J front reference photo design_front.png; tagged SYNTHETIC_BACK_VIEW_ASSUMPTION",
+    "generated_from_front_sha256": "auto",
+    "back_view_sha256": "auto"
+  },
+  "luna_decisions": [
+    {
+      "field": "front_neckline",
+      "top1_label": "圆形",
+      "top1_prob": 0.98,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确",
+      "requires_view": "front"
+    },
+    {
+      "field": "back_closure",
+      "top1_label": null,
+      "top1_prob": 0.2,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "未知",
+      "requires_view": "back"
+    },
+    {
+      "field": "back_bodice_shaping",
+      "top1_label": null,
+      "top1_prob": 0.2,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "未知",
+      "requires_view": "back"
+    },
+    {
+      "field": "back_neckline",
+      "top1_label": null,
+      "top1_prob": 0.2,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "未知",
+      "requires_view": "back"
+    },
+    {
+      "field": "shoulder_position",
+      "top1_label": "正肩",
+      "top1_prob": 0.98,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确",
+      "requires_view": "front"
+    },
+    {
+      "field": "shoulder_sleeve_connection",
+      "top1_label": "装袖",
+      "top1_prob": 0.98,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确",
+      "requires_view": "front"
+    }
+  ],
+  "pattern_search_tags": [
+    {
+      "tag": "类目:T恤",
+      "confidence": 0.96,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确"
+    },
+    {
+      "tag": "廓形:X型",
+      "confidence": 0.7,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "初判"
+    },
+    {
+      "tag": "领部件:C11_小立领",
+      "confidence": 0.96,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确",
+      "requires_view": "front"
+    },
+    {
+      "tag": "袖部件:S01_圆装袖（一片袖）",
+      "confidence": 0.96,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确",
+      "requires_view": "front"
+    },
+    {
+      "tag": "主料类型:针织",
+      "confidence": 0.96,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确"
+    },
+    {
+      "tag": "主料弹性:高弹",
+      "confidence": 0.96,
+      "provenance_source": "garment-style-recognition:V1.0",
+      "attribute_state": "明确"
+    },
+    {
+      "tag": "黑色小立领修身长袖针织上衣",
+      "confidence": 0.96,
+      "action_required": false
+    },
+    {
+      "tag": "装袖长袖_61cm",
+      "confidence": 0.93,
+      "action_required": false
+    },
+    {
+      "tag": "高弹平纹针织_40支双纱",
+      "confidence": 0.91,
+      "action_required": false
+    }
+  ],
+  "ground_truth_anchors_m_cm": {
+    "bust_cm": 82.0,
+    "length_cm": 54.0,
+    "sleeve_cm": 61.0,
+    "neck_cm": 36.0
+  },
+  "schema_version": "design_brief.v2.gate00",
+  "gate_00_style_recognition": {
+    "source_path": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/CNZ2252A0J/CNZ2252A0J_style_recognition.json",
+    "recognition_sha256": "2d3c011130d600e87cf10bfedbf350691724c5b55408b751cef5f1c270814b8e",
+    "gate_00_status": "PASS_WITH_EXPLICIT_GAPS",
+    "dimensions_validated": 23,
+    "state_counts": {
+      "明确": 68,
+      "初判": 1,
+      "未知": 27,
+      "冲突": 0,
+      "不适用项": 0,
+      "整项无": 5
+    },
+    "core_summary": {
+      "category": [
+        "T恤"
+      ],
+      "fit_grade": "未知",
+      "silhouette": "X型",
+      "main_fabric": {
+        "面料类型": "针织",
+        "成分": "100%棉",
+        "弹性": "高弹",
+        "厚度": "未知"
+      }
+    },
+    "routing": {
+      "target_category_skill": "d2g-cat-knit-tops",
+      "parts_catalog_collar": {
+        "id": "C11",
+        "legacy_xlsx_id": "N11",
+        "name": "小立领",
+        "drafting_path": "dxf_master",
+        "matched_from": "小立领",
+        "collar_construction": "独立领",
+        "front_neckline": "圆形"
+      },
+      "parts_catalog_sleeve": {
+        "id": "S01",
+        "legacy_xlsx_id": "N01",
+        "name": "圆装袖（一片袖）",
+        "drafting_path": "sloper_edit",
+        "matched_from": "圆装袖"
+      },
+      "triggered_craft_skills": [
+        "d2g-craft-edge-finish",
+        "d2g-craft-notches-foldlines"
+      ],
+      "triggered_3d_skills": [
+        "d2g-3d-multilayer-mesh-physics"
+      ]
+    },
+    "verified_pom_anchors_cm": {
+      "肩颈点衣长": {
+        "value_cm": 54.0,
+        "raw_value": "54cm",
+        "method": "未知",
+        "method_state": "未知",
+        "tolerance": "±1cm",
+        "tolerance_state": "明确",
+        "size_object": "成衣目标"
+      },
+      "领围": {
+        "value_cm": 36.0,
+        "raw_value": "36cm",
+        "method": "未知",
+        "method_state": "未知",
+        "tolerance": "±1cm",
+        "tolerance_state": "明确",
+        "size_object": "成衣目标"
+      },
+      "领上口围": {
+        "value_cm": 35.2,
+        "raw_value": "35.2cm",
+        "method": "未知",
+        "method_state": "未知",
+        "tolerance": "±0.8cm",
+        "tolerance_state": "明确",
+        "size_object": "成衣目标"
+      },
+      "领高": {
+        "value_cm": 4.2,
+        "raw_value": "4.2cm",
+        "method": "前后立领净样成品高度",
+        "method_state": "明确",
+        "tolerance": "未知",
+        "tolerance_state": "未知",
+        "size_object": "纸样实测"
+      },
+      "肩宽": {
+        "value_cm": 39.0,
+        "raw_value": "39cm",
+        "method": "净样两肩端直量",
+        "method_state": "明确",
+        "tolerance": "未知",
+        "tolerance_state": "未知",
+        "size_object": "纸样实测"
+      },
+      "胸围": {
+        "value_cm": 82.0,
+        "raw_value": "82cm",
+        "method": "未知",
+        "method_state": "未知",
+        "tolerance": "±1.5cm",
+        "tolerance_state": "明确",
+        "size_object": "成衣目标"
+      },
+      "腰围": {
+        "value_cm": 63.5,
+        "raw_value": "63.5cm",
+        "method": "净样前后片腰线净宽之和整圈",
+        "method_state": "明确",
+        "tolerance": "未知",
+        "tolerance_state": "未知",
+        "size_object": "纸样实测"
+      },
+      "下摆围": {
+        "value_cm": 76.0,
+        "raw_value": "76cm",
+        "method": "净样前后片底摆净宽之和整圈",
+        "method_state": "明确",
+        "tolerance": "未知",
+        "tolerance_state": "未知",
+        "size_object": "纸样实测"
+      },
+      "袖长": {
+        "value_cm": 61.0,
+        "raw_value": "61cm",
+        "method": "未知",
+        "method_state": "未知",
+        "tolerance": "±1cm",
+        "tolerance_state": "明确",
+        "size_object": "成衣目标"
+      },
+      "袖肥": {
+        "value_cm": 27.4,
+        "raw_value": "27.4cm",
+        "method": "一片袖净样腋下宽整圈",
+        "method_state": "明确",
+        "tolerance": "未知",
+        "tolerance_state": "未知",
+        "size_object": "纸样实测"
+      },
+      "袖口围": {
+        "value_cm": 19.0,
+        "raw_value": "19cm",
+        "method": "净样袖口底边净宽整圈",
+        "method_state": "明确",
+        "tolerance": "未知",
+        "tolerance_state": "未知",
+        "size_object": "纸样实测"
+      }
+    },
+    "unknown_gaps_count": 27,
+    "unknown_gaps": [
+      {
+        "category": "基本信息/合体度",
+        "field": "整项",
+        "reason": "设计目标：design_brief.json款名为黑色小立领修身长袖针织上衣，fit_tier与ease_intent均为fitted（Gate0A映射紧身），设计目标不直接作为合体度判档依据。；名义松量：pom_spec.json及design_brief.json给M码成衣胸围82.0cm（量法未明示），同款M码净样pattern_metrics_2d.json实测胸围82.0cm（腋下围82.41cm）；按女装净体尺寸基准库_V1.0.xlsx（净尺寸表M码40码D8）净体胸围93.35cm（经胸点BP点水平量一周）核算，名义胸围松量为82.0−93.35=−11.35cm（另对照FV2.1_Mia人台参考胸围86.0cm为−4.0cm，量法口径仍需核对）。；判定依据：女装合体度判定库_V1.0.xlsx第2行T恤主判部位为胸围（稳定针织），区间为紧身0～4cm、合体4～9cm、微宽松9～15cm、宽松≥15cm；本款主料SPU00018189为ERP横向高弹针织且名义松量−11.35cm超出稳定针织T恤表内区间，依规范不借用其他类目或衣身原型分档，合体度保留未知。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 1,
+        "field": "尺寸值",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 1,
+        "field": "量法",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 1,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 2,
+        "field": "量法",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 3,
+        "field": "量法",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 4,
+        "field": "量法",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 5,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 6,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 7,
+        "field": "量法",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 8,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 9,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 10,
+        "field": "量法",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 11,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/尺寸规格",
+        "index": 12,
+        "field": "公差",
+        "value": "未知",
+        "reason": "pom_spec.json与design_brief.json未给后中长数值及各目标项的书面量法，亦未给领高、肩宽、腰围、下摆围、袖肥、袖口围的成衣公差；纸样实测不可推得公差。"
+      },
+      {
+        "category": "基本信息/主面料",
+        "index": 1,
+        "field": "厚度",
+        "value": "未知",
+        "reason": "ERP档案SPU00018189仅有实测克重200gsm而无实测厚度或厚度等级（CLO3D预设卡片thickness_mm=0.42系AI估算，不作面料厚度依据），依字段定义厚度填未知；另注纵向弹力码v_code_raw=0（vertical_stretch_missing）；领条辅料SPU00021681（HY40支酷丝爽棉1*1罗纹，210gsm，100%涤纶）与衣身主料分开核算。"
+      },
+      {
+        "category": "主体结构/领口",
+        "index": 1,
+        "field": "后领口形态",
+        "value": "未知",
+        "reason": "缺少本款实拍背面图，CNZ2252A0J_back.jpg仅为3D模板代理图（SYNTHETIC_BACK_VIEW_ASSUMPTION），后领口成品形态保留未知（注：M码草案净样CUT_Back后领窝弧长80.484mm×2为浅弧，待实拍背图确认）。"
+      },
+      {
+        "category": "主体结构/可见省道",
+        "index": 2,
+        "field": "省道",
+        "value": "未知",
+        "reason": "缺少本款实拍背面图，CNZ2252A0J_back.jpg仅为3D模板代理图（SYNTHETIC_BACK_VIEW_ASSUMPTION），后片有无省道留待实拍背图核实。"
+      },
+      {
+        "category": "主体结构/分割与拼接",
+        "index": 2,
+        "field": "分割与拼接",
+        "value": "未知",
+        "reason": "缺少本款实拍背面图，CNZ2252A0J_back.jpg仅为3D模板代理图（SYNTHETIC_BACK_VIEW_ASSUMPTION），后片有无后中缝或分割拼接保留未知。"
+      },
+      {
+        "category": "主体结构/穿脱与开合",
+        "field": "整项",
+        "reason": "design_front.png正面穿着图可见前中连续无门襟或开口，但缺少本款实拍背面图与原厂工艺单，CNZ2252A0J_back.jpg仅为3D模板代理图（SYNTHETIC_BACK_VIEW_ASSUMPTION），无法排除后中隐形拉链或水滴洞等局部开合，穿脱与开合保留未知。"
+      },
+      {
+        "category": "主体结构/下摆",
+        "index": 1,
+        "field": "摆长关系",
+        "value": "未知",
+        "reason": "design_front.png正面穿着图下摆扎入高腰百褶半裙内且缺实拍平铺正背图与原厂工艺单；依规范纸样平衡差（前片高540.0mm、后片高538.25mm）不能单证成品摆长关系，下摆收束做法亦无工艺单依据，摆长关系与下摆收束均保留未知。"
+      },
+      {
+        "category": "主体结构/下摆",
+        "index": 1,
+        "field": "下摆收束",
+        "value": "未知",
+        "reason": "design_front.png正面穿着图下摆扎入高腰百褶半裙内且缺实拍平铺正背图与原厂工艺单；依规范纸样平衡差（前片高540.0mm、后片高538.25mm）不能单证成品摆长关系，下摆收束做法亦无工艺单依据，摆长关系与下摆收束均保留未知。"
+      },
+      {
+        "category": "主体结构/衣片局部造型",
+        "index": 2,
+        "field": "局部造型",
+        "value": "未知",
+        "reason": "缺少本款实拍背面图，CNZ2252A0J_back.jpg仅为3D模板代理图（SYNTHETIC_BACK_VIEW_ASSUMPTION），后片局部造型及后袖窿侧缝特殊变化保留未知。"
+      },
+      {
+        "category": "主体结构/衣片局部造型",
+        "index": 2,
+        "field": "特殊袖窿或侧缝",
+        "value": "未知",
+        "reason": "缺少本款实拍背面图，CNZ2252A0J_back.jpg仅为3D模板代理图（SYNTHETIC_BACK_VIEW_ASSUMPTION），后片局部造型及后袖窿侧缝特殊变化保留未知。"
+      },
+      {
+        "category": "部件结构/袖口与袖衩",
+        "index": 1,
+        "field": "袖衩形式",
+        "value": "未知",
+        "reason": "design_front.png仅见左袖口正面外侧且右袖口被半裙遮挡，缺少袖口背面细节实拍图与原厂工艺单，虽M码净样袖底缝全长闭合，仍将袖衩形式及袖口闭合与调节保留未知待实拍核实。"
+      },
+      {
+        "category": "部件结构/袖口与袖衩",
+        "index": 1,
+        "field": "袖口闭合与调节",
+        "value": "未知",
+        "reason": "design_front.png仅见左袖口正面外侧且右袖口被半裙遮挡，缺少袖口背面细节实拍图与原厂工艺单，虽M码净样袖底缝全长闭合，仍将袖衩形式及袖口闭合与调节保留未知待实拍核实。"
+      },
+      {
+        "category": "部件结构/贴片与挡片",
+        "field": "整项",
+        "reason": "缺少本款反面实拍图与原厂工艺单，无法核实领口内侧或衣身内部是否存在后领贴、包边条或补强贴片，依规范不可因未见另裁片即断定不存在，保留未知。"
+      }
+    ],
+    "unresolved_conflicts_count": 0,
+    "unresolved_conflicts": [],
+    "synthetic_back_note": "Brief uses AI-generated back view (SYNTHETIC_BACK_VIEW_ASSUMPTION); all back-only visual recognition attributes remain traceable assumptions until real back photo confirms."
+  },
+  "pom_anchors_from_recognition": {
+    "肩颈点衣长": {
+      "value_cm": 54.0,
+      "raw_value": "54cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "领围": {
+      "value_cm": 36.0,
+      "raw_value": "36cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "领上口围": {
+      "value_cm": 35.2,
+      "raw_value": "35.2cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±0.8cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "领高": {
+      "value_cm": 4.2,
+      "raw_value": "4.2cm",
+      "method": "前后立领净样成品高度",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "肩宽": {
+      "value_cm": 39.0,
+      "raw_value": "39cm",
+      "method": "净样两肩端直量",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "胸围": {
+      "value_cm": 82.0,
+      "raw_value": "82cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1.5cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "腰围": {
+      "value_cm": 63.5,
+      "raw_value": "63.5cm",
+      "method": "净样前后片腰线净宽之和整圈",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "下摆围": {
+      "value_cm": 76.0,
+      "raw_value": "76cm",
+      "method": "净样前后片底摆净宽之和整圈",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "袖长": {
+      "value_cm": 61.0,
+      "raw_value": "61cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "袖肥": {
+      "value_cm": 27.4,
+      "raw_value": "27.4cm",
+      "method": "一片袖净样腋下宽整圈",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "袖口围": {
+      "value_cm": 19.0,
+      "raw_value": "19cm",
+      "method": "净样袖口底边净宽整圈",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    }
+  }
+}

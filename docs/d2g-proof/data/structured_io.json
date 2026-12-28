@@ -36,7 +36,8 @@
       "input": "./data/records/oyz1049_blind/clo-input.json",
       "output": "./data/records/oyz1049_blind/clo-receipt.json",
       "summary": "./data/records/oyz1049_blind/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   },
   "active:oyz1049_clean": {
     "spu": "oyz1049_clean",
@@ -74,8 +75,11 @@
     "records": {
       "input": "./data/records/oyz1049_clean/clo-input.json",
       "output": "./data/records/oyz1049_clean/clo-receipt.json",
-      "summary": "./data/records/oyz1049_clean/tryon-comparison.json"
-    }
+      "summary": "./data/records/oyz1049_clean/tryon-comparison.json",
+      "recognition": "./data/records/oyz1049_clean/style-recognition.json",
+      "brief_v2": "./data/records/oyz1049_clean/design-brief-v2.json"
+    },
+    "gate00_summary": "23维过检 · 明确35/初判1/未知46/冲突0 · C04+S06 · 4项POM锚点"
   },
   "active:olz1384_blind": {
     "spu": "olz1384_blind",
@@ -114,7 +118,8 @@
       "input": "./data/records/olz1384_blind/clo-input.json",
       "output": "./data/records/olz1384_blind/clo-receipt.json",
       "summary": "./data/records/olz1384_blind/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   },
   "active:olz1384_clean": {
     "spu": "olz1384_clean",
@@ -152,8 +157,11 @@
     "records": {
       "input": "./data/records/olz1384_clean/clo-input.json",
       "output": "./data/records/olz1384_clean/clo-receipt.json",
-      "summary": "./data/records/olz1384_clean/tryon-comparison.json"
-    }
+      "summary": "./data/records/olz1384_clean/tryon-comparison.json",
+      "recognition": "./data/records/olz1384_clean/style-recognition.json",
+      "brief_v2": "./data/records/olz1384_clean/design-brief-v2.json"
+    },
+    "gate00_summary": "23维过检 · 明确75/初判0/未知13/冲突0 · C26+S01 · 10项POM锚点"
   },
   "active:yhz0259_blind": {
     "spu": "yhz0259_blind",
@@ -192,7 +200,8 @@
       "input": "./data/records/yhz0259_blind/clo-input.json",
       "output": "./data/records/yhz0259_blind/clo-receipt.json",
       "summary": "./data/records/yhz0259_blind/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   },
   "active:yhz0259_clean": {
     "spu": "yhz0259_clean",
@@ -230,8 +239,11 @@
     "records": {
       "input": "./data/records/yhz0259_clean/clo-input.json",
       "output": "./data/records/yhz0259_clean/clo-receipt.json",
-      "summary": "./data/records/yhz0259_clean/tryon-comparison.json"
-    }
+      "summary": "./data/records/yhz0259_clean/tryon-comparison.json",
+      "recognition": "./data/records/yhz0259_clean/style-recognition.json",
+      "brief_v2": "./data/records/yhz0259_clean/design-brief-v2.json"
+    },
+    "gate00_summary": "23维过检 · 明确69/初判1/未知13/冲突0 · C01+S01 · 9项POM锚点"
   },
   "active:cnz2252_blind": {
     "spu": "cnz2252_blind",
@@ -270,7 +282,8 @@
       "input": "./data/records/cnz2252_blind/clo-input.json",
       "output": "./data/records/cnz2252_blind/clo-receipt.json",
       "summary": "./data/records/cnz2252_blind/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   },
   "active:cnz2252_clean": {
     "spu": "cnz2252_clean",
@@ -308,8 +321,11 @@
     "records": {
       "input": "./data/records/cnz2252_clean/clo-input.json",
       "output": "./data/records/cnz2252_clean/clo-receipt.json",
-      "summary": "./data/records/cnz2252_clean/tryon-comparison.json"
-    }
+      "summary": "./data/records/cnz2252_clean/tryon-comparison.json",
+      "recognition": "./data/records/cnz2252_clean/style-recognition.json",
+      "brief_v2": "./data/records/cnz2252_clean/design-brief-v2.json"
+    },
+    "gate00_summary": "23维过检 · 明确68/初判1/未知27/冲突0 · C11+S01 · 11项POM锚点"
   },
   "active:cnz2252_dirty": {
     "spu": "cnz2252_dirty",
@@ -348,7 +364,8 @@
       "input": "./data/records/cnz2252_dirty/clo-input.json",
       "output": "./data/records/cnz2252_dirty/clo-receipt.json",
       "summary": "./data/records/cnz2252_dirty/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   },
   "active:yhz1502_before": {
     "spu": "yhz1502_before",
@@ -387,7 +404,8 @@
       "input": "./data/records/yhz1502_before/clo-input.json",
       "output": "./data/records/yhz1502_before/clo-receipt.json",
       "summary": "./data/records/yhz1502_before/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   },
   "active:yhz1502_after": {
     "spu": "yhz1502_after",
@@ -426,6 +444,7 @@
       "input": "./data/records/yhz1502_after/clo-input.json",
       "output": "./data/records/yhz1502_after/clo-receipt.json",
       "summary": "./data/records/yhz1502_after/tryon-comparison.json"
-    }
+    },
+    "gate00_summary": ""
   }
 }

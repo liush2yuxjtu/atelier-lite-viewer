@@ -1,0 +1,273 @@
+{
+  "gate": "GATE_00_STYLE_RECOGNITION",
+  "version": "V1.0",
+  "style_info": {
+    "款号": "OLZ1384D9QCL",
+    "版本": "w3_vtrim_fix",
+    "尺码": "M",
+    "件别": "上衣"
+  },
+  "source_path": "/Users/liushiyu/.t3/projects/t3-home-repo/outputs/d2g-largescale-swarm-2026-12-28/gate00_recognition/OLZ1384D9QCL/OLZ1384D9QCL_style_recognition.json",
+  "recognition_sha256": "7c678b406e33244504f38eee4b9adc43a00aa838b637b4adb911b37689c811b0",
+  "gate_00_pass": true,
+  "gate_00_blocked": false,
+  "gate_00_status": "PASS_WITH_EXPLICIT_GAPS",
+  "dimensions_validated": 23,
+  "state_counts": {
+    "明确": 75,
+    "初判": 0,
+    "未知": 13,
+    "冲突": 0,
+    "不适用项": 0,
+    "整项无": 4
+  },
+  "unresolved_conflicts": [],
+  "unknown_gaps": [
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 1,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 2,
+      "field": "公差",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 3,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 4,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 5,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 6,
+      "field": "公差",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 7,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 8,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 9,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/尺寸规格",
+      "index": 10,
+      "field": "量法",
+      "value": "未知",
+      "reason": "pom_spec.json仅提供英文部位名、目标值与公差，未注明具体量法路径与自然/拉伸状态，故8项成衣目标量法记未知；原表缺后中长与腰围成衣目标及公差，以M码净样补测并标明纸样实测。"
+    },
+    {
+      "category": "基本信息/主面料",
+      "index": 1,
+      "field": "厚度",
+      "value": "未知",
+      "reason": "ERP档案仅提供实测克重250gsm、门幅145cm及横向中弹，未提供毫米厚度或薄中厚分档，且quality_flags标明vertical_stretch_missing纵向弹力缺失，按规范仅有克重时厚度填未知。"
+    },
+    {
+      "category": "部件结构/门襟与挂面",
+      "index": 1,
+      "field": "挂面构成",
+      "value": "未知",
+      "reason": "缺反面实拍图与工厂工艺单，无法核实V领口内侧是否存在另裁挂面或内贴边，故挂面构成记未知。"
+    },
+    {
+      "category": "部件结构/贴片与挡片",
+      "field": "整项",
+      "reason": "缺反面实拍资料与工厂工艺单，未说明后领内贴或内侧补强贴片是否存在。"
+    }
+  ],
+  "preliminary_claims": [],
+  "category_summaries": {
+    "基本信息/类目": "明确",
+    "基本信息/合体度": "明确",
+    "基本信息/廓形": "明确",
+    "基本信息/尺寸规格": "明确30、未知10",
+    "基本信息/主面料": "明确3、未知1",
+    "基本信息/工艺": "明确",
+    "主体结构/领口": "明确",
+    "主体结构/肩部": "明确",
+    "主体结构/可见省道": "明确",
+    "主体结构/分割与拼接": "明确",
+    "主体结构/穿脱与开合": "明确",
+    "主体结构/下摆": "明确",
+    "主体结构/衣身层次": "明确",
+    "主体结构/衣片局部造型": "明确",
+    "部件结构/领": "明确",
+    "部件结构/袖": "明确",
+    "部件结构/袖口与袖衩": "明确",
+    "部件结构/口袋": "明确",
+    "部件结构/门襟与挂面": "明确1、未知1",
+    "部件结构/腰头、腰带与摆带": "明确",
+    "部件结构/帽": "明确",
+    "部件结构/贴片与挡片": "未知",
+    "部件结构/袢带与功能件": "明确"
+  },
+  "core_summary": {
+    "category": [
+      "POLO衫"
+    ],
+    "fit_grade": "合体",
+    "silhouette": "X型",
+    "main_fabric": {
+      "面料类型": "针织",
+      "成分": "95%棉、5%氨纶",
+      "弹性": "中弹",
+      "厚度": "未知"
+    }
+  },
+  "verified_pom_anchors_cm": {
+    "肩颈点衣长": {
+      "value_cm": 56.0,
+      "raw_value": "56cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "后中长": {
+      "value_cm": 53.63,
+      "raw_value": "53.63cm",
+      "method": "后中领窝至下摆净样直量",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "领围": {
+      "value_cm": 50.0,
+      "raw_value": "50cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "肩宽": {
+      "value_cm": 39.0,
+      "raw_value": "39cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "胸围": {
+      "value_cm": 98.0,
+      "raw_value": "98cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1.5cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "腰围": {
+      "value_cm": 83.5,
+      "raw_value": "83.5cm",
+      "method": "侧缝腰位点水平整圈净样",
+      "method_state": "明确",
+      "tolerance": "未知",
+      "tolerance_state": "未知",
+      "size_object": "纸样实测"
+    },
+    "下摆围": {
+      "value_cm": 94.0,
+      "raw_value": "94cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1.5cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "袖长": {
+      "value_cm": 23.0,
+      "raw_value": "23cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "袖肥": {
+      "value_cm": 31.6,
+      "raw_value": "31.6cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±1cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    },
+    "袖口围": {
+      "value_cm": 24.65,
+      "raw_value": "24.65cm",
+      "method": "未知",
+      "method_state": "未知",
+      "tolerance": "±0.8cm",
+      "tolerance_state": "明确",
+      "size_object": "成衣目标"
+    }
+  },
+  "unknown_pom_sites": [],
+  "routing": {
+    "target_category_skill": "d2g-cat-knit-tops",
+    "parts_catalog_collar": {
+      "id": "C26",
+      "legacy_xlsx_id": "N26",
+      "name": "POLO领",
+      "drafting_path": "dxf_master",
+      "matched_from": "POLO领",
+      "collar_construction": "独立领",
+      "front_neckline": "V形"
+    },
+    "parts_catalog_sleeve": {
+      "id": "S01",
+      "legacy_xlsx_id": "N01",
+      "name": "圆装袖（一片袖）",
+      "drafting_path": "sloper_edit",
+      "matched_from": "圆装袖"
+    },
+    "triggered_craft_skills": [
+      "d2g-craft-splicing-mesh",
+      "d2g-craft-notches-foldlines"
+    ],
+    "triggered_3d_skills": []
+  },
+  "synthetic_back_note": "Brief uses AI-generated back view (SYNTHETIC_BACK_VIEW_ASSUMPTION); all back-only visual recognition attributes remain traceable assumptions until real back photo confirms."
+}
